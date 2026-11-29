@@ -243,8 +243,8 @@ export const ROUTE_POI_PRESETS: RoutePoiPreset[] = [
   { name: { bs: "Spomenik Meši Selimoviću", en: "Mesa Selimovic Monument" }, lat: 44.53710706292608, lon: 18.67822758905615, category: "culture" },
   { name: { bs: "Džamija Šarena (Atik)", en: "Atik Mosque" }, lat: 44.54001556181191, lon: 18.673365480509432, category: "religion" },
   { name: { bs: "Saborna Crkva", en: "Orthodox Cathedral" }, lat: 44.53800051276164, lon: 18.679763716121386, category: "religion" },
-  { name: { bs: "Tržni centar Bingo (BCC)", en: "Bingo Shopping Center" }, lat: 44.53188635183338, lon: 18.652020274686947, category: "shopping" },
-  { name: { bs: "TC Robot", en: "Robot Shopping Center" }, lat: 44.53454365316736, lon: 18.682516897004632, category: "shopping" },
+  { name: { bs: "Bingo Centar(BCC)", en: "Bingo Shopping Center" }, lat: 44.53188635183338, lon: 18.652020274686947, category: "shopping" },
+  { name: { bs: "Palačinkara kod Bagija", en: "Pancake-house Bagi" }, lat: 44.53454365316736, lon: 18.682516897004632, category: "food" },
   { name: { bs: "TC Mercator", en: "Mercator Shopping Center" }, lat: 44.5327311385098, lon: 18.68292815613492, category: "shopping" },
   { name: { bs: "TC Tuzlanka", en: "Tuzlanka Shopping Center" }, lat: 44.538634727509304, lon: 18.664878503738578, category: "shopping" }
 ];

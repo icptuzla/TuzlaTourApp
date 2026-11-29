@@ -10,7 +10,7 @@
 
 Tuzla Tour Guide je višejezični turistički vodič dostupan kroz web/PWA i Android aplikaciju. Povezuje informacije o gradu, turističkim atrakcijama, mapu i navigaciju, audio sadržaj, praktične informacije za putnike i alat za planiranje boravka.
 
-Tuzla Quest je interaktivni modul koji postiće posjetioce i vodi do odabranih javnih turističkih atrakcija. Pilot se oslanja na navigaciju, fizičke QR kodove i digitalni napredak. U budućnosti se, uz saglasnost partnera, mogu razmotriti dodatne lokacije i pogodnosti. Uvrštavanje u aplikaciju samo po sebi ne znači da je neka ustanova ili firma partner.
+Tuzla Quest je interaktivni modul koji postiće posjetioce i vodi do odabranih turističkih atrakcija. Pilot se oslanja na gps navigaciju, fizičke QR kodove na odabranim lokacijama i digitalni napredak i nagrade za obavljeni zadatak. U budućnosti se, uz saglasnost partnera, mogu razmotriti dodatne lokacije i pogodnosti. Uvrštavanje u aplikaciju samo po sebi ne znači da je neka ustanova ili firma partner.
 
 ## 2. Cilj i vrijednost
 
