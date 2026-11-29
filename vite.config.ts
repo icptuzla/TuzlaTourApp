@@ -62,7 +62,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           'assets/icons/TuzlaTourAppLogo512x512.webp',
           'assets/x.svg',
           'assets/bluesky.svg',
-          'assets/digital_voucher_pannonian_sailor.webp',
+
           'favicon.ico',
           'resources/TuzlaTourAppLogo96x96.png',
           'resources/TuzlaTourAppLogo192x192.png',
