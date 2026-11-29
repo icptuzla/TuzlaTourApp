@@ -120,7 +120,7 @@ const LOCATIONS_RAW: Location[] = [
       de: 'Zentraler Stadtpark mit dem Denkmal von Koenig Tvrtko I., dem ersten bosnischen Koenig.',
       tr: 'Bosna\'nin ilk krali olan I. Kral Tvrtko\'nun anitinin bulunduğu merkezi şehir parkı.',
     },
-    image: '/assets/Gallery/QuestQRLocations/Tvrko pannellum/KraljTvrko11.webp',
+    image: '/assets/Gallery/QuestQRLocations/ParkKraljaTvrtka.webp',
     coordinates: [44.5380826, 18.6783327],
     category: 'culture',
     qrCode: 'King Tvrtko',

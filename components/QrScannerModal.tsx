@@ -8,6 +8,7 @@ import { getDistance } from '../utils/geoUtils';
 import { findQuestTargetFromQr } from '../utils/qrMatcher';
 import { Preferences } from '@capacitor/preferences';
 import { useGlobalApp } from '../contexts/GlobalAppContext';
+import { OnlineVideoPlayer } from './OnlineVideoPlayer';
 
 export interface QrScannerModalProps {
   isOpen: boolean;
@@ -766,8 +767,9 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
               {/* Video Player */}
               <div className="relative w-full aspect-video sm:max-h-[60vh] bg-black flex items-center justify-center">
-                <video
+                <OnlineVideoPlayer
                   src={activeVideoModal.url}
+                  lang={lang}
                   autoPlay
                   controls
                   playsInline

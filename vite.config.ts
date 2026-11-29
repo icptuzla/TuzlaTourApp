@@ -117,11 +117,9 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           clientsClaim: true,
           globPatterns: mode === 'development' ? [] : [
             '**/*.{js,css,html,ico,svg}',
-            'assets/Gallery/City Guide/*.{webp,png,jpg,jpeg}',
-            'assets/Gallery/Food/*.{webp,png,jpg,jpeg}',
-            'assets/Gallery/Accommodation/*.{webp,png,jpg,jpeg}',
+            'assets/Gallery/QuestQRLocations/*.{webp,png,jpg,jpeg}',
           ],
-          globIgnores: ['**/node_modules/**/*', 'sw.js', 'workbox-*.js', 'maps/tiles/**/*', 'assets/*.html'],
+          globIgnores: ['**/node_modules/**/*', 'sw.js', 'workbox-*.js', 'maps/tiles/**/*', 'assets/*.html', '**/tour-tts-backend/**', '**/QuestQR/**'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 6MB limit for precached shell files
           cleanupOutdatedCaches: true,
           // SPA navigation fallback — serves index.html for all navigation requests when offline
@@ -203,7 +201,11 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
                 },
               },
             },
-            // 5. Video files — NetworkFirst (large, don't bloat cache)
+            // 5. Video files — NetworkOnly (load only when online, don't bloat cache)
+            {
+              urlPattern: /\.mp4(?:\?.*)?$/i,
+              handler: 'NetworkOnly',
+            },
             // 6. Map tiles — CacheFirst for fast map loads
             {
               urlPattern: /^https:\/\/.*\.(?:tile|tiles)\..*\/\d+\/\d+\/\d+/i,

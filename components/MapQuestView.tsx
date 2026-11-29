@@ -26,6 +26,7 @@ import { generateQuestPopupHtml } from '../utils/questPopupHtml.ts';
 import { useGlobalApp } from '../contexts/GlobalAppContext.tsx';
 import { getQuestProximityNotification } from '../constants/questNotificationTemplates.ts';
 import { isWithinQuestProximity } from '../utils/questProximity.ts';
+import { OnlineVideoPlayer } from './OnlineVideoPlayer.tsx';
 export interface MapQuestViewProps {
   lang: Language; features: AppFeatures; unlockedRewards: string[];
   onRewardFound: (id: string, qrPayload: string, position: { lat: number; lon: number } | null) => Promise<{ ok: boolean; code?: string; xp_awarded?: number; xp_total?: number; level?: number }>;
@@ -1062,8 +1063,9 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
                     ? 'flex-1 sm:flex-none sm:aspect-[9/16] sm:max-h-[75vh]'
                     : 'flex-1 sm:flex-none aspect-video sm:max-h-[60vh]'
                     }`}>
-                    <video
+                    <OnlineVideoPlayer
                       src={playingQuestVideo.url}
+                      lang={lang}
                       autoPlay
                       controls
                       playsInline

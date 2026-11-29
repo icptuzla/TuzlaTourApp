@@ -28,6 +28,7 @@ import { Preferences } from '@capacitor/preferences';
 
 import { supabase } from '../lib/supabaseClient';
 import { ensurePlayerSession } from '../lib/playerSession';
+import { OnlineVideoPlayer } from './OnlineVideoPlayer';
 import { Language } from '../types';
 import { useGlobalApp } from '../contexts/GlobalAppContext';
 import { useNetwork } from '../hooks/useNetwork';
@@ -1281,8 +1282,9 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               className="w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl bg-black"
               onClick={(e) => e.stopPropagation()}
             >
-              <video
+              <OnlineVideoPlayer
                 src={playingVideo}
+                lang={lang}
                 autoPlay
                 controls
                 className="w-full max-h-[70vh]"

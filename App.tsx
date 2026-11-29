@@ -30,7 +30,8 @@ import { SpeedInsights } from "@vercel/speed-insights/react"
 import { TvrtkoScratchCardModal } from './components/TvrtkoScratchCardModal';
 import { KulinCharterModal } from './components/KulinCharterModal';
 import { PhaseCelebrationModal } from './components/PhaseCelebrationModal';
-
+import MapView from './components/MapView';
+import CityGuide from './components/CityGuide';
 const KULIN_BAN_STONE_COORDS = { lat: 44.538791, lon: 18.678778 };
 
 function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -47,8 +48,7 @@ function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: numbe
   return R * c;
 }
 
-import MapView from './components/MapView';
-import CityGuide from './components/CityGuide';
+
 import Transportation from './components/Transportation';
 import PlayerDashboard from './components/PlayerDashboard';
 import TaskManager from './components/TaskManager';

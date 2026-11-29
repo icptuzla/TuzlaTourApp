@@ -9,6 +9,7 @@ lerna-debug.log*
 api 
 node_modules
 dist
+dev-dist/
 .agents
 dist-ssr
 *.local
