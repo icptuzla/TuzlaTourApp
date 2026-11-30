@@ -632,15 +632,15 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
                   {t.flights.germanyDesc}
                 </p>
 
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  {t.flights.germanyAirports.map((item) => (
-                    <div key={item.code} className="rounded-xl border border-white bg-white p-4 shadow-sm">
-                      <div className="flex items-center justify-between">
-                        <span className="rounded-lg bg-blue-100 px-2 py-0.5 text-xs font-black text-blue-800">{item.code}</span>
-                      </div>
-                      <div className="mt-2 text-sm font-black text-slate-900">{item.city}</div>
+                <div className="mt-4">
+                  <div className="flex items-start gap-3 rounded-xl bg-white p-3.5 border border-slate-100 shadow-sm">
+                    <div className="text-base font-black text-slate-900 min-w-[110px]">
+                      {lang === 'bs' ? '🇩🇪 Njemačka' : lang === 'de' ? '🇩🇪 Deutschland' : lang === 'tr' ? '🇩🇪 Almanya' : '🇩🇪 Germany'}
                     </div>
-                  ))}
+                    <div className="text-xs font-semibold text-slate-600 leading-relaxed">
+                      {t.flights.germanyAirports.map((item) => `${item.city} (${item.code})`).join(', ')}
+                    </div>
+                  </div>
                 </div>
               </div>
 

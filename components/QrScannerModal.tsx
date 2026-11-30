@@ -44,6 +44,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
   const { setIsTvrtkoScratchOpen } = useGlobalApp();
   const html5QrCodeRef = useRef<Html5Qrcode | null>(null);
   const scanInProgressRef = useRef(false);
+  const lastScanTimeRef = useRef<number>(0);
   const isOpenRef = useRef(isOpen);
   useEffect(() => {
     isOpenRef.current = isOpen;
@@ -106,7 +107,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
     setCameraError(null);
     setIsStartingCamera(true);
 
-        // Android runtime permission via Capacitor
+    // Android runtime permission via Capacitor; Web permission pre-flight
     if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
       try {
         const status = await CapacitorCamera.requestPermissions();
@@ -115,6 +116,29 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         }
       } catch (permErr) {
         console.warn('[QR Scanner] Android camera permission denied:', permErr);
+        setCameraError(
+          lang === 'bs'
+            ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
+            : 'Camera permission denied. Enable camera access and retry.'
+        );
+        setIsStartingCamera(false);
+        return;
+      }
+    } else {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setCameraError(
+          lang === 'bs'
+            ? 'Kamera nije dostupna. Provjerite da li koristite HTTPS vezu.'
+            : 'Camera is unavailable. Please ensure you are using HTTPS.'
+        );
+        setIsStartingCamera(false);
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+        stream.getTracks().forEach((t) => t.stop());
+      } catch (permErr) {
+        console.warn('[QR Scanner] Camera permission denied:', permErr);
         setCameraError(
           lang === 'bs'
             ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
@@ -143,10 +167,11 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
       html5QrCodeRef.current = html5QrCode;
 
       const onScanSuccess = async (decodedText: string) => {
+        if (scanInProgressRef.current) return;
         const now = Date.now();
-        // Debounce rapid duplicate scans (ignore if within 500 ms)
-        if (scanInProgressRef.current && now - (scanInProgressRef.current as any) < 500) return;
-        (scanInProgressRef.current as any) = now;
+        // Debounce rapid duplicate scans (ignore if within 500 ms)
+        if (now - lastScanTimeRef.current < 500) return;
+        lastScanTimeRef.current = now;
         const trimmedText = decodedText?.trim() ?? '';
         const target = findQuestTargetFromQr(trimmedText);
 
@@ -163,42 +188,10 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
         // Record in local scan ledger for history tracking
         try {
-          // Request camera permission before initializing Html5Qrcode
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true })
-            // Immediately stop the tracks – we only needed the permission grant
-            stream.getTracks().forEach(t => t.stop())
-          } catch (permErr) {
-            console.warn('[QR Scanner] Camera permission denied:', permErr)
-            setCameraError(
-              lang === 'bs'
-                ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
-                : 'Camera permission denied. Enable camera access and retry.'
-            )
-            setIsStartingCamera(false)
-            return
-          }
-
           const { value } = await Preferences.get({ key: 'tuzla_scan_ledger' });
           let ledger: any[] = [];
           if (value) {
             try {
-          // Request camera permission before initializing Html5Qrcode
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true })
-            // Immediately stop the tracks – we only needed the permission grant
-            stream.getTracks().forEach(t => t.stop())
-          } catch (permErr) {
-            console.warn('[QR Scanner] Camera permission denied:', permErr)
-            setCameraError(
-              lang === 'bs'
-                ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
-                : 'Camera permission denied. Enable camera access and retry.'
-            )
-            setIsStartingCamera(false)
-            return
-          }
-
               ledger = JSON.parse(value);
             } catch (_) { }
           }
@@ -283,22 +276,6 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
         let completion: { ok: boolean; code?: string; xp_awarded?: number; xp_total?: number; level?: number };
         try {
-          // Request camera permission before initializing Html5Qrcode
-          try {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true })
-            // Immediately stop the tracks – we only needed the permission grant
-            stream.getTracks().forEach(t => t.stop())
-          } catch (permErr) {
-            console.warn('[QR Scanner] Camera permission denied:', permErr)
-            setCameraError(
-              lang === 'bs'
-                ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
-                : 'Camera permission denied. Enable camera access and retry.'
-            )
-            setIsStartingCamera(false)
-            return
-          }
-
           completion = await onRewardFound(target.id, trimmedText, gpsFix);
         } catch (_) {
           completion = { ok: false, code: 'quest_completion_failed' };
@@ -396,9 +373,51 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         });
         setTimeout(() => setScannerFeedback(null), 3000);
         onClose();
+      };
 
+      const scanConfig = {
+        fps: scannerFps,
+        qrbox: (viewfinderWidth: number, viewfinderHeight: number) => {
+          const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
+          const size = Math.max(180, Math.floor(minEdge * 0.72));
+          return { width: size, height: size };
+        },
+        aspectRatio: 1,
+      };
 
+      try {
+        await html5QrCode.start(
+          { facingMode: 'environment' },
+          scanConfig,
+          onScanSuccess,
+          () => {
+            // Ignore per-frame decode misses
+          }
+        );
+      } catch (facingErr) {
+        console.warn('[QR Scanner] facingMode environment failed, falling back to device list:', facingErr);
+        const cameras = await Html5Qrcode.getCameras();
+        if (!cameras || cameras.length === 0) {
+          throw new Error('No cameras found on this device');
+        }
+        const preferred =
+          cameras.find((cam) => /back|rear|environment/i.test(cam.label)) || cameras[cameras.length - 1];
+        await html5QrCode.start(
+          preferred.id,
+          scanConfig,
+          onScanSuccess,
+          () => {
+            // Ignore per-frame decode misses
+          }
+        );
       }
+
+      if (!isOpenRef.current) {
+        await stopScanner();
+        return;
+      }
+
+      setIsStartingCamera(false);
     } catch (err: any) {
       console.error('[QR Scanner] Initialization error:', err);
       setIsStartingCamera(false);
