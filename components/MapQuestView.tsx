@@ -4,13 +4,12 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { globalPMTilesProtocol, ensureTuzlaOfflineMapDownloaded } from '../utils/pmtilesProtocol.ts';
 import { OFFLINE_STYLE_SPEC } from '../utils/offlineMapStyle.ts';
 import { motion, AnimatePresence } from 'framer-motion';
-import { QrCode, Navigation, Info, X, Compass, Trophy, Layers, Check, ChevronUp, ChevronDown, Play, Map as MapIcon } from 'lucide-react';
+import { Navigation, Info, X, Layers, Check, Play, Map as MapIcon, Footprints } from 'lucide-react';
 import { AppFeatures } from '../utils/platform.ts';
 import { Language } from '../types.ts';
 import { TUZLA_CENTER, LOCATIONS } from '../constants.tsx';
-import { useNetwork } from '../hooks/useNetwork.ts';
-import { useQuestRuntimePolicy } from '../hooks/useQuestRuntimePolicy.ts';
 import { useGeolocationWatcher } from '../hooks/useGeolocationWatcher.ts';
+import { useQuestStepCounter } from '../hooks/useQuestStepCounter.ts';
 import { Capacitor } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { getDistance } from '../utils/geoUtils.ts';
@@ -27,6 +26,7 @@ import { useGlobalApp } from '../contexts/GlobalAppContext.tsx';
 import { getQuestProximityNotification } from '../constants/questNotificationTemplates.ts';
 import { isWithinQuestProximity } from '../utils/questProximity.ts';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer.tsx';
+import { QuestStepCounterModal } from './QuestStepCounterModal.tsx';
 export interface MapQuestViewProps {
   lang: Language; features: AppFeatures; unlockedRewards: string[];
   onRewardFound: (id: string, qrPayload: string, position: { lat: number; lon: number } | null) => Promise<{ ok: boolean; code?: string; xp_awarded?: number; xp_total?: number; level?: number }>;
@@ -139,8 +139,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const { playNarration, currentNarration, isPlaying, pauseNarration } = useAudioGuide();
   const mapContainer = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
-  const [pitch, setPitch] = useState<number>(55);
-  const [bearing, setBearing] = useState<number>(-15);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isOfflineMode, setIsOfflineMode] = useState(false);
   const [activeStyle, setActiveStyle] = useState<string>(GEOAPIFY_MAPTILER_3D);
@@ -150,14 +148,10 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const [selectedNavTarget, setSelectedNavTarget] = useState<{ name: string; lat: number; lon: number } | null>(null);
   const [isNavigating, setIsNavigating] = useState(false);
   const [playingQuestVideo, setPlayingQuestVideo] = useState<{ url: string; title: string } | null>(null);
-  const [playingQuestPanorama, setPlayingQuestPanorama] = useState<{ url: string; title: string; haov?: number } | null>(null);
   const [showLayerMenu, setShowLayerMenu] = useState(false);
-  const [routeDistance, setRouteDistance] = useState<number | null>(null);
-  const [routeTime, setRouteTime] = useState<number | null>(null);
-  const [isRouteLoading, setIsRouteLoading] = useState(false);
   const [showRules, setShowRules] = useState(false);
   const [showIllustratedMap, setShowIllustratedMap] = useState(false);
-  const [isHudHidden, setIsHudHidden] = useState(false);
+  const [showStepCounter, setShowStepCounter] = useState(false);
   const [proximityNotice, setProximityNotice] = useState<string | null>(null);
   const proximityNoticeTimerRef = useRef<number | null>(null);
 
@@ -289,17 +283,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     (window as any).playQuestVideo = (videoUrl: string, title?: string) => {
       setPlayingQuestVideo({ url: videoUrl, title: title || (lang === 'bs' ? 'Cinematic Video' : 'Cinematic Video') });
     };
-    (window as any).openQuestPanorama = (panoramaUrl: string, title?: string, haov: number = 270) => {
-      const popups = document.getElementsByClassName('maplibregl-popup');
-      for (let i = 0; i < popups.length; i++) {
-        (popups[i] as HTMLElement).remove();
-      }
-      setPlayingQuestPanorama({
-        url: panoramaUrl,
-        title: title || (lang === 'bs' ? 'Panoramski Prikaz 270°' : '270° Panoramic View'),
-        haov: haov || 270
-      });
-    };
     (window as any).playPoiAudio = (poiId: string, poiTitle: string, audioUrl?: string) => {
       const target = QUEST_TARGETS.find(t => t.id === poiId);
       const audioSrc = audioUrl || target?.audio;
@@ -333,7 +316,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     return () => {
       delete (window as any).startNavigationFromPopup;
       delete (window as any).playQuestVideo;
-      delete (window as any).openQuestPanorama;
       delete (window as any).playPoiAudio;
       delete (window as any).openQrScannerFromPopup;
       delete (window as any).openTvrtkoScratch;
@@ -374,8 +356,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
       preloadPoiMarkerImages(mapInstance);
       mapInstance.on('styleimagemissing', (e: any) => handlePoiMarkerMissingImage(mapInstance, e.id));
       mapInstance.dragRotate.enable(); mapInstance.touchPitch.enable(); mapInstance.touchZoomRotate.enable();
-      mapInstance.on('pitch', () => setPitch(Math.round(mapInstance.getPitch())));
-      mapInstance.on('rotate', () => setBearing(Math.round(mapInstance.getBearing())));
       if (mapInstance.getStyle().name?.toLowerCase().includes('maptiler') || (mapInstance as any)._requestedStyleURL?.includes('geoapify')) applyGeoapifyPaintOverrides(mapInstance);
       mapInstance.addControl(new maplibregl.NavigationControl({ showCompass: true, visualizePitch: true }), 'bottom-right');
       if (initialStyle === OFFLINE_STYLE_SPEC) {
@@ -481,8 +461,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
           audio: target.audio,
           audioByLang: target.audioByLang,
           video: target.video,
-          panorama: target.panorama,
-          panoramaHaov: target.panoramaHaov,
           coordinates: [coords.lat, coords.lon],
           category: target.category || matchedLoc?.category,
         },
@@ -528,7 +506,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         if (map.current.getSource('route-source')) map.current.removeSource('route-source');
       } catch (err) { console.warn('Error clearing route layers:', err); }
     }
-    setRouteDistance(null); setRouteTime(null);
   };
 
   const drawRouteOnMap = (geojsonData: any) => {
@@ -567,7 +544,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
 
   const calculateRoute = async (startLoc: [number, number], target: { name: string; lat: number; lon: number }) => {
     if (!map.current || !isLoaded) return;
-    setIsRouteLoading(true);
 
     const startLng = startLoc[0];
     const startLat = startLoc[1];
@@ -598,9 +574,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         if (res.ok) {
           const data = await res.json();
           if (data && data.features && data.features.length > 0) {
-            const routeFeature = data.features[0];
-            setRouteDistance(routeFeature.properties?.distance ?? distMeters);
-            setRouteTime(routeFeature.properties?.time ?? (distMeters / 1.4));
             drawRouteOnMap(data);
             if (map.current) {
               map.current.flyTo({
@@ -618,8 +591,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
       throw new Error('Fallback direct line required');
     } catch (error) {
       console.warn('Geoapify route fallback triggered, drawing direct navigation purple line:', error);
-      setRouteDistance(distMeters);
-      setRouteTime(distMeters / 1.4);
       drawRouteOnMap(fallbackGeoJson);
       if (map.current) {
         map.current.flyTo({
@@ -630,8 +601,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
           duration: 2000
         });
       }
-    } finally {
-      setIsRouteLoading(false);
     }
   };
 
@@ -647,6 +616,17 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const { position: rawGeoPosition } = useGeolocationWatcher({
     requestPermission: true,
     onError: (err) => console.error("MapQuest Geolocation Error:", err),
+  });
+
+  const {
+    isEnabled: isStepCounterEnabled,
+    toggleEnabled: toggleStepCounter,
+    stepsByPhase,
+    totalSteps,
+    resetSteps,
+  } = useQuestStepCounter({
+    currentPhase,
+    geoPosition: rawGeoPosition ? { lat: rawGeoPosition.lat, lng: rawGeoPosition.lng } : null,
   });
 
   const hasFlownToUserRef = useRef<boolean>(false);
@@ -686,7 +666,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
       if (!userMarkerRef.current) {
         const el = document.createElement('div');
         el.className = 'user-gps-marker';
-        el.innerHTML = `<div class="relative flex items-center justify-center w-6 h-6"><div class="absolute w-full h-full bg-blue-500 rounded-full animate-ping opacity-75"></div><div style="background:#3b82f6;width:20px;height:20px;border-radius:50%;border:3px solid #fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(59,130,246,0.8);"><div style="width:6px;height:6px;background:#fff;border-radius:50%;"></div></div></div>`;
+        el.innerHTML = `<div class="relative flex items-center justify-center w-6 h-6"><div class="absolute w-full h-full bg-blue-500 rounded-full animate-ping opacity-75"></div><div style="background:#3b82f6;width:20px;height:20px;border-radius:50%;border:3px solid #ffe134ff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(0, 4, 211, 0.8);"><div style="width:6px;height:6px;background:#fff;border-radius:50%;"></div></div></div>`;
         userMarkerRef.current = new maplibregl.Marker(el).setLngLat([longitude, latitude]).addTo(map.current);
       } else {
         userMarkerRef.current.setLngLat([longitude, latitude]);
@@ -708,13 +688,13 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     const target =
       (selectedNavTarget
         ? QUEST_TARGETS.find(
-            (t) =>
-              t.id === selectedNavTarget.name ||
-              t.name.en === selectedNavTarget.name ||
-              t.name.bs === selectedNavTarget.name ||
-              t.name.de === selectedNavTarget.name ||
-              t.name.tr === selectedNavTarget.name
-          )
+          (t) =>
+            t.id === selectedNavTarget.name ||
+            t.name.en === selectedNavTarget.name ||
+            t.name.bs === selectedNavTarget.name ||
+            t.name.de === selectedNavTarget.name ||
+            t.name.tr === selectedNavTarget.name
+        )
         : undefined) || QUEST_TARGETS.find((t) => t.id === activeTargetId);
 
     if (!target) return;
@@ -811,20 +791,12 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     })();
   }, [isNavigating, selectedNavTarget, activeTargetId, userLocation, unlockedRewards, lang]);
 
-  const handleEndNavigation = () => {
-    setIsNavigating(false); setSelectedNavTarget(null); setRouteDistance(null); setRouteTime(null);
-    if (onClearNavigation) onClearNavigation();
-  };
-
   useEffect(() => {
     if (map.current) {
       const timer = setTimeout(() => { map.current?.resize(); }, 100);
       return () => clearTimeout(timer);
     }
   }, []);
-
-  const unlockedItemsCount = unlockedRewards.length;
-  const totalItemsCount = QUEST_TARGETS.length;
 
   return (
     <div className="h-[calc(100vh-70px)] w-full relative flex flex-col overflow-hidden bg-slate-950 font-quicksand select-none">
@@ -968,6 +940,21 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         >
           <Navigation size={16} />
         </button>
+        <button
+          onClick={() => setShowStepCounter(true)}
+          className={`relative w-9 h-9 flex items-center justify-center backdrop-blur-xl border rounded-full shadow-lg active:scale-95 transition-all ${
+            isStepCounterEnabled
+              ? 'bg-emerald-600/90 border-emerald-400/60 text-white hover:bg-emerald-500'
+              : 'bg-slate-900/90 border-amber-400/30 text-amber-300 hover:text-white'
+          }`}
+          title={lang === 'bs' ? 'Brojač Koraka' : lang === 'de' ? 'Schrittzähler' : lang === 'tr' ? 'Adım Sayar' : 'Step Counter'}
+          aria-label="Open step counter"
+        >
+          <Footprints size={16} />
+          {isStepCounterEnabled && (
+            <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-emerald-300 ring-2 ring-slate-950" />
+          )}
+        </button>
         <button onClick={() => setShowRules((prev) => !prev)} className="w-9 h-9 flex items-center justify-center bg-slate-900/90 backdrop-blur-xl border border-purple-400/30 rounded-full shadow-lg text-purple-400 hover:text-white active:scale-95 transition-all" title={lang === 'bs' ? 'Pravila Potrage' : 'Quest Rules'}><Info size={16} /></button>
         <button onClick={() => setShowLayerMenu((prev) => !prev)} className="w-9 h-9 flex items-center justify-center bg-slate-900/90 backdrop-blur-xl border border-purple-400/40 rounded-full shadow-xl text-purple-400 hover:text-white hover:border-purple-400 active:scale-95 transition-all" title={lang === 'bs' ? 'Promijeni Sloj Mape' : 'Switch Map Layer'}><Layers size={16} /></button>
       </div>
@@ -1003,6 +990,19 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         )}
       </AnimatePresence>
 
+
+      <QuestStepCounterModal
+        isOpen={showStepCounter}
+        onClose={() => setShowStepCounter(false)}
+        lang={lang}
+        isEnabled={isStepCounterEnabled}
+        onToggleEnabled={toggleStepCounter}
+        stepsByPhase={stepsByPhase}
+        totalSteps={totalSteps}
+        currentPhase={currentPhase}
+        isGrandFinaleDone={isGrandFinaleDone}
+        onReset={resetSteps}
+      />
 
       {!isGrandFinaleDone && (
         <QrScannerModal

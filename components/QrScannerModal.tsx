@@ -59,7 +59,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         const max = zoomFeat.max();
         await zoomFeat.apply(Math.min(Math.max(zoom, min), max));
       }
-    } catch (_) {}
+    } catch (_) { }
 
     try {
       const container = document.getElementById(scannerContainerId);
@@ -69,7 +69,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         video.style.transform = zoom > 1 ? `scale(${zoom})` : 'none';
         video.style.transition = 'transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1)';
       }
-    } catch (_) {}
+    } catch (_) { }
   };
 
   // Scanner initialization lifecycle
@@ -122,6 +122,10 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
       html5QrCodeRef.current = html5QrCode;
 
       const onScanSuccess = async (decodedText: string) => {
+        const now = Date.now();
+        // Debounce rapid duplicate scans (ignore if within 500 ms)
+        if (scanInProgressRef.current && now - (scanInProgressRef.current as any) < 500) return;
+        (scanInProgressRef.current as any) = now;
         const trimmedText = decodedText?.trim() ?? '';
         const target = findQuestTargetFromQr(trimmedText);
 
@@ -324,80 +328,7 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         setTimeout(() => setScannerFeedback(null), 3000);
         onClose();
 
-        // Auto-open reward HTML if this target has one (e.g. Povelja Kulina Bana for Trg Slobode)
-        if (target.rewardHtml) {
-          const rewardTitle = target.name[lang as keyof typeof target.name] || target.name.en || target.name.bs;
-          setTimeout(() => {
-            setActiveRewardHtml({ url: target.rewardHtml!, title: rewardTitle });
-          }, 800);
-        }
-      };
 
-      const qrConfig = {
-        fps: Math.max(scannerFps, 15),
-        qrbox: (viewfinderWidth: number, viewfinderHeight: number) => {
-          const minEdge = Math.min(viewfinderWidth, viewfinderHeight);
-          const size = Math.floor(minEdge * 0.88);
-          return { width: size, height: size };
-        },
-        disableFlip: false,
-      };
-
-      const startWithFreshInstance = async (cameraConfig: string | { facingMode: string }) => {
-        const instance = new Html5Qrcode(scannerContainerId, { verbose: false });
-        html5QrCodeRef.current = instance;
-        await instance.start(cameraConfig, qrConfig, onScanSuccess, () => { });
-        return instance;
-      };
-
-      try {
-        await html5QrCode.start({ facingMode: 'environment' }, qrConfig, onScanSuccess, () => { });
-        setIsStartingCamera(false);
-        setZoomLevel(1);
-        if (!isOpenRef.current) {
-          stopScanner();
-          return;
-        }
-        // Best-effort HD upgrade after camera is already running
-        html5QrCode.applyVideoConstraints({
-          width: { min: 1080, ideal: 1920 },
-          height: { min: 720, ideal: 1080 },
-        }).catch(() => { });
-      } catch (err) {
-        console.warn('[QR Scanner] Environment camera failed, trying fallback to any camera...', err);
-        try {
-          try {
-            html5QrCode.clear();
-          } catch (_) { }
-          html5QrCodeRef.current = null;
-
-          const devices = await Html5Qrcode.getCameras();
-          if (devices && devices.length > 0) {
-            await new Promise((resolve) => setTimeout(resolve, 250));
-            const backCam = devices.find(d => /back|rear|environment/i.test(d.label)) || devices[devices.length - 1];
-            const fallbackInstance = await startWithFreshInstance(backCam.id);
-            setIsStartingCamera(false);
-            setZoomLevel(1);
-            if (!isOpenRef.current) {
-              stopScanner();
-              return;
-            }
-            fallbackInstance.applyVideoConstraints({
-              width: { min: 1080, ideal: 1920 },
-              height: { min: 720, ideal: 1080 },
-            }).catch(() => { });
-          } else {
-            throw new Error('No cameras found on device.');
-          }
-        } catch (fallbackErr: any) {
-          console.error('[QR Scanner] Fallback failed:', fallbackErr);
-          setIsStartingCamera(false);
-          setCameraError(
-            lang === 'bs'
-              ? 'Kamera nije dostupna ili nema dozvole. Omogućite pristup kameri i pokušajte ponovo.'
-              : 'Camera unavailable or permission denied. Enable camera access and try again.'
-          );
-        }
       }
     } catch (err: any) {
       console.error('[QR Scanner] Initialization error:', err);
@@ -543,11 +474,10 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
                       key={z}
                       type="button"
                       onClick={() => applyZoom(z)}
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-black transition-all ${
-                        zoomLevel === z
-                          ? 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-md scale-105'
-                          : 'text-sky-200/80 hover:text-white active:scale-95'
-                      }`}
+                      className={`px-2 py-0.5 rounded-full text-[11px] font-black transition-all ${zoomLevel === z
+                        ? 'bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 shadow-md scale-105'
+                        : 'text-sky-200/80 hover:text-white active:scale-95'
+                        }`}
                     >
                       {z}x
                     </button>

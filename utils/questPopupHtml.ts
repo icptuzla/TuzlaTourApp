@@ -33,7 +33,6 @@ export const generateQuestPopupHtml = (
     || loc.audio
     || '') as string;
   const hasVideo = Boolean(loc.video);
-  const hasPanorama = Boolean(loc.panorama);
 
   return `
     <div style="padding: 14px 14px 16px; font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif; background: #0f172a; color: #ffffff; border-radius: 20px; border: 1.5px solid ${markerColor}66; box-shadow: 0 20px 40px rgba(0,0,0,0.6); width: 280px; max-width: calc(100vw - 32px); box-sizing: border-box;">
@@ -88,12 +87,6 @@ export const generateQuestPopupHtml = (
       ${(loc.id === 'tvrtko_park' || loc.id === 'tvrtko') && isUnlocked ? `
         <button onclick="window.openTvrtkoScratch && window.openTvrtkoScratch()" style="width: 100%; min-height: 34px; margin-top: 6px; padding: 8px; background: rgba(245, 158, 11, 0.25); color: #fbbf24; border: 1.5px solid rgba(251, 191, 36, 0.6); border-radius: 10px; font-weight: 900; font-family: 'Quicksand', sans-serif; cursor: pointer; text-transform: uppercase; font-size: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;">
           🪙 ${lang === 'bs' ? 'Otvori Scratch Karticu' : 'Scratch For Reward'}
-        </button>
-      ` : ''}
-
-      ${hasPanorama ? `
-        <button onclick="window.openQuestPanorama && window.openQuestPanorama('${loc.panorama}', '${escapedTitle}', ${loc.panoramaHaov || 270})" style="width: 100%; min-height: 34px; margin-top: 6px; padding: 8px; background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.4); border-radius: 10px; font-weight: 800; font-family: 'Quicksand', sans-serif; cursor: pointer; text-transform: uppercase; font-size: 10px; display: flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;">
-          🔄 ${lang === 'bs' ? '360° Panorama' : '360° Panorama'}
         </button>
       ` : ''}
     </div>

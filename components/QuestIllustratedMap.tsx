@@ -76,7 +76,7 @@ const QuestIllustratedMap: React.FC<QuestIllustratedMapProps> = ({
       aria-label={copy.title}
     >
       {/* MINIMAL TOP BANNER - STRICTLY ABOVE THE IMAGE, ZERO OVERLAY ON MAP */}
-      <header className="shrink-0 z-20 flex items-center justify-between gap-2 bg-slate-950 px-2 py-1 border-b border-amber-400/20 text-white h-8">
+      <header className="shrink-0 z-20 flex items-center justify-between gap-3 bg-slate-950 px-3 py-2 border-b border-amber-400/20 text-white h-11">
         {selected ? (
           // When a landmark is clicked, actions show here in the top bar above the map
           <div className="flex items-center justify-between w-full gap-2 text-xs">
@@ -122,7 +122,7 @@ const QuestIllustratedMap: React.FC<QuestIllustratedMapProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="flex h-5 w-5 shrink-0 items-center justify-center rounded border border-white/15 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-colors"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-white/15 bg-white/10 text-white hover:bg-white/20 active:scale-95 transition-colors"
               aria-label={copy.close}
             >
               <ArrowLeft size={12} />
