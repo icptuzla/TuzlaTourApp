@@ -1,4 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Capacitor } from '@capacitor/core';
+import { Camera as CapacitorCamera } from '@capacitor/camera';
 import { Html5Qrcode } from 'html5-qrcode';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Globe, CheckCircle2, Lock, Play, X, Trophy, BookOpen, Camera, RefreshCw, AlertCircle, ZoomIn } from 'lucide-react';
@@ -104,6 +106,25 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
     setCameraError(null);
     setIsStartingCamera(true);
 
+        // Android runtime permission via Capacitor
+    if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') {
+      try {
+        const status = await CapacitorCamera.requestPermissions();
+        if (status.camera !== 'granted') {
+          throw new Error('Camera permission not granted');
+        }
+      } catch (permErr) {
+        console.warn('[QR Scanner] Android camera permission denied:', permErr);
+        setCameraError(
+          lang === 'bs'
+            ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
+            : 'Camera permission denied. Enable camera access and retry.'
+        );
+        setIsStartingCamera(false);
+        return;
+      }
+    }
+
     // Stop any existing scanner instance first
     if (html5QrCodeRef.current) {
       try {
@@ -142,10 +163,42 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
         // Record in local scan ledger for history tracking
         try {
+          // Request camera permission before initializing Html5Qrcode
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true })
+            // Immediately stop the tracks – we only needed the permission grant
+            stream.getTracks().forEach(t => t.stop())
+          } catch (permErr) {
+            console.warn('[QR Scanner] Camera permission denied:', permErr)
+            setCameraError(
+              lang === 'bs'
+                ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
+                : 'Camera permission denied. Enable camera access and retry.'
+            )
+            setIsStartingCamera(false)
+            return
+          }
+
           const { value } = await Preferences.get({ key: 'tuzla_scan_ledger' });
           let ledger: any[] = [];
           if (value) {
             try {
+          // Request camera permission before initializing Html5Qrcode
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true })
+            // Immediately stop the tracks – we only needed the permission grant
+            stream.getTracks().forEach(t => t.stop())
+          } catch (permErr) {
+            console.warn('[QR Scanner] Camera permission denied:', permErr)
+            setCameraError(
+              lang === 'bs'
+                ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
+                : 'Camera permission denied. Enable camera access and retry.'
+            )
+            setIsStartingCamera(false)
+            return
+          }
+
               ledger = JSON.parse(value);
             } catch (_) { }
           }
@@ -230,6 +283,22 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
 
         let completion: { ok: boolean; code?: string; xp_awarded?: number; xp_total?: number; level?: number };
         try {
+          // Request camera permission before initializing Html5Qrcode
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true })
+            // Immediately stop the tracks – we only needed the permission grant
+            stream.getTracks().forEach(t => t.stop())
+          } catch (permErr) {
+            console.warn('[QR Scanner] Camera permission denied:', permErr)
+            setCameraError(
+              lang === 'bs'
+                ? 'Dozvola za kameru je odbijena. Omogućite pristup kameri i pokušajte ponovo.'
+                : 'Camera permission denied. Enable camera access and retry.'
+            )
+            setIsStartingCamera(false)
+            return
+          }
+
           completion = await onRewardFound(target.id, trimmedText, gpsFix);
         } catch (_) {
           completion = { ok: false, code: 'quest_completion_failed' };
