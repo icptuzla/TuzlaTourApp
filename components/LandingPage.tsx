@@ -25,6 +25,8 @@ import { getAppFeatures } from '../utils/platform';
 interface LandingPageProps {
   lang: Language;
   onNavigate?: (tab: AppTab, options?: { openScanner?: boolean }) => void;
+  onVideoStart?: () => void;
+  onVideoEnd?: () => void;
 }
 
 const copy = {
@@ -138,7 +140,7 @@ const pannonicaImageByLanguage: Record<Language, string> = {
   tr: '/assets/PannonicaTR.webp',
 };
 
-const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate }) => {
+const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStart, onVideoEnd }) => {
   const t = (copy as any)[lang] || copy.en;
   const pannonicaImage = pannonicaImageByLanguage[lang] || pannonicaImageByLanguage.en;
   const { openGallery } = useImage();
@@ -192,6 +194,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate }) => {
             if (isMounted) {
               setIsHeroPlaying(true);
               setIsHeroReady(true);
+              onVideoStart?.();
               try {
                 sessionStorage.setItem('tuzla_hero_video_played', 'true');
               } catch {}
@@ -257,6 +260,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate }) => {
     // Stop playback after the first play completes
     setIsHeroPlaying(false);
     setHasVideoEnded(true);
+    onVideoEnd?.();
     try {
       sessionStorage.setItem('tuzla_hero_video_played', 'true');
     } catch {}
