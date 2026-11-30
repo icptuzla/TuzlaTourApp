@@ -155,6 +155,19 @@ const AppContent: React.FC = () => {
   const [navigationTarget, setNavigationTarget] = useState<any | null>(null);
   const [autoOpenScanner, setAutoOpenScanner] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const scrollToTop = () => {
+      if (mainRef.current) {
+        mainRef.current.scrollTop = 0;
+      }
+      window.scrollTo(0, 0);
+    };
+    scrollToTop();
+    const rafId = requestAnimationFrame(scrollToTop);
+    return () => cancelAnimationFrame(rafId);
+  }, [location.pathname]);
 
 
   const completeQuest = async (
@@ -199,6 +212,8 @@ const AppContent: React.FC = () => {
     const path = getPathFromTab(tab);
     if (location.pathname !== path) {
       navigate(path);
+    } else if (mainRef.current) {
+      mainRef.current.scrollTop = 0;
     }
     setAutoOpenScanner(options?.openScanner || false);
     setIsDrawerOpen(false);
@@ -333,6 +348,7 @@ const AppContent: React.FC = () => {
           }}
         >
           <main
+            ref={mainRef}
             className="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain flex flex-col w-full min-w-0"
             style={{
               WebkitOverflowScrolling: 'touch',

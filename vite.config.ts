@@ -51,10 +51,8 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         },
         includeAssets: [
           // Critical UI icons & logos precached for offline shell
-          'assets/Gallery/heroo.webp',
           'assets/slaptz.webp',
           'assets/Questcard.webp',
-          'assets/bus.webp',
           'assets/Gallery/QuestQRLocations/mapa.webp',
           'assets/Gallery/QuestQRLocations/jelo.webp',
           'assets/panonikalogo.webp',
@@ -62,7 +60,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           'assets/icons/TuzlaTourAppLogo512x512.webp',
           'assets/x.svg',
           'assets/bluesky.svg',
-
           'favicon.ico',
           'resources/TuzlaTourAppLogo96x96.png',
           'resources/TuzlaTourAppLogo192x192.png',

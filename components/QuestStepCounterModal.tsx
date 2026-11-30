@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Footprints, Power, RotateCcw, X, CheckCircle2, Sparkles } from 'lucide-react';
+import { Footprints, Power, RotateCcw, X, CheckCircle2, Activity } from 'lucide-react';
 import { Language } from '../types.ts';
 import { METERS_PER_STEP, PhaseStepsMap, QuestPhaseNumber } from '../hooks/useQuestStepCounter.ts';
 
@@ -48,9 +48,9 @@ const COPY: Record<
     close: 'Zatvori',
     phases: {
       1: 'Faza 1 • Stari Grad',
-      2: 'Faza 2 • Panonska Jezera',
-      3: 'Faza 3 • Kultura & Umjetnost',
-      4: 'Faza 4 • Veliko Finale',
+      2: 'Faza 2 • Srednjovjekovna Bosanska Kraljevina',
+      3: 'Faza 3 • Panonski Mornar',
+      4: 'Faza 4 • Bingo Finale',
     },
   },
   en: {
@@ -67,9 +67,9 @@ const COPY: Record<
     close: 'Close',
     phases: {
       1: 'Phase 1 • Old Town',
-      2: 'Phase 2 • Pannonian Lakes',
-      3: 'Phase 3 • Culture & Art',
-      4: 'Phase 4 • Grand Finale',
+      2: 'Phase 2 • Medieval Bosnian Kingdom',
+      3: 'Phase 3 • Pannonian Sailor',
+      4: 'Phase 4 • Bingo Final',
     },
   },
   de: {
@@ -86,9 +86,9 @@ const COPY: Record<
     close: 'Schließen',
     phases: {
       1: 'Phase 1 • Altstadt',
-      2: 'Phase 2 • Pannonische Seen',
-      3: 'Phase 3 • Kultur & Kunst',
-      4: 'Phase 4 • Großes Finale',
+      2: 'Phase 2 • Mittelalterliches Bosnisches Königreich',
+      3: 'Phase 3 • Pannonischer Seemann',
+      4: 'Phase 4 • Bingo Finale',
     },
   },
   tr: {
@@ -105,9 +105,9 @@ const COPY: Record<
     close: 'Kapat',
     phases: {
       1: 'Aşama 1 • Eski Şehir',
-      2: 'Aşama 2 • Panonya Gölleri',
-      3: 'Aşama 3 • Kültür & Sanat',
-      4: 'Aşama 4 • Büyük Final',
+      2: 'Aşama 2 • Orta Çağ Bosna Krallığı',
+      3: 'Aşama 3 • Panonyalı Denizci',
+      4: 'Aşama 4 • Bingo Finali',
     },
   },
 };
@@ -249,7 +249,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
                           {isDone ? (
                             <CheckCircle2 size={13} className="shrink-0 text-emerald-400" />
                           ) : isActive ? (
-                            <Sparkles size={13} className="shrink-0 text-amber-300" />
+                            <Activity size={13} className="shrink-0 text-amber-300" />
                           ) : (
                             <span className="h-2 w-2 shrink-0 rounded-full bg-slate-600 ml-0.5 mr-0.5" />
                           )}
