@@ -575,7 +575,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang }) => {
       phone: '+387 35 360 725',
       rawPhone: '+38735360725',
       altPhone: '+387 62 979 333 (Viber)',
-      desc: 'Largest official city taxi dispatch network in Tuzla. 24/7 service with calibrated taximeters.',
+      desc: 'Largest official city taxi dispatch network in Tuzla. 24/7 service.',
       airportFare: '~30–40 BAM (€15–20)'
     },
     {
@@ -694,7 +694,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang }) => {
       bookWizz: 'Book on WizzAir.com',
       airportSite: ' TZL Airport Website',
       taxiHeader: 'Licensed Radio Taxi Dispatch',
-      taxiSub: ' taxis in Tuzla operate with calibrated taximeters. Standard airport to city center fare is ~30–40 BAM (€15–20).',
+      taxiSub: 'Standard airport to city center fare is ~30–40 BAM (€15–20).',
       callNow: 'Call Dispatch Now',
       rentacarHeader: 'Car Rental at TZL Terminal',
       rentacarSub: 'Car rental desks are located inside the arrivals hall of Tuzla Airport. Advance booking is recommended during peak season.',
@@ -750,7 +750,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang }) => {
       bookWizz: 'Rezerviši let na WizzAir.com',
       airportSite: 'Zvanična stranica Aerodroma Tuzla',
       taxiHeader: 'Licencirane taksi službe u Tuzli',
-      taxiSub: 'Zvanični taksi prevoznici voze po taksimetru. Standardna vožnja između aerodroma i centra grada košta 30–40 KM (€15–20).',
+      taxiSub: 'Standardna vožnja između aerodroma i centra grada košta 30–40 KM (€15–20).',
       callNow: 'Pozovi dispečera',
       rentacarHeader: 'Rent-a-car agencije na aerodromu TZL',
       rentacarSub: 'Šalteri rent-a-car agencija nalaze se u zoni dolazaka terminala aerodroma. Preporučuje se rezervacija unaprijed.',
@@ -1630,10 +1630,10 @@ export const Transportation: React.FC<TransportationProps> = ({ lang }) => {
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
-                  {lang === 'bs' ? 'Linija 34 (GIPS) vozi direktno ispred terminala aerodroma. Licencirani taksi prevoz dostupan je na izlazu (cca 30 KM do centra Tuzle).' :
-                    lang === 'de' ? 'Die Buslinie 34 (GIPS) hält direkt vor dem Terminal. Offizielle Taxis stehen am Ausgang bereit (ca. 30 BAM ins Zentrum).' :
-                      lang === 'tr' ? '34 numaralı GIPS otobüsü terminalin tam önünden kalkar. Çıkışta lisanslı taksiler mevcuttur (Tuzla merkezine yaklaşık 30 KM).' :
-                        'Bus Line 34 (GIPS) departs directly in front of the terminal. Official licensed taxis available at arrivals (~30 BAM to Tuzla center).'}
+                  {lang === 'bs' ? 'Linija 34 (GIPS) vozi direktno ispred terminala aerodroma. Licencirani taksi prevoz dostupan je na izlazu (cca 30-40 KM do centra Tuzle).' :
+                    lang === 'de' ? 'Die Buslinie 34 (GIPS) hält direkt vor dem Terminal. Offizielle Taxis stehen am Ausgang bereit (ca. 30-40 BAM ins Zentrum).' :
+                      lang === 'tr' ? '34 numaralı GIPS otobüsü terminalin tam önünden kalkar. Çıkışta lisanslı taksiler mevcuttur (Tuzla merkezine yaklaşık 30-40 KM).' :
+                        'Bus Line 34 (GIPS) departs directly in front of the terminal. Official licensed taxis available at arrivals (~30-40 BAM to Tuzla center).'}
                 </p>
               </div>
               <button
