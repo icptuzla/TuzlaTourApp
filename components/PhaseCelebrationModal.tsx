@@ -21,6 +21,64 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
 }) => {
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+  const [stampedVoucherUrl, setStampedVoucherUrl] = useState<string | null>(null);
+
+  // Format date as YYYY-MM-DD HH:mm:ss
+  const formatTimestamp = (date: Date) => {
+    const pad = (n: number) => String(n).padStart(2, '0');
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+  };
+
+  // Stamp ISSUED and VAŽI DO (+24h) onto DISCOUNT_PANNONIAN_SAILOR.webp for Phase 2
+  useEffect(() => {
+    if (!isOpen || phase !== 2) {
+      setStampedVoucherUrl(null);
+      return;
+    }
+
+    let cancelled = false;
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.src = '/assets/DISCOUNT_PANNONIAN_SAILOR.webp';
+    img.onload = () => {
+      if (cancelled) return;
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth || img.width;
+      canvas.height = img.naturalHeight || img.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      ctx.drawImage(img, 0, 0);
+
+      const issuedDate = new Date();
+      const validUntilDate = new Date(issuedDate.getTime() + 24 * 60 * 60 * 1000);
+      const issuedStr = formatTimestamp(issuedDate);
+      const validStr = formatTimestamp(validUntilDate);
+
+      const fontSize = Math.max(12, Math.round(canvas.width * 0.024));
+      ctx.font = `700 ${fontSize}px Inter, system-ui, sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.textBaseline = 'middle';
+
+      // Position right after "ISSUED:" and "VAŽI DO:" at the bottom bar (~90.2% height)
+      const yPos = Math.round(canvas.height * 0.902);
+      ctx.fillText(issuedStr, Math.round(canvas.width * 0.245), yPos);
+      ctx.fillText(validStr, Math.round(canvas.width * 0.625), yPos);
+
+      try {
+        setStampedVoucherUrl(canvas.toDataURL('image/webp', 0.95));
+      } catch {
+        setStampedVoucherUrl('/assets/DISCOUNT_PANNONIAN_SAILOR.webp');
+      }
+    };
+    img.onerror = () => {
+      if (!cancelled) setStampedVoucherUrl('/assets/DISCOUNT_PANNONIAN_SAILOR.webp');
+    };
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, phase]);
 
   // Trigger celebration effects on open
   useEffect(() => {
@@ -112,31 +170,31 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
       },
     },
     2: {
-      assetUrl: '/assets/povelja_kulina_bana_3d.html',
-      filename: 'Povelja_Kulina_Bana_3D.html',
+      assetUrl: '/assets/DISCOUNT_PANNONIAN_SAILOR.webp',
+      filename: 'DISCOUNT_PANNONIAN_SAILOR.webp',
       badge: {
-        bs: 'BOSANSKO KRALJEVSTVO · FAZA 2',
-        en: 'BOSNIAN KINGDOM · PHASE 2',
-        de: 'BOSNISCHES KÖNIGREICH · PHASE 2',
-        tr: 'BOSNA KRALLIĞI · AŞAMA 2',
+        bs: 'PANONSKI MORNAR · FAZA 2',
+        en: 'PANNONIAN SAILOR · PHASE 2',
+        de: 'PANNONISCHER SEEMANN · PHASE 2',
+        tr: 'PANNONIAN DENİZCİ · AŞAMA 2',
       },
       title: {
-        bs: 'Čestitamo! Završeno Bosansko kraljevstvo',
-        en: 'Congratulations! Finished "Bosnian Kingdom"',
-        de: 'Glückwunsch! Bosnisches Königreich abgeschlossen',
-        tr: 'Tebrikler! "Bosna Krallığı" tamamlandı',
+        bs: 'Čestitamo Panonski mornaru!',
+        en: 'Congratulations Pannonian Sailor!',
+        de: 'Glückwunsch Pannonischer Seemann!',
+        tr: 'Tebrikler Pannonian Denizci!',
       },
       subtitle: {
-        bs: 'Kraljevska nagrada: Kameni spomenik Povelje Kulina bana (1189) u 3D prikazu. Preuzmite ga na telefon!',
-        en: 'Royal Medieval Reward: 3D stone monument of the Charter of Kulin Ban (1189). Download it to your phone!',
-        de: 'Königliche mittelalterliche Belohnung: 3D-Steinmonument der Charta von Kulin Ban (1189). Auf das Telefon herunterladen!',
-        tr: 'Kraliyet Orta Çağ Ödülü: Kulin Ban Tüzüğü (1189) 3D taş anıtı. Telefonunuza indirin!',
+        bs: 'Osvojili ste 30% popusta na ulaznicu za Panonska jezera! Vaučer vrijedi 24 sata od trenutka izdavanja.',
+        en: 'You won a 30% discount on Pannonian Lakes entry ticket! Valid for 24 hours from the time of issue.',
+        de: 'Sie haben 30 % Rabatt auf die Eintrittskarte der Pannonischen Seen gewonnen! Gültig für 24 Stunden ab Ausstellung.',
+        tr: 'Panonya Gölleri giriş biletinde %30 indirim kazandınız! Düzenlendiği andan itibaren 24 saat geçerlidir.',
       },
       downloadLabel: {
-        bs: 'Preuzmi 3D spomenik na telefon',
-        en: 'Download 3D Monument to Phone',
-        de: '3D-Monument herunterladen',
-        tr: '3D Anıtı Telefona İndir',
+        bs: 'Preuzmi vaučer (30% popusta)',
+        en: 'Download 30% Discount Voucher',
+        de: '30%-Rabattgutschein herunterladen',
+        tr: '%30 İndirim Kuponunu İndir',
       },
       continueLabel: {
         bs: 'Nastavi potragu',
@@ -200,7 +258,8 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
   const handleDownload = async () => {
     setIsDownloading(true);
     try {
-      const response = await fetch(config.assetUrl);
+      const targetUrl = phase === 2 && stampedVoucherUrl ? stampedVoucherUrl : config.assetUrl;
+      const response = await fetch(targetUrl);
       if (!response.ok) throw new Error('Network response failed');
       const blob = await response.blob();
       const blobUrl = window.URL.createObjectURL(blob);
@@ -314,23 +373,21 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
             )}
 
             {phase === 2 && (
-              <div className="w-full h-full relative bg-[#1c1815]">
-                {/* Medieval styled banner frame */}
-                <div className="absolute top-2 left-1/2 -translate-x-1/2 z-10 px-3.5 py-1 rounded-full bg-amber-950/80 backdrop-blur-md text-[11px] font-bold text-amber-200 border border-amber-500/40 shadow-lg pointer-events-none flex items-center gap-1.5">
-                  <Crown className="w-3.5 h-3.5 text-amber-400" />
-                  {lang === 'bs' ? '3D Kameni spomenik Povelje Kulina bana' : '3D Stone Monument of Charter of Kulin Ban'}
+              <div className="w-full h-full p-4 sm:p-6 flex flex-col items-center justify-center bg-radial from-sky-950 via-slate-950 to-black overflow-y-auto">
+                <div className="relative group max-w-md w-full">
+                  <div className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-300 opacity-60 blur-md group-hover:opacity-90 transition-opacity duration-500" />
+                  <div className="relative rounded-2xl overflow-hidden border-2 border-amber-400/60 shadow-2xl bg-slate-900">
+                    <img
+                      src={stampedVoucherUrl || config.assetUrl}
+                      alt="Pannonian Sailor 30% Discount Voucher"
+                      className="w-full h-auto object-contain max-h-[50vh] sm:max-h-[55vh] mx-auto block"
+                      loading="eager"
+                    />
+                  </div>
                 </div>
-                <iframe
-                  src={config.assetUrl}
-                  title={config.title[lang] || config.title.en}
-                  className="w-full h-full border-0"
-                  style={{ minHeight: '360px' }}
-                  allow="accelerometer; autoplay; gyroscope"
-                  sandbox="allow-scripts allow-same-origin"
-                />
-                <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-stone-950/75 backdrop-blur-md text-[11px] font-bold text-amber-200/90 pointer-events-none border border-amber-500/30 shadow-md">
-                  {lang === 'bs' ? 'Dodirnite i rotirajte kameni spomenik' : 'Drag to rotate the stone monument'}
-                </div>
+                <p className="text-[11px] text-amber-300 font-bold mt-3 text-center">
+                  {lang === 'bs' ? 'Vaučer sa vremenom izdavanja i važenjem 24 sata' : 'Voucher stamped with issue time & 24-hour validity'}
+                </p>
               </div>
             )}
 
