@@ -626,7 +626,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     resetSteps,
   } = useQuestStepCounter({
     currentPhase,
-    geoPosition: rawGeoPosition ? { lat: rawGeoPosition.lat, lng: rawGeoPosition.lng } : null,
+    geoPosition: rawGeoPosition,
   });
 
   const hasFlownToUserRef = useRef<boolean>(false);
