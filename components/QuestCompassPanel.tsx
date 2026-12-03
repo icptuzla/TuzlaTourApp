@@ -13,7 +13,7 @@ import {
   isPoiRewardUnlocked,
   QuestTarget,
 } from '../constants/questData';
-import { QUEST_POI_THUMBNAILS } from './MapQuestView';
+import { QUEST_POI_THUMBNAILS } from '../constants/questThumbnails';
 import { getDistance } from '../utils/geoUtils';
 import { useCompassHeading } from '../hooks/useCompassHeading';
 
