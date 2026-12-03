@@ -8,6 +8,8 @@ import { Navigation, Info, X, Layers, Check, Play, Map as MapIcon, Footprints, B
 import { AppFeatures } from '../utils/platform.ts';
 import { Language } from '../types.ts';
 import { TUZLA_CENTER, LOCATIONS } from '../constants.tsx';
+import { QUEST_POI_THUMBNAILS } from '../constants/questThumbnails';
+export { QUEST_POI_THUMBNAILS };
 import { useGeolocationWatcher } from '../hooks/useGeolocationWatcher.ts';
 import { useQuestStepCounter } from '../hooks/useQuestStepCounter.ts';
 import { Capacitor } from '@capacitor/core';
@@ -48,20 +50,6 @@ const QUEST_TARGET_COORDS: Record<string, { lat: number; lon: number }> = {
   tvrtko_park: { lat: 44.5380826, lon: 18.6783327 },
 };
 
-export const QUEST_POI_THUMBNAILS: Record<string, string> = {
-  trg_slobode: '/assets/Gallery/QuestQRLocations/trgslobode.webp',
-  stara_cesma: '/assets/Gallery/QuestQRLocations/cesma13.webp',
-  salt_square: '/assets/Gallery/QuestQRLocations/sonitrg.webp',
-  palacinkara: '/assets/Gallery/Food/bagi.webp',
-  slana_banja: '/assets/Gallery/QuestQRLocations/Slana_Banja.webp',
-  panonika: '/assets/Gallery/QuestQRLocations/panonsko_jezero.webp',
-  slapovi: '/assets/Gallery/QuestQRLocations/tzslapovi.webp',
-  kapija: '/assets/Gallery/QuestQRLocations/kapija.webp',
-  atelje_ismet: '/assets/Gallery/QuestQRLocations/atelje.webp',
-  bingo_city_centar: '/assets/icons/Bingo-supermarket.webp',
-  mesa_selimovic: '/assets/Gallery/QuestQRLocations/TuzlaMesaS.webp',
-  tvrtko_park: '/assets/Gallery/QuestQRLocations/tvrtko.webp',
-};
 
 export const preloadPoiMarkerImages = async (mapInstance: maplibregl.Map) => {
   if (!mapInstance) return;
