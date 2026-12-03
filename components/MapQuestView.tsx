@@ -4,7 +4,7 @@ import 'maplibre-gl/dist/maplibre-gl.css';
 import { globalPMTilesProtocol, ensureTuzlaOfflineMapDownloaded } from '../utils/pmtilesProtocol.ts';
 import { OFFLINE_STYLE_SPEC } from '../utils/offlineMapStyle.ts';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Navigation, Info, X, Layers, Check, Play, Map as MapIcon, Footprints } from 'lucide-react';
+import { Navigation, Info, X, Layers, Check, Play, Map as MapIcon, Footprints, Bell } from 'lucide-react';
 import { AppFeatures } from '../utils/platform.ts';
 import { Language } from '../types.ts';
 import { TUZLA_CENTER, LOCATIONS } from '../constants.tsx';
@@ -153,6 +153,9 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const [showIllustratedMap, setShowIllustratedMap] = useState(false);
   const [showStepCounter, setShowStepCounter] = useState(false);
   const [proximityNotice, setProximityNotice] = useState<string | null>(null);
+  const [proximityNotificationsEnabled, setProximityNotificationsEnabled] = useState(() => {
+    try { return localStorage.getItem('tuzla.quest.proximity-notifications') === 'true'; } catch { return false; }
+  });
   const proximityNoticeTimerRef = useRef<number | null>(null);
 
   const showProximityNotice = (message: string) => {
@@ -174,28 +177,49 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     };
   }, []);
 
-  const ensureNotificationPermission = async (): Promise<'granted' | 'denied' | 'unavailable'> => {
+  const getNotificationPermission = async (): Promise<'granted' | 'denied' | 'unavailable'> => {
     try {
       if (Capacitor.isNativePlatform()) {
-        let perm = await LocalNotifications.checkPermissions();
-        if (perm.display === 'prompt' || perm.display === 'prompt-with-rationale') {
-          perm = await LocalNotifications.requestPermissions();
-        }
-        return perm.display === 'granted' ? 'granted' : 'denied';
+        const permission = await LocalNotifications.checkPermissions();
+        return permission.display === 'granted' ? 'granted' : 'denied';
       }
-
-      if (typeof window === 'undefined' || !('Notification' in window)) {
-        return 'unavailable';
-      }
-
-      if (Notification.permission === 'default') {
-        const res = await Notification.requestPermission();
-        return res === 'granted' ? 'granted' : 'denied';
-      }
-
+      if (typeof window === 'undefined' || !('Notification' in window)) return 'unavailable';
       return Notification.permission === 'granted' ? 'granted' : 'denied';
     } catch {
       return 'unavailable';
+    }
+  };
+
+  const handleToggleProximityNotifications = async () => {
+    if (proximityNotificationsEnabled) {
+      setProximityNotificationsEnabled(false);
+      try { localStorage.setItem('tuzla.quest.proximity-notifications', 'false'); } catch {}
+      return;
+    }
+
+    try {
+      let granted = false;
+      if (Capacitor.isNativePlatform()) {
+        let permission = await LocalNotifications.checkPermissions();
+        if (permission.display === 'prompt' || permission.display === 'prompt-with-rationale') {
+          permission = await LocalNotifications.requestPermissions();
+        }
+        granted = permission.display === 'granted';
+      } else if (typeof window !== 'undefined' && 'Notification' in window) {
+        const permission = Notification.permission === 'default'
+          ? await Notification.requestPermission()
+          : Notification.permission;
+        granted = permission === 'granted';
+      }
+
+      if (granted) {
+        setProximityNotificationsEnabled(true);
+        try { localStorage.setItem('tuzla.quest.proximity-notifications', 'true'); } catch {}
+      } else {
+        showProximityNotice(QUEST_NOTIFICATION_MESSAGES[lang]?.denied || QUEST_NOTIFICATION_MESSAGES.en.denied);
+      }
+    } catch {
+      showProximityNotice(QUEST_NOTIFICATION_MESSAGES[lang]?.unavailable || QUEST_NOTIFICATION_MESSAGES.en.unavailable);
     }
   };
 
@@ -234,7 +258,6 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const handleStartNavigation = (name: string, lat: number, lon: number) => {
     setSelectedNavTarget({ name, lat, lon });
     setIsNavigating(true);
-    void ensureNotificationPermission();
     if (map.current && userLocationRef.current) {
       map.current.flyTo({
         center: [userLocationRef.current[0], userLocationRef.current[1]],
@@ -683,7 +706,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
 
   // Trigger a one-time local notification when navigating within 10m of an unfinished quest target
   useEffect(() => {
-    if (!isNavigating || !userLocation) return;
+    if (!proximityNotificationsEnabled || !isNavigating || !userLocation) return;
 
     const target =
       (selectedNavTarget
@@ -716,7 +739,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     const msgs = QUEST_NOTIFICATION_MESSAGES[lang] || QUEST_NOTIFICATION_MESSAGES.en;
 
     void (async () => {
-      const permStatus = await ensureNotificationPermission();
+      const permStatus = await getNotificationPermission();
       if (permStatus === 'denied') {
         showProximityNotice(msgs.denied);
         return;
@@ -789,7 +812,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         showProximityNotice(msgs.failed);
       }
     })();
-  }, [isNavigating, selectedNavTarget, activeTargetId, userLocation, unlockedRewards, lang]);
+  }, [proximityNotificationsEnabled, isNavigating, selectedNavTarget, activeTargetId, userLocation, unlockedRewards, lang]);
 
   useEffect(() => {
     if (map.current) {
@@ -986,6 +1009,18 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
               <button onClick={() => setShowRules(false)} className="text-white/60 hover:text-white"><X size={14} /></button>
             </div>
             <p className="text-[11px] leading-relaxed text-slate-300 font-medium">{QUEST_GAME_RULES[lang]?.text || QUEST_GAME_RULES.en.text}</p>
+            <button
+              type="button"
+              onClick={() => void handleToggleProximityNotifications()}
+              className={`mt-3 w-full rounded-xl border px-3 py-2.5 text-left text-[11px] font-bold transition-colors ${proximityNotificationsEnabled ? 'border-emerald-400/40 bg-emerald-500/10 text-emerald-300' : 'border-white/15 bg-white/5 text-slate-200'}`}
+            >
+              <span className="flex items-center gap-2">
+                <Bell size={14} />
+                {lang === 'bs'
+                  ? (proximityNotificationsEnabled ? 'Isključi obavijesti za blizinu' : 'Uključi obavijesti za blizinu')
+                  : (proximityNotificationsEnabled ? 'Turn off nearby reminders' : 'Enable nearby reminders')}
+              </span>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
