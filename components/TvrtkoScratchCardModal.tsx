@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Globe, Trophy, MapPin, Compass } from 'lucide-react';
+import { X, Globe, Trophy, MapPin, Compass, Eye } from 'lucide-react';
 import { Language } from '../types';
 
 
