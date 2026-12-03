@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Globe, Trophy, MapPin, Compass, ExternalLink } from 'lucide-react';
 import { Language } from '../types';
@@ -20,7 +20,6 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
   onNavigateToStone,
 }) => {
   const [isScratched, setIsScratched] = useState(false);
-  const [scratchProgress, setScratchProgress] = useState(0);
   const [tapCount, setTapCount] = useState(0);
   const hasTriggeredConfettiRef = useRef(false);
 
@@ -28,7 +27,6 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       setIsScratched(false);
-      setScratchProgress(0);
       setTapCount(0);
       hasTriggeredConfettiRef.current = false;
 
@@ -56,13 +54,11 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
     if (isScratched) return;
     const nextTapCount = tapCount + 1;
     setTapCount(nextTapCount);
-    setScratchProgress(Math.round((nextTapCount / 3) * 100));
     if (nextTapCount >= 3) handleFullReveal();
   };
 
   const handleFullReveal = () => {
     setIsScratched(true);
-    setScratchProgress(100);
     if (!hasTriggeredConfettiRef.current) {
       hasTriggeredConfettiRef.current = true;
       void import('canvas-confetti').then(({ default: confetti }) => {
@@ -145,7 +141,6 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
             {/* Central Scratch Container */}
             <div className="relative flex-1 p-3.5 flex flex-col items-center justify-center overflow-hidden scratch-card-stage">
               <div
-                ref={containerRef}
                 className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-amber-400/40 bg-slate-950 shadow-inner flex flex-col scratch-card-surface"
               >
                 {/* ── Beneath Canvas: Revealed Content ── */}
