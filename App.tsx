@@ -15,7 +15,7 @@ import FullScreenImageViewer from './components/FullScreenImageViewer';
 import ErrorBoundary from './components/ErrorBoundary';
 import ReloadPrompt from './components/ReloadPrompt';
 import OfflineIndicator from './components/OfflineIndicator';
-import MapQuestView from "./components/MapQuestView";
+const MapQuestView = React.lazy(() => import('./components/MapQuestView'));
 import { AppTab } from './types';
 import { supabase } from './lib/supabaseClient';
 import { ensurePlayerSession } from './lib/playerSession';
@@ -36,7 +36,7 @@ const KulinCharterModal = React.lazy(() =>
 const PhaseCelebrationModal = React.lazy(() =>
   import('./components/PhaseCelebrationModal').then((module) => ({ default: module.PhaseCelebrationModal }))
 );
-import MapView from './components/MapView';
+const MapView = React.lazy(() => import('./components/MapView'));
 import CityGuide from './components/CityGuide';
 const KULIN_BAN_STONE_COORDS = { lat: 44.538791, lon: 18.678778 };
 
@@ -55,10 +55,12 @@ function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: numbe
 }
 
 
-import Transportation from './components/Transportation';
-import PlayerDashboard from './components/PlayerDashboard';
-import TaskManager from './components/TaskManager';
-import { PracticalTravelInfo } from './components/PracticalTravelInfo';
+const Transportation = React.lazy(() => import('./components/Transportation'));
+const PlayerDashboard = React.lazy(() => import('./components/PlayerDashboard'));
+const TaskManager = React.lazy(() => import('./components/TaskManager'));
+const PracticalTravelInfo = React.lazy(() =>
+  import('./components/PracticalTravelInfo').then((module) => ({ default: module.PracticalTravelInfo }))
+);
 
 const History = React.lazy(() => import('./components/History'));
 const Food = React.lazy(() => import('./components/Food'));

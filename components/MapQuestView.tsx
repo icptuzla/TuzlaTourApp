@@ -17,7 +17,9 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 import { getDistance } from '../utils/geoUtils.ts';
 import { AdaptiveLowPassFilter } from '../utils/arProjection'; // PRO FIX: Import centralized filter
 import { QUEST_TARGETS, POI_COLORS, PHASE_1_POIS, PHASE_2_POIS, PHASE_3_POIS, GRAND_FINALE_POIS, QUEST_GAME_RULES, isPoiRewardUnlocked } from '../constants/questData.ts';
-import { QrScannerModal } from './QrScannerModal.tsx';
+const QrScannerModal = React.lazy(() =>
+  import('./QrScannerModal.tsx').then((module) => ({ default: module.QrScannerModal }))
+);
 import QuestIllustratedMap from './QuestIllustratedMap.tsx';
 import QuestCompassPanel from './QuestCompassPanel.tsx';
 import { useAudioGuide } from '../contexts/AudioGuideContext.tsx';
@@ -1027,19 +1029,21 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         onReset={resetSteps}
       />
 
-      {!isGrandFinaleDone && (
-        <QrScannerModal
-          isOpen={isScannerOpen}
-          onClose={() => setIsScannerOpen(false)}
-          lang={lang}
-          unlockedRewards={unlockedRewards}
-          onRewardFound={onRewardFound}
-          onSelectVideo={(videoUrl) => {
-            const target = QUEST_TARGETS.find(q => (q as any).video === videoUrl);
-            const name = target ? (target.name[lang as keyof typeof target.name] || target.name.en || target.name.bs) : 'Cinematic Video';
-            setPlayingQuestVideo({ url: videoUrl, title: name });
-          }}
-        />
+      {!isGrandFinaleDone && isScannerOpen && (
+        <React.Suspense fallback={null}>
+          <QrScannerModal
+            isOpen={isScannerOpen}
+            onClose={() => setIsScannerOpen(false)}
+            lang={lang}
+            unlockedRewards={unlockedRewards}
+            onRewardFound={onRewardFound}
+            onSelectVideo={(videoUrl) => {
+              const target = QUEST_TARGETS.find(q => (q as any).video === videoUrl);
+              const name = target ? (target.name[lang as keyof typeof target.name] || target.name.en || target.name.bs) : 'Cinematic Video';
+              setPlayingQuestVideo({ url: videoUrl, title: name });
+            }}
+          />
+        </React.Suspense>
       )}
 
       {/* Direct Video Overlay in Map View */}

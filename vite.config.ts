@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
 import { VitePWA } from 'vite-plugin-pwa';
+import { RangeRequestsPlugin } from 'workbox-range-requests';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -114,7 +115,19 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           clientsClaim: true,
           globPatterns: mode === 'development' ? [] : [
             '**/*.{js,css,html,ico,svg}',
-            'assets/Gallery/QuestQRLocations/*.{webp,png,jpg,jpeg}',
+            // Bosnian City Guide pages only; English guide pages are cached on first use.
+            'assets/Gallery/City Guide/GradTuzla-*.webp',
+            // History illustrations are available in all four app languages.
+            'assets/History*.webp',
+            // Only the Bosnian Pannonica panel is part of the initial offline package.
+            'assets/PannonicaBA.webp',
+            // Illustrated quest map shown from the landing/quest flow.
+            'assets/QuestMap3.webp',
+            // History narration in all languages.
+            'audio/History*.mp3',
+            // POI narration: Bosnian and English are the primary offline languages.
+            'audio/pois/bs/*.mp3',
+            'audio/pois/en/*.mp3',
           ],
           globIgnores: ['**/node_modules/**/*', 'sw.js', 'workbox-*.js', 'maps/tiles/**/*', 'assets/*.html', '**/tour-tts-backend/**', '**/QuestQR/**'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 6MB limit for precached shell files
@@ -167,6 +180,23 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
                   statuses: [0, 200],
                 },
               },
+            },
+            // Audio not precached (City Guide tracks and German POI narration) is cached after first playback.
+            // RangeRequestsPlugin keeps HTML audio playback working when the browser requests byte ranges.
+            {
+              urlPattern: /\/audio\/.*\.mp3(?:\?.*)?$/i,
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'audio-lazy-cache',
+                expiration: {
+                  maxEntries: 40,
+                  maxAgeSeconds: 90 * 24 * 60 * 60,
+                },
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+              plugins: [new RangeRequestsPlugin()],
             },
             // 3. Landing page & gallery images — CacheFirst for speed
             {

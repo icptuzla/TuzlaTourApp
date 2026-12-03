@@ -66,8 +66,11 @@ Aplikacija ima offline mehanizam, ali **nije svaki sadržaj automatski dostupan 
 | Aplikacijski okvir (HTML, JavaScript i CSS) | PWA servisni radnik unaprijed kešira izgrađeni aplikacijski okvir. |
 | Lokalna vektorska mapa | PMTiles arhiva je približno 4 MB. Aplikacija pokušava da je sačuva u Cache Storage i OPFS memoriju dok je uređaj online. Offline prikaz mape zavisi od uspješno preuzete i sačuvane arhive. |
 | Stil offline mape i osnovni podaci POI | Lokalni stilovi, sprite datoteke i odabrani podaci uključeni su u offline konfiguraciju. |
-| Fotografije i galerije | Dio osnovnih slika je unaprijed uključen, a ostale slike se keširaju nakon prvog uspješnog učitavanja. To ne znači da je cijela galerija dostupna pri prvom offline pokretanju. |
-| Audio MP3 sadržaji | Audio datoteke su lokalno prisutne u projektu, ali PWA konfiguracija trenutno nema posebno pravilo za keširanje MP3 datoteka. Offline reprodukcija u PWA verziji zato nije zagarantovana. |
+| Fotografije i galerije | Unaprijed se keširaju svih 8 ilustracija historije (BA/EN/DE/TR), 15 bosanskih City Guide stranica, bosanska Pannonica ilustracija i `QuestMap3.webp`. Engleske City Guide stranice, ostale jezičke Pannonica ilustracije i galerijske/POI fotografije keširaju se tek nakon prvog uspješnog učitavanja. |
+| Audio MP3 sadržaji | Unaprijed se keširaju 4 historijske naracije (BA/EN/DE/TR) i POI naracije na bosanskom i engleskom. City Guide audio (BA/EN) i njemačke POI naracije keširaju se nakon prvog uspješnog puštanja. |
+
+**Pokrivenost POI audio naracijama:** u `public/audio/pois` trenutno postoji 9 bosanskih, 7 engleskih i 7 njemačkih MP3 datoteka; turske POI MP3 datoteke nisu prisutne. Nedostaju lokalne naracije za Stara Česma i Bagi na bosanskom, a u engleskom i njemačkom nedostaju i Slapovi i Bingo City Centar. Ovo ne sprečava aplikaciju da prikaže tekstualni sadržaj POI lokacija.
+
 | 3D sadržaji | HTML 3D prikazi i vanjska Three.js biblioteka nisu dio pouzdanog unaprijed keširanog offline paketa. |
 | QR nagrade i igrački napredak | Potvrda zadataka i sinhronizacija zahtijevaju Supabase vezu. |
 | Pješačko rutiranje i online 3D stil | Zahtijevaju internet i vanjske servise. |
@@ -79,10 +82,12 @@ Android aplikacija sadrži lokalne web resurse u instalacijskom paketu, ali funk
 Približna veličina datoteka u trenutnoj grani:
 
 - Slike u `public/assets`: **19,7 MB**.
-- Audio datoteke u `public/audio`: **13,5 MB** (30 MP3 datoteka).
+- Audio datoteke u `public/audio`: **13,5 MB** (29 MP3 datoteka).
 - Mape u `public/maps`: **7,4 MB**, uključujući PMTiles arhivu i GeoJSON podatke.
 
-Ove brojke predstavljaju resurse u repozitoriju, a ne veličinu početnog preuzimanja PWA aplikacije. Servisni radnik ne kešira sve navedene datoteke unaprijed.
+Ove brojke predstavljaju resurse u repozitoriju, a ne veličinu instalacije ili početnog preuzimanja. Odabrani sadržaji iz PWA `globPatterns` obuhvataju približno **16,25 MB** slika i audio datoteka; dodatni `includeAssets` resursi iznose približno **1,36 MB**. Ukupno je to oko **17,6 MB** unaprijed odabranih statičkih resursa, prije izgrađenog HTML/JavaScript/CSS aplikacijskog okvira. Engleske City Guide slike, City Guide audio, njemački POI audio i ostale galerije ostaju lazy-loaded i keširaju se nakon prvog uspješnog učitavanja/puštanja.
+
+Mape, Quest ekran, QR skener i sekundarni ekrani učitavaju se kao odvojeni JavaScript chunkovi tek kada korisnik otvori odgovarajuću funkciju. To smanjuje količinu JavaScripta potrebnu za početni ekran; ukupna veličina svih funkcija aplikacije se time ne smanjuje, već se njihov kod preuzima po potrebi.
 
 ---
 
@@ -191,7 +196,7 @@ Komanda `sync:android` prvo izvršava produkcijsku Vite izgradnju, a zatim sinhr
 ## Poznata tehnička ograničenja i napomene
 
 - Offline dostupnost mape zavisi od toga da li je PMTiles arhiva ranije uspješno preuzeta i sačuvana na uređaju.
-- PWA trenutno ne garantuje offline dostupnost svih MP3 naracija, svih fotografija i 3D sadržaja.
+- PWA unaprijed kešira odabrane historijske i bosanske/engleske POI audio sadržaje, bosanske City Guide stranice, historijske ilustracije, bosansku Pannonica ilustraciju i QuestMap3. Engleske City Guide slike, City Guide audio, njemačke POI naracije i galerije keširaju se nakon prvog korištenja.
 - Quest potvrda, Supabase profil i online rutiranje zahtijevaju internet.
 - Firebase Analytics, Firebase Cloud Messaging i Capacitor Push Notifications uklonjeni su iz Android konfiguracije i npm zavisnosti. Aplikacija zadržava samo lokalne obavijesti za blizinu lokacija, koje korisnik može samostalno uključiti; sistem udaljenih push obavijesti nije dio trenutne verzije.
 - PWA i Android verziju treba provjeravati na stvarnim mobilnim uređajima, posebno offline pokretanje, GPS, kameru, QR skeniranje, memoriju i ponašanje pri promjeni mreže.
