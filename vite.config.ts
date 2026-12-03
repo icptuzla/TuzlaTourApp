@@ -115,6 +115,13 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           globPatterns: mode === 'development' ? [] : [
             '**/*.{js,css,html,ico,svg}',
             'assets/Gallery/QuestQRLocations/*.{webp,png,jpg,jpeg}',
+            // Offline City Guide: all optimized guide pages and the Landing Page Pannonica panels.
+            'assets/Gallery/City Guide/*.webp',
+            'assets/Pannonica*.webp',
+            // Illustrated quest map shown from the landing/quest flow.
+            'assets/QuestMap3.webp',
+            // Narration is bundled locally; precache it so playback works on first offline launch.
+            'audio/**/*.mp3',
           ],
           globIgnores: ['**/node_modules/**/*', 'sw.js', 'workbox-*.js', 'maps/tiles/**/*', 'assets/*.html', '**/tour-tts-backend/**', '**/QuestQR/**'],
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024, // 6MB limit for precached shell files
