@@ -66,8 +66,8 @@ Aplikacija ima offline mehanizam, ali **nije svaki sadržaj automatski dostupan 
 | Aplikacijski okvir (HTML, JavaScript i CSS) | PWA servisni radnik unaprijed kešira izgrađeni aplikacijski okvir. |
 | Lokalna vektorska mapa | PMTiles arhiva je približno 4 MB. Aplikacija pokušava da je sačuva u Cache Storage i OPFS memoriju dok je uređaj online. Offline prikaz mape zavisi od uspješno preuzete i sačuvane arhive. |
 | Stil offline mape i osnovni podaci POI | Lokalni stilovi, sprite datoteke i odabrani podaci uključeni su u offline konfiguraciju. |
-| Fotografije i galerije | Dio osnovnih slika je unaprijed uključen, a ostale slike se keširaju nakon prvog uspješnog učitavanja. To ne znači da je cijela galerija dostupna pri prvom offline pokretanju. |
-| Audio MP3 sadržaji | Audio datoteke su lokalno prisutne u projektu, ali PWA konfiguracija trenutno nema posebno pravilo za keširanje MP3 datoteka. Offline reprodukcija u PWA verziji zato nije zagarantovana. |
+| Fotografije i galerije | Osnovne slike i POI fotografije su unaprijed keširane; sve stranice City Guide vodiča, četiri jezičke Pannonica ilustracije i ilustrisana mapa potrage `QuestMap3.webp` sada su uključene u PWA precache. Ostale galerije se keširaju nakon prvog uspješnog učitavanja. |
+| Audio MP3 sadržaji | Svih 29 lokalnih MP3 naracija iz `public/audio` uključeno je u PWA precache, pa su dostupne offline nakon što se servisni radnik završi s instalacijom/ažuriranjem keša. |
 | 3D sadržaji | HTML 3D prikazi i vanjska Three.js biblioteka nisu dio pouzdanog unaprijed keširanog offline paketa. |
 | QR nagrade i igrački napredak | Potvrda zadataka i sinhronizacija zahtijevaju Supabase vezu. |
 | Pješačko rutiranje i online 3D stil | Zahtijevaju internet i vanjske servise. |
@@ -79,10 +79,10 @@ Android aplikacija sadrži lokalne web resurse u instalacijskom paketu, ali funk
 Približna veličina datoteka u trenutnoj grani:
 
 - Slike u `public/assets`: **19,7 MB**.
-- Audio datoteke u `public/audio`: **13,5 MB** (30 MP3 datoteka).
+- Audio datoteke u `public/audio`: **13,5 MB** (29 MP3 datoteka).
 - Mape u `public/maps`: **7,4 MB**, uključujući PMTiles arhivu i GeoJSON podatke.
 
-Ove brojke predstavljaju resurse u repozitoriju, a ne veličinu početnog preuzimanja PWA aplikacije. Servisni radnik ne kešira sve navedene datoteke unaprijed.
+Ove brojke predstavljaju resurse u repozitoriju. Nakon posljednjeg offline ažuriranja, PWA unaprijed kešira približno **22 MB** dodatnih slika City Guide vodiča, Pannonica ilustracija, Quest mape i MP3 naracija; ostatak velikih galerija ostaje lazy-loaded/kešira se pri prvom otvaranju.
 
 ---
 
@@ -191,7 +191,7 @@ Komanda `sync:android` prvo izvršava produkcijsku Vite izgradnju, a zatim sinhr
 ## Poznata tehnička ograničenja i napomene
 
 - Offline dostupnost mape zavisi od toga da li je PMTiles arhiva ranije uspješno preuzeta i sačuvana na uređaju.
-- PWA trenutno ne garantuje offline dostupnost svih MP3 naracija, svih fotografija i 3D sadržaja.
+- PWA unaprijed kešira lokalne MP3 naracije, City Guide stranice, Pannonica ilustracije i QuestMap3; ostale galerije i 3D sadržaji nisu kompletan unaprijed preuzet offline paket.
 - Quest potvrda, Supabase profil i online rutiranje zahtijevaju internet.
 - Firebase Analytics, Firebase Cloud Messaging i Capacitor Push Notifications uklonjeni su iz Android konfiguracije i npm zavisnosti. Aplikacija zadržava samo lokalne obavijesti za blizinu lokacija, koje korisnik može samostalno uključiti; sistem udaljenih push obavijesti nije dio trenutne verzije.
 - PWA i Android verziju treba provjeravati na stvarnim mobilnim uređajima, posebno offline pokretanje, GPS, kameru, QR skeniranje, memoriju i ponašanje pri promjeni mreže.
