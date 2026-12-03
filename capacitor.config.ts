@@ -4,11 +4,7 @@ const config: CapacitorConfig = {
   appId: 'com.tuzlatourguide',
   appName: 'android',
   webDir: 'dist',
-  plugins: {
-    PushNotifications: {
-      presentationOptions: ['badge', 'sound', 'alert']
-    },
-    LocalNotifications: {
+  plugins: {LocalNotifications: {
       presentationOptions: ['banner', 'list'],
     }
   }
