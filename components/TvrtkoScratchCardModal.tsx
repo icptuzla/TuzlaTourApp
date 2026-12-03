@@ -37,15 +37,6 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
         } catch (_) {}
       }
 
-      // Initial celebration cannon
-      try {
-        confetti({
-          particleCount: 80,
-          spread: 70,
-          origin: { y: 0.6 },
-          colors: ['#fbbf24', '#f59e0b', '#38bdf8', '#3b82f6', '#ffffff'],
-        });
-      } catch (_) {}
     }
   }, [isOpen]);
 
