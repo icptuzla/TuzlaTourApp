@@ -193,7 +193,7 @@ Komanda `sync:android` prvo izvršava produkcijsku Vite izgradnju, a zatim sinhr
 - Offline dostupnost mape zavisi od toga da li je PMTiles arhiva ranije uspješno preuzeta i sačuvana na uređaju.
 - PWA trenutno ne garantuje offline dostupnost svih MP3 naracija, svih fotografija i 3D sadržaja.
 - Quest potvrda, Supabase profil i online rutiranje zahtijevaju internet.
-- U Android Gradle konfiguraciji još postoje Firebase Analytics/Messaging biblioteke, `google-services.json` i Capacitor Push Notifications dodatak. To je zaostala konfiguracija koju treba pregledati ako push obavijesti više nisu dio planirane funkcionalnosti.
+- Firebase Analytics, Firebase Cloud Messaging i Capacitor Push Notifications uklonjeni su iz Android konfiguracije i npm zavisnosti. Aplikacija zadržava samo lokalne obavijesti za blizinu lokacija, koje korisnik može samostalno uključiti; sistem udaljenih push obavijesti nije dio trenutne verzije.
 - PWA i Android verziju treba provjeravati na stvarnim mobilnim uređajima, posebno offline pokretanje, GPS, kameru, QR skeniranje, memoriju i ponašanje pri promjeni mreže.
 
 U repozitoriju trenutno nema konfigurisanog GitHub Actions workflowa za automatsku izgradnju i testiranje. Prije isporuke treba pokrenuti `npm run build` i obaviti ručno testiranje na Android uređaju.
