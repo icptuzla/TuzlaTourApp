@@ -371,8 +371,10 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
               : `Reward unlocked for ${target.name.en}! +${completion.xp_awarded || 0} XP`,
           type: 'success',
         });
-        setTimeout(() => setScannerFeedback(null), 3000);
-        onClose();
+        setTimeout(() => {
+          setScannerFeedback(null);
+          onClose();
+        }, 1800);
       };
 
       const scanConfig = {

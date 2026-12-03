@@ -188,6 +188,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
               handler: 'CacheFirst',
               options: {
                 cacheName: 'audio-lazy-cache',
+                rangeRequests: true,
                 expiration: {
                   maxEntries: 40,
                   maxAgeSeconds: 90 * 24 * 60 * 60,
@@ -196,7 +197,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
                   statuses: [0, 200],
                 },
               },
-              plugins: [new RangeRequestsPlugin()],
             },
             // 3. Landing page & gallery images — CacheFirst for speed
             {
