@@ -184,7 +184,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
             // Audio not precached (City Guide tracks and German POI narration) is cached after first playback.
             // RangeRequestsPlugin keeps HTML audio playback working when the browser requests byte ranges.
             {
-              urlPattern: /\\/audio\\/.*\\.mp3(?:\\?.*)?$/i,
+              urlPattern: /\/audio\/.*\.mp3(?:\?.*)?$/i,
               handler: 'CacheFirst',
               options: {
                 cacheName: 'audio-lazy-cache',
