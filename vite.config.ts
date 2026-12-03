@@ -8,7 +8,6 @@ import tailwindcss from '@tailwindcss/vite';
 import basicSsl from '@vitejs/plugin-basic-ssl';
 
 import { VitePWA } from 'vite-plugin-pwa';
-import { RangeRequestsPlugin } from 'workbox-range-requests';
 import { nodePolyfills } from 'vite-plugin-node-polyfills';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -182,7 +181,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
               },
             },
             // Audio not precached (City Guide tracks and German POI narration) is cached after first playback.
-            // RangeRequestsPlugin keeps HTML audio playback working when the browser requests byte ranges.
             {
               urlPattern: /\/audio\/.*\.mp3(?:\?.*)?$/i,
               handler: 'CacheFirst',
