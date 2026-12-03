@@ -66,8 +66,8 @@ Aplikacija ima offline mehanizam, ali **nije svaki sadržaj automatski dostupan 
 | Aplikacijski okvir (HTML, JavaScript i CSS) | PWA servisni radnik unaprijed kešira izgrađeni aplikacijski okvir. |
 | Lokalna vektorska mapa | PMTiles arhiva je približno 4 MB. Aplikacija pokušava da je sačuva u Cache Storage i OPFS memoriju dok je uređaj online. Offline prikaz mape zavisi od uspješno preuzete i sačuvane arhive. |
 | Stil offline mape i osnovni podaci POI | Lokalni stilovi, sprite datoteke i odabrani podaci uključeni su u offline konfiguraciju. |
-| Fotografije i galerije | Osnovne slike i POI fotografije su unaprijed keširane; sve stranice City Guide vodiča, četiri jezičke Pannonica ilustracije i ilustrisana mapa potrage `QuestMap3.webp` sada su uključene u PWA precache. Ostale galerije se keširaju nakon prvog uspješnog učitavanja. |
-| Audio MP3 sadržaji | Svih 29 lokalnih MP3 naracija iz `public/audio` uključeno je u PWA precache, pa su dostupne offline nakon što se servisni radnik završi s instalacijom/ažuriranjem keša. |
+| Fotografije i galerije | Unaprijed se keširaju svih 8 ilustracija historije (BA/EN/DE/TR), 15 bosanskih City Guide stranica, bosanska Pannonica ilustracija i `QuestMap3.webp`. Engleske City Guide stranice, ostale jezičke Pannonica ilustracije i galerijske/POI fotografije keširaju se tek nakon prvog uspješnog učitavanja. |
+| Audio MP3 sadržaji | Unaprijed se keširaju 4 historijske naracije (BA/EN/DE/TR) i POI naracije na bosanskom i engleskom. City Guide audio (BA/EN) i njemačke POI naracije keširaju se nakon prvog uspješnog puštanja. |
 | 3D sadržaji | HTML 3D prikazi i vanjska Three.js biblioteka nisu dio pouzdanog unaprijed keširanog offline paketa. |
 | QR nagrade i igrački napredak | Potvrda zadataka i sinhronizacija zahtijevaju Supabase vezu. |
 | Pješačko rutiranje i online 3D stil | Zahtijevaju internet i vanjske servise. |
@@ -82,7 +82,7 @@ Približna veličina datoteka u trenutnoj grani:
 - Audio datoteke u `public/audio`: **13,5 MB** (29 MP3 datoteka).
 - Mape u `public/maps`: **7,4 MB**, uključujući PMTiles arhivu i GeoJSON podatke.
 
-Ove brojke predstavljaju resurse u repozitoriju. Nakon posljednjeg offline ažuriranja, PWA unaprijed kešira približno **22 MB** dodatnih slika City Guide vodiča, Pannonica ilustracija, Quest mape i MP3 naracija; ostatak velikih galerija ostaje lazy-loaded/kešira se pri prvom otvaranju.
+Ove brojke predstavljaju resurse u repozitoriju. PWA unaprijed kešira približno **16,3 MB** ciljano odabranih slika i audio sadržaja: bosanski City Guide, historijske ilustracije i naracije na četiri jezika, bosansku Pannonica ilustraciju, QuestMap3 te bosanske i engleske POI naracije. Engleske City Guide slike, City Guide audio, njemački POI audio i ostale galerije ostaju lazy-loaded i keširaju se nakon prvog uspješnog učitavanja/puštanja.
 
 ---
 
