@@ -85,7 +85,9 @@ Približna veličina datoteka u trenutnoj grani:
 - Audio datoteke u `public/audio`: **13,5 MB** (29 MP3 datoteka).
 - Mape u `public/maps`: **7,4 MB**, uključujući PMTiles arhivu i GeoJSON podatke.
 
-Ove brojke predstavljaju resurse u repozitoriju. PWA unaprijed kešira približno **16,3 MB** ciljano odabranih slika i audio sadržaja: bosanski City Guide, historijske ilustracije i naracije na četiri jezika, bosansku Pannonica ilustraciju, QuestMap3 te bosanske i engleske POI naracije. Engleske City Guide slike, City Guide audio, njemački POI audio i ostale galerije ostaju lazy-loaded i keširaju se nakon prvog uspješnog učitavanja/puštanja.
+Ove brojke predstavljaju resurse u repozitoriju, a ne veličinu instalacije ili početnog preuzimanja. Odabrani sadržaji iz PWA `globPatterns` obuhvataju približno **16,25 MB** slika i audio datoteka; dodatni `includeAssets` resursi iznose približno **1,36 MB**. Ukupno je to oko **17,6 MB** unaprijed odabranih statičkih resursa, prije izgrađenog HTML/JavaScript/CSS aplikacijskog okvira. Engleske City Guide slike, City Guide audio, njemački POI audio i ostale galerije ostaju lazy-loaded i keširaju se nakon prvog uspješnog učitavanja/puštanja.
+
+Mape, Quest ekran, QR skener i sekundarni ekrani učitavaju se kao odvojeni JavaScript chunkovi tek kada korisnik otvori odgovarajuću funkciju. To smanjuje količinu JavaScripta potrebnu za početni ekran; ukupna veličina svih funkcija aplikacije se time ne smanjuje, već se njihov kod preuzima po potrebi.
 
 ---
 
