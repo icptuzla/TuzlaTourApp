@@ -11,6 +11,11 @@ import {
   Plus,
   StickyNote,
   Trash2,
+  Bell,
+  BellOff,
+  Volume2,
+  VolumeX,
+  Clock,
 } from 'lucide-react';
 import { Language } from '../types';
 import { Preferences } from '@capacitor/preferences';
@@ -35,6 +40,8 @@ type ItineraryItem = {
   address: string;
   type: 'Hotel' | 'Restaurant' | 'Attraction';
   checked: boolean;
+  time?: string; // HH:mm for time-sensitive items
+  alert5Min?: boolean;
 };
 
 interface TaskManagerProps {
@@ -156,6 +163,68 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
 
   const [expName, setExpName] = useState('');
   const [expAmount, setExpAmount] = useState('');
+  const [alertSoundEnabled, setAlertSoundEnabled] = useState(false); // Default: no sound
+  const [activeAlertBanner, setActiveAlertBanner] = useState<string | null>(null);
+  const firedAlertsRef = React.useRef<Set<string>>(new Set());
+
+  const playSubtleChime = () => {
+    if (!alertSoundEnabled || typeof window === 'undefined') return;
+    try {
+      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.06, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.16);
+    } catch {
+      // Ignore audio errors
+    }
+  };
+
+  // Check every 30s for time-sensitive itinerary items with 5-minute-earlier bell enabled
+  useEffect(() => {
+    const checkAlerts = () => {
+      const now = new Date();
+      const todayKey = now.toISOString().slice(0, 10);
+      const nowMins = now.getHours() * 60 + now.getMinutes();
+
+      for (const item of itinerary) {
+        if (item.checked || !item.time || !item.alert5Min) continue;
+        const [hh, mm] = item.time.split(':').map(Number);
+        if (Number.isNaN(hh) || Number.isNaN(mm)) continue;
+        const targetMins = hh * 60 + mm;
+        const diff = targetMins - nowMins;
+        const fireKey = `${item.id}_${todayKey}`;
+
+        if (diff > 0 && diff <= 5 && !firedAlertsRef.current.has(fireKey)) {
+          firedAlertsRef.current.add(fireKey);
+          const msg =
+            lang === 'bs'
+              ? `Podsjetnik (za ${diff} min): ${item.name}`
+              : `Reminder (in ${diff} min): ${item.name}`;
+          setActiveAlertBanner(msg);
+          playSubtleChime();
+          if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+            try {
+              new Notification('Tuzla Tour Guide', { body: msg });
+            } catch {}
+          }
+          setTimeout(() => setActiveAlertBanner((prev) => (prev === msg ? null : prev)), 8000);
+        }
+      }
+    };
+
+    checkAlerts();
+    const interval = setInterval(checkAlerts, 30000);
+    return () => clearInterval(interval);
+  }, [itinerary, alertSoundEnabled, lang]);
 
   useEffect(() => {
     const loadInitialState = async () => {
@@ -223,9 +292,55 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
     setItinerary((prev) => prev.filter((item) => item.id !== id));
   };
 
+  const toggleItemAlert = (id: number) => {
+    setItinerary((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, alert5Min: !item.alert5Min } : item))
+    );
+  };
+
   // Render Itinerary section
   const renderItineraryContent = () => (
     <div className="space-y-3">
+      {activeAlertBanner && (
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs sm:text-sm font-bold text-amber-900 shadow-sm">
+          <div className="flex items-center gap-2">
+            <Bell className="h-4 w-4 text-amber-600 shrink-0" />
+            <span>{activeAlertBanner}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setActiveAlertBanner(null)}
+            className="text-xs font-black text-amber-700 hover:underline"
+          >
+            OK
+          </button>
+        </div>
+      )}
+
+      {itinerary.some((i) => i.time) && (
+        <div className="flex items-center justify-end">
+          <button
+            type="button"
+            onClick={() => setAlertSoundEnabled((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold border transition-colors ${
+              alertSoundEnabled
+                ? 'bg-blue-50 border-blue-200 text-blue-700'
+                : 'bg-slate-50 border-slate-200 text-slate-500'
+            }`}
+          >
+            {alertSoundEnabled ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+            <span>
+              {alertSoundEnabled
+                ? lang === 'bs'
+                  ? 'Zvuk alarma: Uključen'
+                  : 'Alert sound: On'
+                : lang === 'bs'
+                ? 'Zvuk alarma: Isključen'
+                : 'Alert sound: Off'}
+            </span>
+          </button>
+        </div>
+      )}
       {itinerary.length === 0 ? (
         <div className="rounded-[1.5rem] border border-dashed border-blue-200 bg-white p-6 sm:p-8 text-sm text-slate-500 text-center">
           {t.emptyItinerary}
@@ -253,10 +368,41 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
                 >
                   {item.name}
                 </div>
-                <div className="text-xs text-slate-500 truncate">{item.address}</div>
+                <div className="text-xs text-slate-500 truncate flex items-center gap-2">
+                  <span>{item.address}</span>
+                  {item.time && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 border border-amber-200 shrink-0">
+                      <Clock className="h-2.5 w-2.5" />
+                      {item.time}
+                    </span>
+                  )}
+                </div>
               </div>
             </button>
             <div className="flex items-center gap-2 shrink-0">
+              {item.time && (
+                <button
+                  type="button"
+                  onClick={() => toggleItemAlert(item.id)}
+                  title={
+                    item.alert5Min
+                      ? lang === 'bs'
+                        ? 'Obavijest 5 min ranije: Uključena'
+                        : '5 min early alert: On'
+                      : lang === 'bs'
+                      ? 'Obavijest 5 min ranije: Isključena'
+                      : '5 min early alert: Off'
+                  }
+                  className={`w-9 h-9 flex items-center justify-center rounded-full border transition-colors active:scale-95 ${
+                    item.alert5Min
+                      ? 'border-amber-300 bg-amber-50 text-amber-600 hover:bg-amber-100'
+                      : 'border-slate-200 bg-slate-50 text-slate-400 hover:bg-slate-100'
+                  }`}
+                  aria-label="Toggle 5-minute early alert"
+                >
+                  {item.alert5Min ? <Bell className="h-4 w-4" /> : <BellOff className="h-4 w-4" />}
+                </button>
+              )}
               <span
                 className={`rounded-full px-2.5 py-1 text-[9px] sm:text-[10px] font-black uppercase tracking-widest ${
                   item.type === 'Hotel'

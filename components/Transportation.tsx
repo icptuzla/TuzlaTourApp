@@ -16,12 +16,17 @@ import {
   Info,
   Sun,
   Ticket,
-  Users
+  Users,
+  CalendarPlus,
+  Bell,
+  Check
 } from 'lucide-react';
+import { Preferences } from '@capacitor/preferences';
 import { Language } from '../types';
 
 interface TransportationProps {
   lang: Language;
+  onPlanInItinerary?: () => void;
 }
 
 type TransportSection = 'bus' | 'internationalBus' | 'flights' | 'taxi' | 'rentacar';
@@ -64,10 +69,42 @@ interface TouristBusLine {
   weekendDepartures: string[];
 }
 
-export const Transportation: React.FC<TransportationProps> = ({ lang }) => {
+export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInItinerary }) => {
   const [activeSection, setActiveSection] = useState<TransportSection>('bus');
   const [selectedBusLine, setSelectedBusLine] = useState<string>('Ka');
   const [scheduleType, setScheduleType] = useState<'workday' | 'weekend'>('workday');
+  const [savedTrainTime, setSavedTrainTime] = useState<string | null>(null);
+
+  const saveToItinerary = async (name: string, address: string, time?: string) => {
+    try {
+      const storageKey = 'tuzla_task_manager_v1';
+      const { value } = await Preferences.get({ key: storageKey });
+      let parsed: { expenses: any[]; itinerary: any[] } = { expenses: [], itinerary: [] };
+      if (value) {
+        try {
+          parsed = JSON.parse(value);
+        } catch {
+          parsed = { expenses: [], itinerary: [] };
+        }
+      }
+      const newItem = {
+        id: Date.now(),
+        name,
+        address,
+        type: 'Attraction',
+        checked: false,
+        ...(time ? { time, alert5Min: true } : {}),
+      };
+      const updated = {
+        expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+        itinerary: [newItem, ...(Array.isArray(parsed.itinerary) ? parsed.itinerary : [])],
+      };
+      await Preferences.set({ key: storageKey, value: JSON.stringify(updated) });
+      window.dispatchEvent(new Event('itinerary-updated'));
+    } catch (err) {
+      console.warn('[Transportation] Failed to save to itinerary:', err);
+    }
+  };
 
   // Curated Bus Stops
   const BUS_STOPS_MAP: Record<string, BusStopInfo> = {
@@ -1083,6 +1120,26 @@ export const Transportation: React.FC<TransportationProps> = ({ lang }) => {
                       <span className="text-[10px] font-bold text-slate-500 mt-0.5 truncate max-w-full">
                         {line.badge[lang] || line.badge.en}
                       </span>
+                      {onPlanInItinerary && (
+                        <span
+                          role="button"
+                          tabIndex={0}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onPlanInItinerary();
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.stopPropagation();
+                              onPlanInItinerary();
+                            }
+                          }}
+                          className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-black uppercase tracking-wider shadow-xs transition-colors"
+                        >
+                          <CalendarPlus className="w-2.5 h-2.5" />
+                          {lang === 'bs' ? 'Plan' : lang === 'de' ? 'Plan' : lang === 'tr' ? 'Plan' : 'Plan'}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -1317,14 +1374,49 @@ export const Transportation: React.FC<TransportationProps> = ({ lang }) => {
                 </div>
 
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-                  {['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'].map((time) => (
-                    <div
-                      key={time}
-                      className="p-3 rounded-2xl bg-white/90 border-2 border-amber-200 text-center font-mono font-black text-xs sm:text-sm text-slate-900 shadow-sm hover:border-amber-400 hover:bg-amber-100/60 transition-all"
-                    >
-                      {time}
-                    </div>
-                  ))}
+                  {['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'].map((time) => {
+                    const isSaved = savedTrainTime === time;
+                    return (
+                      <button
+                        key={time}
+                        type="button"
+                        onClick={async () => {
+                          const title =
+                            lang === 'bs'
+                              ? `Turistički vozić (${time})`
+                              : lang === 'de'
+                              ? `Touristenzug (${time})`
+                              : lang === 'tr'
+                              ? `Turistik Tren (${time})`
+                              : `Touristic Train (${time})`;
+                          await saveToItinerary(title, 'Trg slobode → Panonika', time);
+                          setSavedTrainTime(time);
+                          setTimeout(() => setSavedTrainTime((prev) => (prev === time ? null : prev)), 2500);
+                        }}
+                        title={lang === 'bs' ? 'Dodaj u planer (obavijest 5 min ranije)' : 'Add to itinerary (5 min early alert)'}
+                        className={`p-3 rounded-2xl border-2 text-center font-mono font-black text-xs sm:text-sm shadow-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
+                          isSaved
+                            ? 'bg-emerald-50 border-emerald-500 text-emerald-800 scale-[1.03]'
+                            : 'bg-white/90 border-amber-200 text-slate-900 hover:border-amber-400 hover:bg-amber-100/60 active:scale-95'
+                        }`}
+                      >
+                        <span>{time}</span>
+                        <span className="text-[9px] font-sans font-bold uppercase tracking-wider flex items-center gap-0.5 text-amber-700">
+                          {isSaved ? (
+                            <>
+                              <Check className="w-2.5 h-2.5 text-emerald-600" />
+                              <span className="text-emerald-700">{lang === 'bs' ? 'Dodato' : 'Saved'}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Bell className="w-2.5 h-2.5" />
+                              <span>+Plan</span>
+                            </>
+                          )}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

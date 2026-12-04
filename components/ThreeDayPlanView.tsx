@@ -78,26 +78,26 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
 
   const copy = {
     en: {
-      badge: 'Curated 72-Hour Experience',
-      title: '3-Day Tuzla Itinerary',
-      subtitle: 'A step-by-step crafted itinerary through historical squares, Europe’s only salt lakes, local cuisine, scenic nature viewpoints, and shopping.',
+      badge: 'Recommended 72-Hour Itinerary',
+      title: '3-Day Tuzla Tour Plan',
+      subtitle: 'Carefully crafted itinerary through historic squares, the only salt lakes in Europe, local gastronomy, the Ilinčica excursion spot, and shopping.',
       allDays: 'All 3 Days',
       day1: 'Day 1: Arrival & First Steps',
-      day2: 'Day 2: Salt Lakes & Old Town',
+      day2: 'Day 2: Pannonian Lakes & Old Town',
       day3: 'Day 3: Nature, Shopping & Departure',
-      progressTitle: 'Trip Completion',
-      resetBtn: 'Reset checklist',
-      openPracticalGuideNotice: 'Arriving via Tuzla Airport (TZL)? Check direct flights, Line 11 bus, entry rules, SIMs and currency info.',
-      openPracticalGuideBtn: 'View Practical Travel Info',
-      thanksTitle: 'Thank you for visiting Tuzla!',
-      thanksSubtitle: 'Have a safe journey and visit us again anytime. Sretan put!',
+      progressTitle: 'Tour Progress',
+      resetBtn: 'Reset Checkmarks',
+      openPracticalGuideNotice: 'Landing at Tuzla Airport (TZL)? Check flights, bus line 11, stay registration, internet, and currency.',
+      openPracticalGuideBtn: 'View Practical Info',
+      thanksTitle: 'Thank You for Visiting Tuzla!',
+      thanksSubtitle: 'We wish you a safe trip back and hope to see you again. Have a safe journey!',
       categories: {
-        transit: 'Transit & Flight',
+        transit: 'Transport & Flight',
         hotel: 'Accommodation',
-        food: 'Food & Dining',
+        food: 'Food & Drink',
         quest: 'Quest & Culture',
-        lakes: 'Lakes & Wellness',
-        nature: 'Nature & Views',
+        lakes: 'Lakes & Relaxation',
+        nature: 'Nature & Viewpoint',
         shopping: 'Shopping & Leisure',
       },
       milestones: [
@@ -108,13 +108,13 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           time: 'Morning / Arrival',
           category: 'transit',
           title: 'Landing at Tuzla International Airport (TZL)',
-          description: 'Arrive at TZL in Dubrave Gornje and start your Tuzla exploration smoothly.',
+          description: 'Touchdown in Dubrave and quick transfer to the city center.',
           points: [
-            'Open Tuzla Tour Guide to access transit routes and local guides',
-            'Take  Airport Taxi (~30–40 BAM / €15–20) or local Bus Line 34 (direct to airport) / Line 11 via Dubrave (2.50 – 5.50 BAM cash only)',
-            'Reach Tuzla city center in approximately 20–50 minutes',
+            'Open the Tuzla Tour Guide app for routes and taxi contacts',
+            'Call an airport taxi (~30–40 KM) or take a bus: direct Line 34 (stops at the airport) or Line 11 via Dubrave (2.50 – 5.50 KM)',
+            'Reach central Tuzla in 20 to 50 minutes',
           ],
-          tip: 'Tip: Bus lines 34 and 11 require cash in BAM (KM), costing 2.50–5.50 BAM depending on distance. Check Tourist Info for full schedules.',
+          tip: 'Tip: Have cash ready for bus lines 34 and 11 (ticket price is from 2.50 KM to 5.50 KM depending on the route). Check the detailed timetable in the Useful Info section.',
           actionLabel: 'Airport & Bus Guide',
           actionType: 'practicalInfo',
         },
@@ -123,54 +123,54 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           day: 1,
           time: 'Midday',
           category: 'hotel',
-          title: 'Hotel Check-in & Stay Registration',
-          description: 'Settle into your central accommodation and get refreshed.',
+          title: 'Check-In & Stay Registration',
+          description: 'Settle in and rest from your journey.',
           points: [
-            'Open Accommodation in the app to check hotel addresses and direct contacts',
-            'Present your passport at reception — hotels automatically submit your 24h stay registration (prijava boravka)',
-            'Use the in-app Smart Navigation to route effortlessly to your hotel',
+            'Open the "Accommodation" tab in the app to browse hotels and call directly',
+            'Show your passport at reception — hotels automatically handle legal stay registration within 24 hours',
+            'Use "Smart Navigation" to reach your hotel easily',
           ],
-          tip: 'Tip: Central hotels (Grand Hotel Tuzla, Hotel Mellain, Tehnograd, Heartland City) place you within minutes of the main promenade.',
+          tip: 'Tip: Central hotels (Grand Hotel Tuzla, Hotel Mellain, Heartland City) are just a few steps from the main promenade.',
         },
         {
           id: 'd1_lunch',
           day: 1,
           time: '13:30 - Lunch',
           category: 'food',
-          title: 'Authentic Bosnian Lunch',
-          description: 'Taste world-famous Tuzla ćevapi or traditional savory pies (pita).',
+          title: 'Tuzla Ćevapi & Pies',
+          description: 'Try the famous Tuzla ćevapi in flatbread soaked with savory broth (poljeva).',
           points: [
-            'Visit famed local establishments like Ćevabdžinica Limenka or Restoran Čaršijska Česma',
-            'Order a 10-piece ćevapi in fresh somun with kajmak and onions',
-            'Or order direct delivery via the Food section of the app',
+            'Visit traditional ćevabdžinice such as Limenka or Čaršijska Česma restaurant',
+            'Order a portion of ćevapi in flatbread with kajmak and onions',
+            'Or order fast delivery straight to your location via the "Food" tab',
           ],
-          tip: 'Tip: Pair your meal with local yogurt or mineral water. Most traditional ćevapdžinice prefer cash.',
+          tip: 'Tip: Traditional ćevabdžinice prefer cash payment (KM).',
         },
         {
           id: 'd1_quest',
           day: 1,
-          time: '16:00 - Afternoon',
+          time: '18:00 - Afternoon',
           category: 'quest',
-          title: 'Interactive City Quest & Old Town Discovery',
-          description: 'Explore Tuzla’s historic heart, monuments, and unlock rewards.',
+          title: 'Interactive Quest & City Exploration',
+          description: 'Explore historic landmarks and unlock discounts.',
           points: [
-            'Open the Quest tab and follow the interactive map to key historical sites',
-            'Visit Trg Slobode (Freedom Square), the fountain, and the monument to Ismet Mujezinović & Meša Selimović',
-            'Scan QR codes at locations to unlock quest rewards and partner offers',
+            'Open the "Quest" tab and follow the map to historic points',
+            'Visit Freedom Square (Trg Slobode), the fountain, and the monument to Ismet Mujezinović and Meša Selimović',
+            'Scan QR codes at locations and save digital coupons in the app',
           ],
-          tip: 'Tip: Check the quest details for the terms of each partner offer.',
+          tip: 'Tip: You can redeem earned coupons for discounts at partner venues.',
         },
         {
           id: 'd1_dinner',
           day: 1,
-          time: '20:00 - Evening',
+          time: '20:00 - Dinner',
           category: 'food',
-          title: 'Relaxed Dinner & Evening Promenade (Korzo)',
-          description: 'Experience Tuzla’s vibrant pedestrian street life.',
+          title: 'Dinner & Stroll Along Korzo',
+          description: 'Enjoy the evening atmosphere of the city promenade.',
           points: [
-            'Dine at Kapija restaurant, Tavern Zlatnik, or your hotel restaurant',
-            'Stroll along the pedestrian Korzo lined with Austro-Hungarian facades and cozy cafes',
-            'Enjoy traditional Bosnian coffee served in a dzezva with rahat lokum',
+            'Have dinner at Zlatnik, Kapija, or your hotel restaurant',
+            'Walk through the Korzo pedestrian zone surrounded by Austro-Hungarian architecture',
+            'Enjoy a traditional Bosnian coffee',
           ],
         },
 
@@ -180,54 +180,41 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           day: 2,
           time: '09:00 - Morning',
           category: 'lakes',
-          title: 'Panonska Jezera (Pannonian Salt Lakes)',
-          description: 'Swim in the only artificial salt lakes inside a city center in all of Europe.',
+          title: 'Pannonian Lakes — Unique Saltwater Resort',
+          description: 'Swim in the only saltwater lakes in a city center in Europe.',
           points: [
-            'Navigate to Pannonica via the in-app map (just 5 minutes walk from Trg Slobode)',
-            'Best advice: Arrive early around 08:30–09:30 AM when water is most pristine and loungers are readily available',
-            'Operating hours: 08:00 – 20:00 (summer season); Day ticket ≈ 7.50 BAM',
-            'Visit the on-site Neolithic Stilt House Settlement (Sojeničko naselje) and geological salt museum for free',
+            'Open the map and head toward Pannonian Lakes (5 min walk from Freedom Square)',
+            'Tip: Arrive as early as possible (08:30–09:30) while the water is clearest and sun loungers are available',
+            'Opening hours: 08:00 – 20:00; Day ticket: 7.50 KM, weekends 9.50 KM',
+            'Visit the Neolithic Pile-Dwelling Archaeological Park and the Geological Salt Museum for free',
           ],
-          tip: 'Tip: Bring swimwear, sandals, and a towel. The water has proven therapeutic and mineral qualities.',
-        },
-        {
-          id: 'd2_lunch_bagi',
-          day: 2,
-          time: '13:30 - Lunch & Dessert',
-          category: 'food',
-          title: 'Lunch at Panonski Lovac & Pancakes at Palačinkara Bagi',
-          description: 'Recharge with hearty lakeside dishes and Tuzla’s favorite sweet treat.',
-          points: [
-            'Enjoy a delicious lunch right by the water at Restoran Panonski Lovac',
-            'Stroll into the pedestrian zone to Palačinkara Bagi for dessert',
-            'Scan the QR code at Bagi in the app to claim a special discount on premium sweet or savory pancakes',
-          ],
-          tip: 'Tip: Try Nutella-banana or Kinder Bueno fillings with crushed Plazma biscuit!',
+          tip: 'Tip: Bring a swimsuit, flip-flops, and a towel. The therapeutic salty water is great for the skin and airways. Upon first entry, bringing your own food and non-alcoholic drinks is allowed strictly in plastic packaging. Please respect the lake house rules.',
         },
         {
           id: 'd2_old_town',
           day: 2,
           time: '16:30 - Afternoon',
           category: 'quest',
-          title: 'Stari Grad Heritage & Soni Trg (Salt Square)',
-          description: 'Immerse in Tuzla’s ancient salt heritage spanning over 7,000 years.',
+          title: 'Old Town & Salt Square (Soni Trg)',
+          description: 'Discover a salt-harvesting tradition spanning over 7,000 years.',
           points: [
-            'Walk across Soni Trg to see the salt extraction monument and archaeological displays',
-            'Admire the Turali-beg Mosque with its unique stone minaret and historic stone arches',
-            'Look for interactive QR codes at partner locations for hidden surprises in the app',
+            'Walk to Soni Trg with a replica of a Neolithic brine-boiling vessel',
+            'See Turali-beg Mosque with its unique stone minaret',
+            'Look for hidden QR codes for extra surprises in the app and get a discount on a pancake portion at "Kod Bagija"',
           ],
+          tip: 'Tip: Try the combination of Nutella, Plazma biscuits, and fresh fruit.',
         },
         {
           id: 'd2_dinner',
           day: 2,
-          time: '20:00 - Evening',
+          time: '20:00 - Dinner',
           category: 'food',
-          title: 'Local Craft Beer & Evening Socializing',
-          description: 'Unwind at a local brewery or craft pub.',
+          title: 'Tuzlansko Beer & Evening Hangout',
+          description: 'Unwind in an authentic city pub.',
           points: [
-            'Visit Tuzlanska Pivara (Pivnica) to taste freshly brewed Tuzlanski pilsner',
-            'Sample traditional meza platters with smoked beef (suho meso) and Travnik cheese',
-            'Prepare for day three’s nature excursion',
+            'Visit Pivnica Tuzlanske pivare and try freshly tapped Tuzlanski pilsner',
+            'Try Bosnian meze with cured meat and cheese',
+            'Get ready for tomorrow\'s trip into nature',
           ],
         },
 
@@ -237,43 +224,43 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           day: 3,
           time: '09:30 - Morning',
           category: 'nature',
-          title: 'Ilinčica Forest Park & Scenic Viewpoint',
-          description: 'Breathe crisp pine air and enjoy panoramic vistas overlooking the entire Tuzla valley.',
+          title: 'Ilinčica Excursion Spot & Viewpoint',
+          description: 'Enjoy the adventure park, pine forest, and panoramic views of Tuzla.',
           points: [
-            'Open the in-app Map and launch navigation up towards Ilinčica hill (accessible by taxi or 30m uphill hike)',
-            'Explore marked woodland trails, the adrenaline park, and modern picnic pavilions',
-            'Pack a light picnic or coffee in a thermos to enjoy at the panoramic viewpoint',
+            'Open navigation to Ilinčica excursion spot (10 min by taxi or a light uphill walk)',
+            'Enjoy marked walking trails, shade, and the adventure park',
+            'Recommendation: Bring refreshments and enjoy a picnic at the viewpoint overlooking the whole city',
           ],
-          tip: 'Tip: Perfect morning photography spot capturing the whole city between Majevica and Konjuh hills.',
+          tip: 'Tip: A great spot for morning photos of sun-drenched Tuzla.',
         },
         {
           id: 'd3_bcc',
           day: 3,
           time: '13:30 - Afternoon',
           category: 'shopping',
-          title: 'Shopping & Relaxation at Bingo City Center (BCC)',
-          description: 'Browse the region’s premier modern shopping mall.',
+          title: 'Shopping & Break at Bingo City Center (BCC)',
+          description: 'The largest and most modern shopping mall in the region.',
           points: [
-            'Head to Bingo City Center (BCC) on Mitara Trifunovića Uče',
-            'Shop for local Bosnian delicacies (honey, suho meso, craft coffee) and international fashion brands',
-            'Relax with artisan coffee and sweet treats in the bright atrium cafes',
-            'Scan partner QR codes in mall boutiques to enter contests or earn badges',
+            'Visit Bingo City Center (BCC) or RK Tuzlanka in the center',
+            'Buy local products, souvenirs, local honey, and famous Tuzla salt',
+            'Relax with coffee and cakes at modern cafes',
+            'Scan QR codes at partner spots for rewards',
           ],
-          tip: 'Tip: BCC also features an exchange booth (mjenjačnica), ATMs, and hypermarket for travel snacks.',
+          tip: 'Tip: At BCC you have ATMs, a currency exchange office, and a large hypermarket for everything you need for your trip, plus a kids\' playroom, cinema, and many fashion brands.',
         },
         {
           id: 'd3_departure',
           day: 3,
           time: 'Late Afternoon / Evening',
           category: 'transit',
-          title: 'Departure: Bus Line 34, Line 11 or Taxi to TZL Airport',
-          description: 'Head back to Tuzla International Airport for your flight.',
+          title: 'Return to TZL Airport: Line 34, Line 11, or Taxi',
+          description: 'Comfortable and timely departure for your flight.',
           points: [
-            'Check your flight departure time and plan to arrive at TZL 2 hours prior to takeoff',
-            'Book a taxi directly from your hotel or take Bus Line 34 directly from AS Istok (or Line 11 via Dubrave)',
-            'Check real-time bus timetables in the app and prepare 2.50–5.50 BAM cash for the driver depending on route',
+            'Check your flight time — arrive at TZL Airport at least 2 hours early',
+            'Call a taxi or take direct bus Line 34 from AS Istok (or Line 11 via Dubrave)',
+            'Have cash ready for the ticket (2.50 – 5.50 KM depending on distance)',
           ],
-          tip: 'Tip: Airport security and passport check can have queues during simultaneous Wizz Air departures. Double-check your gate on the screens.',
+          tip: 'Tip: Due to passport control during peak flight hours, keep your passport ready for the exit stamp.',
           actionLabel: 'Airport & Bus Guide',
           actionType: 'practicalInfo',
         },
@@ -339,11 +326,11 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           day: 1,
           time: '13:30 - Ručak',
           category: 'food',
-          title: 'Domaći tuzlanski ćevapi i pite',
-          description: 'Probajte čuvene tuzlanske ćevape u somunu natopljenom poljevom.',
+          title: 'Tuzlanski ćevapi i pite',
+          description: 'Probajte čuvene tuzlanske ćevape u lepini natopljenom poljevom.',
           points: [
             'Posjetite tradicionalne ćevabdžinice poput Limenke ili restorana Čaršijska Česma',
-            'Naručite desetku u somunu s kajmakom i lukom',
+            'Naručite porciju ćevapa u lepini s kajmakom i lukom',
             'Ili naručite brzu dostavu direktno na vašu lokaciju putem taba "Hrana"',
           ],
           tip: 'Savjet: Tradicionalne ćevabdžinice preferiraju plaćanje u gotovini (KM).',
@@ -351,16 +338,16 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
         {
           id: 'd1_quest',
           day: 1,
-          time: '16:00 - Popodne',
+          time: '18:00 - Popodne',
           category: 'quest',
           title: 'Interaktivna potraga i upoznavanje grada',
           description: 'Istražite historijske znamenitosti i osvojite popuste.',
           points: [
             'Otvorite tab "Potraga" i pratite mapu ka historijskim tačkama',
             'Posjetite Trg Slobode, fontanu i spomenik Ismetu Mujezinoviću i Meši Selimoviću',
-            'Skenirajte QR kodove na lokacijama i sačuvajte digitalne kupone u svom digitalnom novčaniku',
+            'Skenirajte QR kodove na lokacijama i sačuvajte digitalne kupone u aplikaciji',
           ],
-          tip: 'Savjet: Osvojene kupone možete iskoristiti za deserte i kafu u partnerskim objektima.',
+          tip: 'Savjet: Osvojene kupone možete iskoristiti kao popust u partnerskim objektima.',
         },
         {
           id: 'd1_dinner',
@@ -372,7 +359,7 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           points: [
             'Večerajte u restoranu Zlatnik, Kapija ili hotelskom restoranu',
             'Prošetajte pješačkom zonom Korzo okruženom austrougarskom arhitekturom',
-            'Popijte tradicionalnu bosansku kafu posluženu u džezvi s rahat-lokumom',
+            'Popijte tradicionalnu bosansku kafu',
           ],
         },
 
@@ -387,24 +374,11 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           points: [
             'Otvorite mapu i uputite se ka Panonskim jezerima (5 min pješke od Trga Slobode)',
             'Savjet: Dođite što ranije (08:30–09:30) dok je voda najbistrija i ima slobodnih ležaljki',
-            'Radno vrijeme: 08:00 – 20:00; Cijena cjelodnevne ulaznice: 7.50 KM',
+            'Radno vrijeme: 08:00 – 20:00; Cijena cjelodnevne ulaznice: 7.50 KM, vikendom 9.50 KM',
             'Besplatno obiđite Arheološki park Neolitsko sojeničko naselje i geološki muzej soli',
           ],
-          tip: 'Savjet: Ponesite kupaći kostim, papuče i peškir. Slana ljekovita voda izuzetno godi koži i disajnim putevima.',
-        },
-        {
-          id: 'd2_lunch_bagi',
-          day: 2,
-          time: '13:30 - Ručak i desert',
-          category: 'food',
-          title: 'Ručak u Panonskom Lovcu i palačinke u Bagi',
-          description: 'Spoj ukusnog ručka uz jezero i najboljih palačinaka u gradu.',
-          points: [
-            'Ručajte specijalitete u restoranu Panonski Lovac uz samu obalu jezera',
-            'Za desert prošetajte do Palačinkare Bagi u gradskoj zoni',
-            'Skenirajte QR kod na lokaciji kroz aplikaciju i ostvarite popust na porciju palačinaka!',
-          ],
-          tip: 'Savjet: Isprobajte kombinaciju Nutella, plazma keks i svježe voće.',
+          tip: 'Savjet: Ponesite kupaći kostim, papuče i peškir. Slana ljekovita voda izuzetno godi koži i disajnim putevima. Prilikom prvog ulaska dozvoljeno unošenje vlastite hrane i bezalkoholnih pića isključivo u plastičnoj ambalaži. Poštujte kućni red jezera',
+
         },
         {
           id: 'd2_old_town',
@@ -416,8 +390,10 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           points: [
             'Prošetajte do Sonog Trga s replikom neolitske posude za kuhanje slanice',
             'Pogledajte Turali-begovu džamiju s jedinstvenim kamenim minaretom',
-            'Potražite skrivene QR kodove za dodatna iznenađenja u aplikaciji',
+            'Potražite skrivene QR kodove za dodatna iznenađenja u aplikaciji i ostvarite popust na porciju palačinaka "Kod Bagija"',
           ],
+          tip: 'Savjet: Isprobajte kombinaciju Nutella, plazma keks i svježe voće.',
+
         },
         {
           id: 'd2_dinner',
@@ -461,7 +437,7 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
             'Opustite se uz kafu i kolače u modernim kafeterijama',
             'Skenirajte QR kodove na partnerskim lokacijama za nagrade',
           ],
-          tip: 'Savjet: U BCC-u imate bankomate, mjenjačnicu i veliki hipermarket za sve što vam zatreba za put.',
+          tip: 'Savjet: U BCC-u imate bankomate, mjenjačnicu i veliki hipermarket za sve što vam zatreba za put. Igraonicu za djecu, bioskop i mnoge modne brendove',
         },
         {
           id: 'd3_departure',
@@ -482,312 +458,306 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
       ] as Milestone[],
     },
     de: {
-      badge: 'Kuratierter 72-Stunden-Reiseplan',
-      title: '3-Tage-Plan für Tuzla',
-      subtitle: 'Ein detailreicher Reiseplan durch historische Altstadtplätze, Europas einzige innerstädtische Salzseen, lokale Küche, das Naturgebiet Ilinčica und Shopping.',
+      badge: 'Empfohlenes 72-Stunden-Programm',
+      title: '3-Tage-Tourplan für Tuzla',
+      subtitle: 'Sorgfältig zusammengestellte Reiseroute durch historische Plätze, die einzigen Salzseen Europas, lokale Gastronomie, das Ausflugsziel Ilinčica und Shopping.',
       allDays: 'Alle 3 Tage',
-      day1: 'Tag 1: Ankunft & Erste Eindrücke',
-      day2: 'Tag 2: Salzseen & Altstadt',
-      day3: 'Tag 3: Natur, Shopping & Abreise',
-      progressTitle: 'Reisefortschritt',
-      resetBtn: 'Checkliste zurücksetzen',
-      openPracticalGuideNotice: 'Ankunft am Flughafen Tuzla (TZL)? Alle Infos zu Flügen, Buslinie 11, Einreise, SIM-Karten und Währung.',
+      day1: 'Tag 1: Ankunft und erste Schritte',
+      day2: 'Tag 2: Pannonische Seen und Altstadt',
+      day3: 'Tag 3: Natur, Shopping und Abreise',
+      progressTitle: 'Tourfortschritt',
+      resetBtn: 'Häkchen zurücksetzen',
+      openPracticalGuideNotice: 'Sie landen am Flughafen Tuzla (TZL)? Sehen Sie sich Flüge, Buslinie 11, Aufenthaltsanmeldung, Internet und Währung an.',
       openPracticalGuideBtn: 'Praktische Infos anzeigen',
       thanksTitle: 'Vielen Dank für Ihren Besuch in Tuzla!',
-      thanksSubtitle: 'Gute Heimreise und kommen Sie bald wieder! Sretan put!',
+      thanksSubtitle: 'Wir wünschen Ihnen eine sichere Heimreise und freuen uns auf ein Wiedersehen. Gute Reise!',
       categories: {
-        transit: 'Transfer & Flug',
+        transit: 'Transport & Flug',
         hotel: 'Unterkunft',
         food: 'Essen & Trinken',
-        quest: 'Quest & Kultur',
-        lakes: 'Salzseen & Wellness',
-        nature: 'Natur & Aussicht',
-        shopping: 'Shopping & Freizeit',
+        quest: 'Rallye & Kultur',
+        lakes: 'Seen & Erholung',
+        nature: 'Natur & Aussichtspunkt',
+        shopping: 'Einkaufen & Entspannung',
       },
       milestones: [
+        // TAG 1
         {
           id: 'd1_flight',
           day: 1,
-          time: 'Vormittag / Ankunft',
+          time: 'Morgen / Ankunft',
           category: 'transit',
-          title: 'Landung am Flughafen Tuzla (TZL)',
-          description: 'Reibungsloser Start und Transfer vom Flughafen in die Innenstadt.',
+          title: 'Landung am Internationalen Flughafen Tuzla (TZL)',
+          description: 'Landung in Dubrave und schneller Transfer ins Stadtzentrum.',
           points: [
-            'Öffnen Sie die Tuzla Tour Guide App für Transfer und Routen',
-            'Nehmen Sie ein offizielles Flughafentaxi (~30–40 KM / 15–20 €) oder den Bus: Direktlinie 34 bzw. Linie 11 über Dubrave (2.50 – 5.50 KM Barzahlung)',
-            'Fahrzeit ins Zentrum beträgt etwa 20–50 Minuten',
+            'Öffnen Sie die Tuzla Tour Guide App für Routen und Taxikontakte',
+            'Rufen Sie ein Flughafentaxi (~30–40 KM) oder fahren Sie mit dem Bus: direkte Linie 34 (hält am Flughafen) oder Linie 11 über Dubrave (2.50 – 5.50 KM)',
+            'Erreichen Sie das Zentrum von Tuzla in 20 bis 50 Minuten',
           ],
-          tip: 'Tipp: Für die Buslinien 34 und 11 ist Barzahlung erforderlich (Fahrpreis 2.50 – 5.50 KM je nach Strecke). Siehe Praktische Infos für Fahrpläne.',
-          actionLabel: 'Flughafen & Bus Guide',
+          tip: 'Tipp: Halten Sie Bargeld für die Buslinien 34 und 11 bereit (Fahrpreis liegt je nach Strecke zwischen 2.50 KM und 5.50 KM). Den genauen Fahrplan finden Sie im Bereich Nützliche Infos.',
+          actionLabel: 'Flughafen- & Busguide',
           actionType: 'practicalInfo',
         },
         {
           id: 'd1_hotel',
           day: 1,
-          time: 'Mittags',
+          time: 'Mittag',
           category: 'hotel',
-          title: 'Hotel Check-in & Meldepflicht',
-          description: 'Einchecken im Hotel und kurzes Frischmachen.',
+          title: 'Check-in & Aufenthaltsanmeldung',
+          description: 'Kommen Sie an und erholen Sie sich von der Reise.',
           points: [
-            'Unterkunftstab in der App aufrufen für direkte Kontakte und Routen',
-            'Legen Sie Ihren Reisepass an der Rezeption vor — Hotels erledigen die 24h-Meldung automatisch',
-            'Nutzen Sie die Smart Navigation für den Fußweg ins Zentrum',
+            'Öffnen Sie den Tab „Unterkunft“ in der App, um Hotels anzusehen und direkt anzurufen',
+            'Zeigen Sie an der Rezeption Ihren Reisepass — Hotels erledigen die gesetzliche Aufenthaltsanmeldung automatisch innerhalb von 24 Stunden',
+            'Nutzen Sie die „Smart Navigation“, um leicht zum Hotel zu gelangen',
           ],
+          tip: 'Tipp: Hotels im Zentrum (Grand Hotel Tuzla, Hotel Mellain, Heartland City) sind nur wenige Schritte von der Hauptpromenade entfernt.',
         },
         {
           id: 'd1_lunch',
           day: 1,
           time: '13:30 - Mittagessen',
           category: 'food',
-          title: 'Authentische bosnische Ćevapi',
-          description: 'Probieren Sie die traditionellen Ćevapi im feinen Somun-Brot.',
+          title: 'Ćevapi & Pite aus Tuzla',
+          description: 'Probieren Sie die berühmten Ćevapi aus Tuzla im Fladenbrot mit würziger Brühe (Poljeva).',
           points: [
-            'Besuchen Sie die Traditionslokale Ćevabdžinica Limenka oder Čaršijska Česma',
-            'Bestellen Sie eine 10er-Portion mit Kajmak und frischen Zwiebeln',
-            'Oder nutzen Sie den Essens-Tab für Lieferservice',
+            'Besuchen Sie traditionelle Ćevabdžinice wie Limenka oder das Restaurant Čaršijska Česma',
+            'Bestellen Sie eine Portion Ćevapi im Fladenbrot mit Kajmak und Zwiebeln',
+            'Oder bestellen Sie eine schnelle Lieferung direkt an Ihren Standort über den Tab „Essen“',
           ],
+          tip: 'Tipp: Traditionelle Ćevabdžinice bevorzugen Barzahlung (KM).',
         },
         {
           id: 'd1_quest',
           day: 1,
-          time: '16:00 - Nachmittag',
+          time: '18:00 - Nachmittag',
           category: 'quest',
-          title: 'Stadt-Quest & Altstadterkundung',
-          description: 'Historische Plätze entdecken und Rabatte sichern.',
+          title: 'Interaktive Rallye & Stadterkundung',
+          description: 'Entdecken Sie historische Sehenswürdigkeiten und sichern Sie sich Rabatte.',
           points: [
-            'Quest-Tab öffnen und zur interaktiven Karte navigieren',
-            'Besuchen Sie den Trg Slobode (Freiheitsplatz) und das Denkmal von Ismet & Meša',
-            'Scannen Sie QR-Codes vor Ort, um Quest-Belohnungen und Partnerangebote freizuschalten',
+            'Öffnen Sie den Tab „Rallye“ und folgen Sie der Karte zu historischen Punkten',
+            'Besuchen Sie den Freiheitsplatz (Trg Slobode), den Brunnen und das Denkmal für Ismet Mujezinović und Meša Selimović',
+            'Scannen Sie QR-Codes an den Standorten und speichern Sie digitale Coupons in der App',
           ],
+          tip: 'Tipp: Gewonnene Coupons können Sie bei Partnerbetrieben als Rabatt einlösen.',
         },
         {
           id: 'd1_dinner',
           day: 1,
           time: '20:00 - Abendessen',
           category: 'food',
-          title: 'Abendessen & Flanieren auf dem Korzo',
-          description: 'Genießen Sie das abendliche Treiben auf der Flaniermeile.',
+          title: 'Abendessen & Spaziergang durch Korzo',
+          description: 'Genießen Sie die Abendstimmung der Stadtpromenade.',
           points: [
-            'Essen im Restaurant Kapija, Zlatnik oder im Hotelrestaurant',
-            'Spaziergang über die Fußgängerzone Korzo',
-            'Traditionellen bosnischen Kaffee aus der Džezva genießen',
+            'Essen Sie im Restaurant Zlatnik, Kapija oder im Hotelrestaurant zu Abend',
+            'Spazieren Sie durch die Fußgängerzone Korzo inmitten österreichisch-ungarischer Architektur',
+            'Trinken Sie einen traditionellen bosnischen Kaffee',
           ],
         },
+
+        // TAG 2
         {
           id: 'd2_pannonica',
           day: 2,
-          time: '09:00 - Vormittag',
+          time: '09:00 - Morgen',
           category: 'lakes',
-          title: 'Panonska Jezera (Pannonische Salzseen)',
-          description: 'Baden in Europas einzigem innerstädtischen Salzwasser-Badesee.',
+          title: 'Pannonische Seen — Einzigartiges Salzwasserbad',
+          description: 'Baden in den einzigen Salzwasserseen im Stadtzentrum Europas.',
           points: [
-            'Nur 5 Minuten Fußweg vom Freiheitsplatz zu den Salzseen',
-            'Empfehlung: Früh kommen (08:30–09:30), wenn das Wasser am klarsten ist',
-            'Öffnungszeiten: 08:00 – 20:00 Uhr; Tageskarte ca. 7.50 KM',
-            'Kostenloser Besuch des Pfahlbautendorfes und des Salzmuseums',
+            'Öffnen Sie die Karte und gehen Sie zu den Pannonischen Seen (5 Min. zu Fuß vom Freiheitsplatz)',
+            'Tipp: Kommen Sie möglichst früh (08:30–09:30), solange das Wasser am klarsten ist und Liegen frei sind',
+            'Öffnungszeiten: 08:00 – 20:00; Tagesticket: 7.50 KM, am Wochenende 9.50 KM',
+            'Besichtigen Sie kostenlos den Archäologischen Park Neolithische Pfahlbausiedlung und das Geologische Salzmuseum',
           ],
-          tip: 'Tipp: Badesachen, Handtuch und Flip-Flops mitnehmen. Das heilsame Salzwasser ist wohltuend für Haut und Atemwege.',
-        },
-        {
-          id: 'd2_lunch_bagi',
-          day: 2,
-          time: '13:30 - Mittag & Dessert',
-          category: 'food',
-          title: 'Restaurant Panonski Lovac & Pfannkuchen bei Bagi',
-          description: 'Köstliches Essen am See und die besten Crêpes der Stadt.',
-          points: [
-            'Mittagessen direkt am See im Restaurant Panonski Lovac',
-            'Für den Nachtisch zu Palačinkara Bagi spazieren',
-            'QR-Code scannen und Rabatt auf süße Pfannkuchen erhalten',
-          ],
+          tip: 'Tipp: Nehmen Sie Badesachen, Badeschuhe und ein Handtuch mit. Das heilkräftige Salzwasser tut Haut und Atemwegen besonders gut. Beim ersten Einlass ist das Mitbringen eigener Speisen und alkoholfreier Getränke ausschließlich in Plastikverpackungen erlaubt. Bitte beachten Sie die Hausordnung der Seen.',
         },
         {
           id: 'd2_old_town',
           day: 2,
           time: '16:30 - Nachmittag',
           category: 'quest',
-          title: 'Salzplatz (Soni Trg) & Kulturerbe',
-          description: 'Über 7.000 Jahre Salzgewinnungstradition entdecken.',
+          title: 'Altstadt & Salzplatz (Soni Trg)',
+          description: 'Entdecken Sie eine über 7.000 Jahre alte Tradition der Salzgewinnung.',
           points: [
-            'Spazieren Sie über den Soni Trg mit seinen Salzbrunnen',
-            'Besichtigen Sie die historische Turali-Beg-Moschee',
-            'QR-Codes für In-App Überraschungen scannen',
+            'Gehen Sie zum Soni Trg mit einer Nachbildung eines neolithischen Sole-Siedegefäßes',
+            'Sehen Sie sich die Turali-beg-Moschee mit ihrem einzigartigen Steinminarett an',
+            'Suchen Sie nach versteckten QR-Codes für zusätzliche Überraschungen in der App und erhalten Sie Rabatt auf eine Portion Pfannkuchen „Kod Bagija“',
           ],
+          tip: 'Tipp: Probieren Sie die Kombination aus Nutella, Plazma-Keksen und frischem Obst.',
         },
         {
           id: 'd2_dinner',
           day: 2,
-          time: '20:00 - Abend',
+          time: '20:00 - Abendessen',
           category: 'food',
-          title: 'Tuzlaer Brauhaus & Geselligkeit',
-          description: 'Frisch gebrautes Bier in der historischen Pivnica.',
+          title: 'Tuzlansko-Bier & gemütlicher Abend',
+          description: 'Entspannen Sie sich in einem authentischen Stadtpub.',
           points: [
-            'Pivnica der Tuzlanska Pivara besuchen und kühles Pilsner probieren',
-            'Bosnische Meza mit Rauchfleisch und Käse genießen',
+            'Besuchen Sie die Pivnica Tuzlanske pivare und probieren Sie frisch gezapftes Tuzlanski Pilsner',
+            'Probieren Sie bosnisches Meze mit Trockenfleisch und Käse',
+            'Bereiten Sie sich auf den morgigen Ausflug in die Natur vor',
           ],
         },
+
+        // TAG 3
         {
           id: 'd3_ilincica',
           day: 3,
-          time: '09:30 - Vormittag',
+          time: '09:30 - Morgen',
           category: 'nature',
-          title: 'Naturpark & Aussichtspunkt Ilinčica',
-          description: 'Waldwege, Adrenalinpark und Panoramablick über Tuzla.',
+          title: 'Ausflugsziel & Aussichtspunkt Ilinčica',
+          description: 'Genießen Sie den Abenteuerpark, Kiefernwald und den Panoramablick über Tuzla.',
           points: [
-            'Navigation zum Ausflugsziel Ilinčica starten (per Taxi oder Fußweg)',
-            'Im Schatten der Wälder wandern und den Adrenalinpark erkunden',
-            'Picknick mit Blick über das gesamte Tal genießen',
+            'Öffnen Sie die Navigation zum Ausflugsziel Ilinčica (10 Min. mit dem Taxi oder leichter Aufstieg zu Fuß)',
+            'Genießen Sie gepflegte Wanderwege, Schatten und den Abenteuerpark',
+            'Empfehlung: Nehmen Sie Erfrischungen mit und machen Sie ein Picknick am Aussichtspunkt mit Blick über die ganze Stadt',
           ],
+          tip: 'Tipp: Ein hervorragender Ort für Morgenfotos vom sonnenüberfluteten Tuzla.',
         },
         {
           id: 'd3_bcc',
           day: 3,
           time: '13:30 - Nachmittag',
           category: 'shopping',
-          title: 'Shopping im Bingo City Center (BCC)',
-          description: 'Das größte Einkaufszentrum der Region erkunden.',
+          title: 'Shopping & Pause im Bingo City Center (BCC)',
+          description: 'Das größte und modernste Einkaufszentrum der Region.',
           points: [
-            'BCC oder RK Tuzlanka besuchen',
-            'Lokale Spezialitäten (Honig, Salz, Souvenirs) einkaufen',
-            'Kaffee und Kuchen in den hellen Passagen genießen',
+            'Besuchen Sie das Bingo City Center (BCC) oder RK Tuzlanka im Zentrum',
+            'Kaufen Sie regionale Produkte, Souvenirs, lokalen Honig und das bekannte Salz aus Tuzla',
+            'Entspannen Sie bei Kaffee und Kuchen in modernen Cafés',
+            'Scannen Sie QR-Codes an Partnerstandorten für Prämien',
           ],
+          tip: 'Tipp: Im BCC finden Sie Geldautomaten, eine Wechselstube und einen großen Hypermarkt für alles, was Sie für die Reise brauchen, sowie einen Kinderspielbereich, ein Kino und viele Modemarken.',
         },
         {
           id: 'd3_departure',
           day: 3,
-          time: 'Spätnachmittag / Abend',
+          time: 'Später Nachmittag / Abend',
           category: 'transit',
-          title: 'Abreise: Bus Linie 34, Linie 11 oder Taxi zum TZL Flughafen',
-          description: 'Pünktliche Rückfahrt zum Flughafen Tuzla.',
+          title: 'Rückfahrt zum Flughafen TZL: Linie 34, Linie 11 oder Taxi',
+          description: 'Bequeme und pünktliche Abreise zu Ihrem Flug.',
           points: [
-            'Rechtzeitig 2 Stunden vor Abflug am Flughafen eintreffen',
-            'Taxi rufen oder Direktbus Linie 34 bzw. Linie 11 über Dubrave nutzen',
-            '2.50 – 5.50 KM in bar für den Busfahrer bereithalten (je nach Fahrstrecke)',
+            'Überprüfen Sie Ihre Flugzeit — kommen Sie mindestens 2 Stunden vorher am Flughafen TZL an',
+            'Rufen Sie ein Taxi oder nehmen Sie die direkte Buslinie 34 ab AS Istok (oder Linie 11 über Dubrave)',
+            'Halten Sie Bargeld für das Ticket bereit (2.50 – 5.50 KM je nach Entfernung)',
           ],
-          actionLabel: 'Flughafen & Bus Guide',
+          tip: 'Tipp: Wegen der Passkontrolle zu Hauptflugzeiten halten Sie Ihren Reisepass für den Ausreisestempel bereit.',
+          actionLabel: 'Flughafen- & Busguide',
           actionType: 'practicalInfo',
         },
       ] as Milestone[],
     },
     tr: {
-      badge: 'Özel 72 Saatlik Gezi Programı',
+      badge: 'Önerilen 72 Saatlik Program',
       title: '3 Günlük Tuzla Gezi Planı',
-      subtitle: 'Tarihi meydanlar, Avrupa’nın tek şehir içi tuz gölleri, leziz Boşnak mutfağı, Ilinčica doğa parkı ve alışverişi kapsayan kapsamlı gezi rehberi.',
+      subtitle: 'Tarihi meydanlar, Avrupa’daki tek tuz gölleri, yöresel gastronomi, İlinčica mesire alanı ve alışverişi kapsayan özenle hazırlanmış rota.',
       allDays: 'Tüm 3 Gün',
       day1: '1. Gün: Varış ve İlk Adımlar',
-      day2: '2. Gün: Tuz Gölleri ve Eski Şehir',
+      day2: '2. Gün: Pannonik Göller ve Eski Şehir',
       day3: '3. Gün: Doğa, Alışveriş ve Dönüş',
       progressTitle: 'Gezi İlerlemesi',
-      resetBtn: 'İşaretleri sıfırla',
-      openPracticalGuideNotice: 'Tuzla Havalimanı’na (TZL) mı iniyorsunuz? Uçuşlar, 11 nolu otobüs, konaklama kaydı ve para birimi bilgileri.',
+      resetBtn: 'İşaretleri Sıfırla',
+      openPracticalGuideNotice: 'Tuzla Havalimanı’na (TZL) mı iniyorsunuz? Uçuşları, 11 numaralı otobüs hattını, konaklama kaydını, interneti ve para birimini inceleyin.',
       openPracticalGuideBtn: 'Pratik Bilgileri Gör',
-      thanksTitle: 'Tuzla’yı ziyaret ettiğiniz için teşekkürler!',
-      thanksSubtitle: 'İyi yolculuklar dileriz, tekrar bekleriz! Sretan put!',
+      thanksTitle: 'Tuzla’yı Ziyaret Ettiğiniz İçin Teşekkürler!',
+      thanksSubtitle: 'Güvenli bir dönüş diler, yeniden bekleriz. İyi yolculuklar!',
       categories: {
-        transit: 'Ulaşım & Uçuş',
+        transit: 'Ulaşım ve Uçuş',
         hotel: 'Konaklama',
-        food: 'Yeme & İçme',
-        quest: 'Görev & Kültür',
-        lakes: 'Tuz Gölleri & Dinlenme',
-        nature: 'Doğa & Manzara',
-        shopping: 'Alışveriş & Dinlenme',
+        food: 'Yeme ve İçme',
+        quest: 'Görev ve Kültür',
+        lakes: 'Göller ve Dinlenme',
+        nature: 'Doğa ve Seyir Terası',
+        shopping: 'Alışveriş ve Rahatlama',
       },
       milestones: [
+        // 1. GÜN
         {
           id: 'd1_flight',
           day: 1,
           time: 'Sabah / Varış',
           category: 'transit',
           title: 'Tuzla Uluslararası Havalimanı’na (TZL) İniş',
-          description: 'Havalimanından merkeze hızlı ve sorunsuz transfer.',
+          description: 'Dubrave’ye iniş ve şehir merkezine hızlı transfer.',
           points: [
-            'Rotalar ve taksi iletişimi için Tuzla Tour Guide uygulamasını açın',
-            'Resmi havalimanı taksisi (~30–40 KM) veya otobüs: Direkt 34 nolu hat ya da Dubrave üzerinden 11 nolu hat (2.50 – 5.50 KM nakit)',
-            '20 ila 50 dakika içinde Tuzla merkezine ulaşın',
+            'Rotalar ve taksi iletişim bilgileri için Tuzla Tour Guide uygulamasını açın',
+            'Havalimanı taksisi çağırın (~30–40 KM) veya otobüse binin: doğrudan 34 numaralı Hat (havalimanında durur) ya da Dubrave üzerinden 11 numaralı Hat (2.50 – 5.50 KM)',
+            '20 ila 50 dakikada Tuzla merkezine ulaşın',
           ],
-          tip: 'İpucu: 34 ve 11 nolu otobüsler için nakit ödeme gerekir (mesafeye göre 2.50 – 5.50 KM). Detaylı sefer saatleri için Pratik Bilgiler bölümüne bakın.',
-          actionLabel: 'Havalimanı & Otobüs Rehberi',
+          tip: 'İpucu: 34 ve 11 numaralı otobüs hatları için nakit hazırlayın (bilet fiyatı güzergaha göre 2.50 KM ile 5.50 KM arasındadır). Detaylı sefer saatlerine Faydalı Bilgiler bölümünden bakın.',
+          actionLabel: 'Havalimanı ve Otobüs Rehberi',
           actionType: 'practicalInfo',
         },
         {
           id: 'd1_hotel',
           day: 1,
-          time: 'Öğle',
+          time: 'Öğle Saatleri',
           category: 'hotel',
-          title: 'Otele Giriş ve Konaklama Bildirimi',
-          description: 'Odanıza yerleşip dinlenin.',
+          title: 'Otele Giriş ve Konaklama Kaydı',
+          description: 'Yerleşin ve yolculuk yorgunluğunu atın.',
           points: [
-            'Otel adresleri ve iletişim için uygulamadaki "Konaklama" sekmesine bakın',
-            'Pasaportunuzu resepsiyona verin — oteller 24 saatlik yasal bildirimi otomatik yapar',
-            'Merkeze yürümek için Akıllı Navigasyonu kullanın',
+            'Otelleri incelemek ve doğrudan aramak için uygulamadaki "Konaklama" sekmesini açın',
+            'Resepsiyonda pasaportunuzu gösterin — oteller yasal konaklama kaydını 24 saat içinde otomatik olarak yapar',
+            'Otele kolayca ulaşmak için "Akıllı Navigasyon" özelliğini kullanın',
           ],
+          tip: 'İpucu: Merkezdeki oteller (Grand Hotel Tuzla, Hotel Mellain, Heartland City) ana yürüyüş yoluna sadece birkaç adım mesafededir.',
         },
         {
           id: 'd1_lunch',
           day: 1,
           time: '13:30 - Öğle Yemeği',
           category: 'food',
-          title: 'Meşhur Boşnak Köftesi (Ćevapi)',
-          description: 'Tuzla usulü somun ekmekli lezzetli köfteleri tadın.',
+          title: 'Tuzla Ćevapi ve Börekleri',
+          description: 'Lezzetli et suyuyla ıslatılmış pide (poljeva) içinde meşhur Tuzla ćevapi’sini deneyin.',
           points: [
-            'Limenka veya Čaršijska Česma gibi geleneksel köftecileri ziyaret edin',
-            'Kaymak ve soğan eşliğinde 10’lu köfte sipariş edin',
-            'Veya "Yemek" sekmesinden doğrudan bulunduğunuz yere sipariş verin',
+            'Limenka veya Čaršijska Česma restoranı gibi geleneksel ćevabdžinice mekanlarına uğrayın',
+            'Kaymak ve soğan eşliğinde pide içinde ćevapi porsiyonu sipariş edin',
+            'Ya da "Yemek" sekmesi üzerinden bulunduğunuz konuma hızlı teslimat sipariş edin',
           ],
+          tip: 'İpucu: Geleneksel ćevabdžinice mekanları nakit ödemeyi (KM) tercih eder.',
         },
         {
           id: 'd1_quest',
           day: 1,
-          time: '16:00 - Öğleden Sonra',
+          time: '18:00 - Öğleden Sonra',
           category: 'quest',
-          title: 'Şehir Görevi ve Tarihi Keşif',
-          description: 'Şehrin tarihi noktalarını gezip dijital indirimler kazanın.',
+          title: 'Etkileşimli Görev ve Şehri Tanıma',
+          description: 'Tarihi simge yapıları keşfedin ve indirim kazanın.',
           points: [
-            'Uygulamadaki Görev sekmesini açıp interaktif haritayı takip edin',
-            'Özgürlük Meydanı (Trg Slobode) ve Ismet & Meša anıtını görün',
-            'QR kodları tarayarak Dijital Cüzdanınızda indirim kuponları biriktirin',
+            '"Görev" sekmesini açın ve haritadaki tarihi noktalara doğru ilerleyin',
+            'Özgürlük Meydanı’nı (Trg Slobode), çeşmeyi ve İsmet Mujezinović ile Meša Selimović anıtını ziyaret edin',
+            'Konumlardaki QR kodları tarayın ve dijital kuponları uygulamaya kaydedin',
           ],
+          tip: 'İpucu: Kazandığınız kuponları anlaşmalı mekanlarda indirim olarak kullanabilirsiniz.',
         },
         {
           id: 'd1_dinner',
           day: 1,
-          time: '20:00 - Akşam',
+          time: '20:00 - Akşam Yemeği',
           category: 'food',
           title: 'Akşam Yemeği ve Korzo Yürüyüşü',
-          description: 'Tuzla’nın canlı yürüyüş caddesini keşfedin.',
+          description: 'Şehir yürüyüş yolunun akşam atmosferinin tadını çıkarın.',
           points: [
-            'Kapija veya Zlatnik restoranında akşam yemeği yiyin',
-            'Tarihi binalarla çevrili Korzo caddesinde yürüyün',
-            'Lokum eşliğinde cezvede sunulan geleneksel Boşnak kahvesini için',
+            'Zlatnik, Kapija restoranlarında veya otel restoranında akşam yemeği yiyin',
+            'Avusturya-Macaristan mimarisiyle çevrili Korzo yaya bölgesinde yürüyün',
+            'Geleneksel Bosna kahvesi için',
           ],
         },
+
+        // 2. GÜN
         {
           id: 'd2_pannonica',
           day: 2,
           time: '09:00 - Sabah',
           category: 'lakes',
-          title: 'Panonska Jezera (Panonika Tuz Gölleri)',
-          description: 'Avrupa’nın tek şehir içi yapay tuz göllerinde yüzme keyfi.',
+          title: 'Pannonik Göller — Eşsiz Tuzlu Su Plajı',
+          description: 'Avrupa’da şehir merkezindeki tek tuzlu su göllerinde yüzün.',
           points: [
-            'Özgürlük Meydanı’ndan sadece 5 dakikalık yürüyüşle göllere ulaşın',
-            'Tavsiye: Suyun en berrak olduğu sabah 08:30–09:30 arası gidin',
-            'Çalışma saatleri: 08:00 – 20:00; Günlük giriş yaklaşık 7.50 KM',
-            'Neolitik kazıklı köy yerleşimini ve jeoloji müzesini ücretsiz gezin',
+            'Haritayı açın ve Pannonik Göller’e yönelin (Özgürlük Meydanı’ndan 5 dk yürüme mesafesinde)',
+            'İpucu: Suyun en berrak olduğu ve şezlongların boş bulunduğu saatlerde (08:30–09:30) olabildiğince erken gelin',
+            'Çalışma saatleri: 08:00 – 20:00; Günlük giriş bileti: 7.50 KM, hafta sonu 9.50 KM',
+            'Neolitik Kazık Evler Arkeoloji Parkı’nı ve Jeoloji Tuz Müzesi’ni ücretsiz gezin',
           ],
-          tip: 'İpucu: Mayonuzu, terliğinizi ve havlunuzu yanınıza alın. Şifalı tuzlu su cilde ve solunum yollarına çok iyi gelir.',
-        },
-        {
-          id: 'd2_lunch_bagi',
-          day: 2,
-          time: '13:30 - Öğle & Tatlı',
-          category: 'food',
-          title: 'Panonski Lovac’ta Yemek ve Bagi’de Krep',
-          description: 'Göl kenarında keyifli öğle yemeği ve leziz krepler.',
-          points: [
-            'Göl kıyısındaki Panonski Lovac restoranında yemek yiyin',
-            'Tatlı için yakındaki Palačinkara Bagi’ye yürüyün',
-            'Uygulamadan Bagi’deki QR kodu okutup krepte özel indirim kazanın!',
-          ],
+          tip: 'İpucu: Mayo, terlik ve havlu getirin. Şifalı tuzlu su cilde ve solunum yollarına çok iyi gelir. İlk girişte kendi yiyecek ve alkolsüz içeceklerinizi yalnızca plastik ambalajda getirmeye izin verilir. Lütfen göl kurallarına uyun.',
         },
         {
           id: 'd2_old_town',
@@ -795,64 +765,72 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           time: '16:30 - Öğleden Sonra',
           category: 'quest',
           title: 'Eski Şehir ve Tuz Meydanı (Soni Trg)',
-          description: '7.000 yıllık tuz üretim geçmişini keşfedin.',
+          description: '7.000 yılı aşkın tuz çıkarma geleneğini keşfedin.',
           points: [
-            'Tuz Meydanı’ndaki arkeolojik kalıntıları ve çeşmeyi görün',
-            'Taş minareli tarihi Turali Bey Camii’ni ziyaret edin',
-            'Uygulamadaki sürprizler için QR kodları arayın',
+            'Neolitik salamura kaynatma kabının kopyasının bulunduğu Soni Trg’ye yürüyün',
+            'Eşsiz taş minareye sahip Turali-beg Camii’ni görün',
+            'Uygulamada ek sürprizler için gizli QR kodları arayın ve "Kod Bagija"da pankek porsiyonunda indirim kazanın',
           ],
+          tip: 'İpucu: Nutella, Plazma bisküvi ve taze meyve ikilisini deneyin.',
         },
         {
           id: 'd2_dinner',
           day: 2,
-          time: '20:00 - Akşam',
+          time: '20:00 - Akşam Yemeği',
           category: 'food',
-          title: 'Tuzla Bira Evi ve Sohbet',
-          description: 'Tarihi bira evinde taze bira keyfi.',
+          title: 'Tuzlansko Birası ve Akşam Sohbeti',
+          description: 'Oturan bir şehir birahanesinde rahatlayın.',
           points: [
-            'Tuzlanska Pivara bira evine gidip taze fıçı biraları tadın',
-            'Kuru et ve yöresel peynirlerden oluşan Boşnak mezesini deneyin',
+            'Pivnica Tuzlanske pivare’yi ziyaret edin ve taze fıçı Tuzlanski pilsner deneyin',
+            'Kuru et ve peynir içeren Bosna mezelerini tadın',
+            'Yarınki doğa gezisine hazırlanın',
           ],
         },
+
+        // 3. GÜN
         {
           id: 'd3_ilincica',
           day: 3,
           time: '09:30 - Sabah',
           category: 'nature',
-          title: 'Ilinčica Doğa Parkı ve Seyir Tepesi',
-          description: 'Çam ormanları, adrenalin parkı ve panoramik Tuzla manzarası.',
+          title: 'İlinčica Mesire Alanı ve Seyir Terası',
+          description: 'Macera parkının, çam ormanının ve Tuzla manzarasının keyfini çıkarın.',
           points: [
-            'Ilinčica parkına navigasyonu açın (taksiyle 10 dk veya yürüyüş yolu)',
-            'Yürüyüş parkurlarında dolaşıp doğanın tadını çıkarın',
-            'Tüm şehri kuşbakışı gören seyir noktasında piknik yapın',
+            'İlinčica mesire alanına navigasyonu açın (taksiyle 10 dk veya yokuş yukarı hafif yürüyüş)',
+            'Düzenlenmiş yürüyüş yollarının, gölgeliklerin ve macera parkının keyfini çıkarın',
+            'Öneri: Serinletici içecekler alın ve tüm şehri gören seyir terasında piknik yapın',
           ],
+          tip: 'İpucu: Güneşle aydınlanmış Tuzla’nın sabah fotoğrafları için harika bir nokta.',
         },
         {
           id: 'd3_bcc',
           day: 3,
           time: '13:30 - Öğleden Sonra',
           category: 'shopping',
-          title: 'Bingo City Center’da (BCC) Alışveriş',
+          title: 'Bingo City Center’da (BCC) Alışveriş ve Mola',
           description: 'Bölgenin en büyük ve en modern alışveriş merkezi.',
           points: [
-            'BCC veya şehir merkezindeki RK Tuzlanka’yı gezin',
-            'Yöresel bal, kuru et ve meşhur Tuzla tuzu gibi hediyelikler alın',
-            'Geniş kafelerde kahve eşliğinde dinlenin',
+            'Merkezdeki Bingo City Center’ı (BCC) veya RK Tuzlanka’yı ziyaret edin',
+            'Yöresel ürünler, hediyelik eşyalar, yerel bal ve meşhur Tuzla tuzu satın alın',
+            'Modern kafelerde kahve ve tatlı eşliğinde dinlenin',
+            'Ödüller için anlaşmalı noktalardaki QR kodları tarayın',
           ],
+          tip: 'İpucu: BCC’de yolculuğunuz için ihtiyacınız olan her şeye ulaşabileceğiniz ATM’ler, döviz bürosu ve büyük bir hipermarketin yanı sıra çocuk oyun alanı, sinema ve birçok moda markası bulunur.',
         },
         {
           id: 'd3_departure',
           day: 3,
-          time: 'Akşama Doğru',
+          time: 'Öğleden Sonra Geç / Akşam',
           category: 'transit',
-          title: 'Dönüş: 34 veya 11 Nolu Otobüs ya da Taksiyle Havalimanına',
-          description: 'Havalimanına rahat ve zamanında ulaşım.',
+          title: 'TZL Havalimanı’na Dönüş: Hat 34, Hat 11 veya Taksi',
+          description: 'Uçuşunuz için konforlu ve zamanında hareket.',
           points: [
-            'Uçuş saatinden en az 2 saat önce TZL havalimanında olun',
-            'Taksi çağırın ya da AS Istok’tan direkt 34 nolu veya 11 nolu otobüse binin',
-            'Otobüs için mesafeye bağlı olarak 2.50 – 5.50 KM nakit parayı hazır tutun',
+            'Uçuş saatinizi kontrol edin — TZL Havalimanı’na en az 2 saat önce varın',
+            'Taksi çağırın veya AS Istok’tan doğrudan 34 numaralı otobüs hattını (ya da Dubrave üzerinden 11 numaralı hattı) kullanın',
+            'Bilet için nakit hazırlayın (mesafeye göre 2.50 – 5.50 KM)',
           ],
-          actionLabel: 'Havalimanı & Otobüs Rehberi',
+          tip: 'İpucu: Yoğun uçuş saatlerindeki pasaport kontrolü nedeniyle çıkış damgası için pasaportunuzu hazır bulundurun.',
+          actionLabel: 'Havalimanı ve Otobüs Rehberi',
           actionType: 'practicalInfo',
         },
       ] as Milestone[],
@@ -861,243 +839,246 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
 
   const t = copy[lang] ?? copy.en;
 
-  const filteredMilestones =
-    activeDay === 0 ? t.milestones : t.milestones.filter((m) => m.day === activeDay);
+      const filteredMilestones =
+        activeDay === 0 ? t.milestones : t.milestones.filter((m: { day: number; }) => m.day === activeDay);
 
-  const completedCount = t.milestones.filter((m) => completedIds.includes(m.id)).length;
-  const progressPercent = Math.round((completedCount / t.milestones.length) * 100);
+      const completedCount = t.milestones.filter((m: { id: string; }) => completedIds.includes(m.id)).length;
+      const progressPercent = Math.round((completedCount / t.milestones.length) * 100);
 
-  const getCategoryIcon = (cat: Milestone['category']) => {
-    switch (cat) {
-      case 'transit':
-        return <Plane className="h-4 w-4 text-blue-600" />;
-      case 'hotel':
-        return <Hotel className="h-4 w-4 text-indigo-600" />;
-      case 'food':
-        return <Utensils className="h-4 w-4 text-amber-600" />;
-      case 'quest':
-        return <Compass className="h-4 w-4 text-purple-600" />;
-      case 'lakes':
-        return <Sun className="h-4 w-4 text-cyan-600" />;
-      case 'nature':
-        return <Trees className="h-4 w-4 text-emerald-600" />;
-      case 'shopping':
-        return <ShoppingBag className="h-4 w-4 text-pink-600" />;
-      default:
-        return <MapPin className="h-4 w-4 text-blue-600" />;
-    }
-  };
+      const getCategoryIcon = (cat: Milestone['category']) => {
+        switch (cat) {
+          case 'transit':
+            return <Plane className="h-4 w-4 text-blue-600" />;
+          case 'hotel':
+            return <Hotel className="h-4 w-4 text-indigo-600" />;
+          case 'food':
+            return <Utensils className="h-4 w-4 text-amber-600" />;
+          case 'quest':
+            return <Compass className="h-4 w-4 text-purple-600" />;
+          case 'lakes':
+            return <Sun className="h-4 w-4 text-cyan-600" />;
+          case 'nature':
+            return <Trees className="h-4 w-4 text-emerald-600" />;
+          case 'shopping':
+            return <ShoppingBag className="h-4 w-4 text-pink-600" />;
+          default:
+            return <MapPin className="h-4 w-4 text-blue-600" />;
+        }
+      };
 
   return (
     <div className="w-full space-y-6">
-      {/* Top Banner Notice: Switch to Tourist Info */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-cyan-200 bg-gradient-to-r from-cyan-50 via-blue-50 to-indigo-50 p-4 sm:p-5 shadow-sm">
-        <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-md shadow-cyan-600/20">
-            <Plane className="h-5 w-5" />
-          </div>
-          <div>
-            <div className="text-xs font-black uppercase tracking-wider text-cyan-900">
-              {lang === 'bs' ? 'Planirate dolazak letom?' : lang === 'de' ? 'Fluganreise nach Tuzla?' : lang === 'tr' ? 'Uçuşla mı geliyorsunuz?' : 'Planning Your Arrival?'}
+          {/* Top Banner Notice: Switch to Tourist Info */ }
+          < div className = "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-cyan-200 bg-gradient-to-r from-cyan-50 via-blue-50 to-indigo-50 p-4 sm:p-5 shadow-sm" >
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-md shadow-cyan-600/20">
+                <Plane className="h-5 w-5" />
+              </div>
+              <div>
+                <div className="text-xs font-black uppercase tracking-wider text-cyan-900">
+                  {lang === 'bs' ? 'Planirate dolazak letom?' : lang === 'de' ? 'Fluganreise nach Tuzla?' : lang === 'tr' ? 'Uçuşla mı geliyorsunuz?' : 'Planning Your Arrival?'}
+                </div>
+                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-slate-700">
+                  {t.openPracticalGuideNotice}
+                </p>
+              </div>
             </div>
-            <p className="mt-0.5 text-xs sm:text-sm font-semibold text-slate-700">
-              {t.openPracticalGuideNotice}
-            </p>
-          </div>
-        </div>
 
         {onSwitchToPracticalInfo && (
+        <button
+          onClick={onSwitchToPracticalInfo}
+          className="inline-flex items-center gap-2 shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-xs sm:text-sm font-black text-white shadow-md shadow-blue-600/20 hover:bg-blue-700 transition-colors"
+        >
+          {t.openPracticalGuideBtn}
+        </button>
+      )
+  }
+      </div >
+
+  {/* Hero Header */ }
+  < div className = "rounded-[2rem] border border-blue-100 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 sm:p-8 text-white shadow-lg" >
+    <div className="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <span className="inline-flex items-center gap-2 rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-black uppercase tracking-widest text-cyan-300 border border-cyan-400/30">
+          <Calendar className="h-3.5 w-3.5" />
+          {t.badge}
+        </span>
+        <h2 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight">{t.title}</h2>
+        <p className="mt-2 max-w-2xl text-sm sm:text-base text-blue-100/80 leading-relaxed font-medium">
+          {t.subtitle}
+        </p>
+      </div>
+
+      {/* Progress Tracker Card */}
+      <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md p-4 min-w-[200px]">
+        <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider text-cyan-200">
+          <span>{t.progressTitle}</span>
+          <span>{progressPercent}%</span>
+        </div>
+        <div className="mt-2 text-2xl font-black text-white">
+          {completedCount} <span className="text-sm font-normal text-white/60">/ {t.milestones.length}</span>
+        </div>
+        {/* Progress Bar */}
+        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/20">
+          <div
+            className="h-full bg-cyan-400 transition-all duration-500 rounded-full"
+            style={{ width: `${progressPercent}%` }}
+          />
+        </div>
+        {completedCount > 0 && (
           <button
-            onClick={onSwitchToPracticalInfo}
-            className="inline-flex items-center gap-2 shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-xs sm:text-sm font-black text-white shadow-md shadow-blue-600/20 hover:bg-blue-700 transition-colors"
+            onClick={resetProgress}
+            className="mt-3 flex items-center gap-1.5 text-[11px] font-bold text-white/70 hover:text-white transition-colors"
           >
-            {t.openPracticalGuideBtn}
+            <RotateCcw className="h-3 w-3" />
+            {t.resetBtn}
           </button>
         )}
       </div>
+    </div>
 
-      {/* Hero Header */}
-      <div className="rounded-[2rem] border border-blue-100 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 sm:p-8 text-white shadow-lg">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-black uppercase tracking-widest text-cyan-300 border border-cyan-400/30">
-              <Calendar className="h-3.5 w-3.5" />
-              {t.badge}
-            </span>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight">{t.title}</h2>
-            <p className="mt-2 max-w-2xl text-sm sm:text-base text-blue-100/80 leading-relaxed font-medium">
-              {t.subtitle}
-            </p>
-          </div>
+{/* Day Selector Pills */ }
+<div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-white/10">
+  <button
+    onClick={() => setActiveDay(0)}
+    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 0
+      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+      : 'bg-white/10 text-white/80 hover:bg-white/20'
+      }`}
+  >
+    {t.allDays}
+  </button>
+  <button
+    onClick={() => setActiveDay(1)}
+    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 1
+      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+      : 'bg-white/10 text-white/80 hover:bg-white/20'
+      }`}
+  >
+    {t.day1}
+  </button>
+  <button
+    onClick={() => setActiveDay(2)}
+    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 2
+      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+      : 'bg-white/10 text-white/80 hover:bg-white/20'
+      }`}
+  >
+    {t.day2}
+  </button>
+  <button
+    onClick={() => setActiveDay(3)}
+    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 3
+      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+      : 'bg-white/10 text-white/80 hover:bg-white/20'
+      }`}
+  >
+    {t.day3}
+  </button>
+</div>
+      </div >
 
-          {/* Progress Tracker Card */}
-          <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md p-4 min-w-[200px]">
-            <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider text-cyan-200">
-              <span>{t.progressTitle}</span>
-              <span>{progressPercent}%</span>
-            </div>
-            <div className="mt-2 text-2xl font-black text-white">
-              {completedCount} <span className="text-sm font-normal text-white/60">/ {t.milestones.length}</span>
-            </div>
-            {/* Progress Bar */}
-            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/20">
-              <div
-                className="h-full bg-cyan-400 transition-all duration-500 rounded-full"
-                style={{ width: `${progressPercent}%` }}
-              />
-            </div>
-            {completedCount > 0 && (
+  {/* Milestones List */ }
+  < div className = "space-y-4" >
+  {
+    filteredMilestones.map((milestone: Milestone) => {
+      const isDone = completedIds.includes(milestone.id);
+
+      return (
+        <div
+          key={milestone.id}
+          className={`rounded-[1.75rem] border transition-all p-5 sm:p-6 shadow-sm ${isDone
+            ? 'border-emerald-200 bg-emerald-50/40 opacity-90'
+            : 'border-slate-200/90 bg-white hover:border-blue-300'
+            }`}
+        >
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+            <div className="flex items-start gap-4 flex-1">
+              {/* Interactive Completion Checkbox */}
               <button
-                onClick={resetProgress}
-                className="mt-3 flex items-center gap-1.5 text-[11px] font-bold text-white/70 hover:text-white transition-colors"
+                onClick={() => toggleMilestone(milestone.id)}
+                className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform hover:scale-110 active:scale-95"
+                aria-label={isDone ? 'Mark as incomplete' : 'Mark as complete'}
               >
-                <RotateCcw className="h-3 w-3" />
-                {t.resetBtn}
+                {isDone ? (
+                  <CheckCircle2 className="h-7 w-7 text-emerald-600 fill-emerald-100" />
+                ) : (
+                  <Circle className="h-7 w-7 text-slate-300 hover:text-blue-500" />
+                )}
+              </button>
+
+              <div className="flex-1">
+                {/* Header tags: Day, Time, Category */}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg bg-blue-100 px-2.5 py-0.5 text-xs font-black text-blue-800">
+                    Day {milestone.day}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+                    <Clock className="h-3 w-3" />
+                    {milestone.time}
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                    {getCategoryIcon(milestone.category)}
+                    {t.categories[milestone.category]}
+                  </span>
+                </div>
+
+                {/* Title */}
+                <h3
+                  className={`mt-2 text-lg sm:text-xl font-black ${isDone ? 'text-slate-500 line-through' : 'text-slate-900'
+                    }`}
+                >
+                  {milestone.title}
+                </h3>
+
+                {/* Short Description */}
+                <p className="mt-1 text-xs sm:text-sm text-slate-600 font-medium">
+                  {milestone.description}
+                </p>
+
+                {/* Actionable points */}
+                <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+                  {milestone.points.map((pt: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined, idx: React.Key | null | undefined) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <span className="text-blue-500 font-bold">•</span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Contextual Tip */}
+                {milestone.tip && (
+                  <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs sm:text-sm font-semibold text-amber-950">
+                    💡 {milestone.tip}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Optional Action Button */}
+            {milestone.actionLabel && milestone.actionType === 'practicalInfo' && onSwitchToPracticalInfo && (
+              <button
+                onClick={onSwitchToPracticalInfo}
+                className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100 transition-colors self-end sm:self-start"
+              >
+                <Info className="h-3.5 w-3.5" />
+                <span>{milestone.actionLabel}</span>
               </button>
             )}
           </div>
         </div>
+      );
+    })
+  }
+      </div >
 
-        {/* Day Selector Pills */}
-        <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-white/10">
-          <button
-            onClick={() => setActiveDay(0)}
-            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 0
-                ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-                : 'bg-white/10 text-white/80 hover:bg-white/20'
-              }`}
-          >
-            {t.allDays}
-          </button>
-          <button
-            onClick={() => setActiveDay(1)}
-            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 1
-                ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-                : 'bg-white/10 text-white/80 hover:bg-white/20'
-              }`}
-          >
-            {t.day1}
-          </button>
-          <button
-            onClick={() => setActiveDay(2)}
-            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 2
-                ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-                : 'bg-white/10 text-white/80 hover:bg-white/20'
-              }`}
-          >
-            {t.day2}
-          </button>
-          <button
-            onClick={() => setActiveDay(3)}
-            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 3
-                ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-                : 'bg-white/10 text-white/80 hover:bg-white/20'
-              }`}
-          >
-            {t.day3}
-          </button>
-        </div>
-      </div>
-
-      {/* Milestones List */}
-      <div className="space-y-4">
-        {filteredMilestones.map((milestone) => {
-          const isDone = completedIds.includes(milestone.id);
-
-          return (
-            <div
-              key={milestone.id}
-              className={`rounded-[1.75rem] border transition-all p-5 sm:p-6 shadow-sm ${isDone
-                  ? 'border-emerald-200 bg-emerald-50/40 opacity-90'
-                  : 'border-slate-200/90 bg-white hover:border-blue-300'
-                }`}
-            >
-              <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
-                <div className="flex items-start gap-4 flex-1">
-                  {/* Interactive Completion Checkbox */}
-                  <button
-                    onClick={() => toggleMilestone(milestone.id)}
-                    className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform hover:scale-110 active:scale-95"
-                    aria-label={isDone ? 'Mark as incomplete' : 'Mark as complete'}
-                  >
-                    {isDone ? (
-                      <CheckCircle2 className="h-7 w-7 text-emerald-600 fill-emerald-100" />
-                    ) : (
-                      <Circle className="h-7 w-7 text-slate-300 hover:text-blue-500" />
-                    )}
-                  </button>
-
-                  <div className="flex-1">
-                    {/* Header tags: Day, Time, Category */}
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-lg bg-blue-100 px-2.5 py-0.5 text-xs font-black text-blue-800">
-                        Day {milestone.day}
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
-                        <Clock className="h-3 w-3" />
-                        {milestone.time}
-                      </span>
-                      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
-                        {getCategoryIcon(milestone.category)}
-                        {t.categories[milestone.category]}
-                      </span>
-                    </div>
-
-                    {/* Title */}
-                    <h3
-                      className={`mt-2 text-lg sm:text-xl font-black ${isDone ? 'text-slate-500 line-through' : 'text-slate-900'
-                        }`}
-                    >
-                      {milestone.title}
-                    </h3>
-
-                    {/* Short Description */}
-                    <p className="mt-1 text-xs sm:text-sm text-slate-600 font-medium">
-                      {milestone.description}
-                    </p>
-
-                    {/* Actionable points */}
-                    <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 font-medium">
-                      {milestone.points.map((pt, idx) => (
-                        <li key={idx} className="flex items-start gap-2">
-                          <span className="text-blue-500 font-bold">•</span>
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Contextual Tip */}
-                    {milestone.tip && (
-                      <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs sm:text-sm font-semibold text-amber-950">
-                        💡 {milestone.tip}
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Optional Action Button */}
-                {milestone.actionLabel && milestone.actionType === 'practicalInfo' && onSwitchToPracticalInfo && (
-                  <button
-                    onClick={onSwitchToPracticalInfo}
-                    className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100 transition-colors self-end sm:self-start"
-                  >
-                    <Info className="h-3.5 w-3.5" />
-                    <span>{milestone.actionLabel}</span>
-                  </button>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Friendly farewell card */}
-      <div className="rounded-[1.75rem] border border-blue-100 bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 p-6 sm:p-8 text-center shadow-sm">
+  {/* Friendly farewell card */ }
+  < div className = "rounded-[1.75rem] border border-blue-100 bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 p-6 sm:p-8 text-center shadow-sm" >
         <h4 className="text-xl sm:text-2xl font-black text-slate-900">{t.thanksTitle}</h4>
         <p className="mt-1 text-sm sm:text-base font-semibold text-slate-600">
           {t.thanksSubtitle}
         </p>
-      </div>
-    </div>
+      </div >
+    </div >
   );
 };

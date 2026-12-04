@@ -378,7 +378,7 @@ const AppContent: React.FC = () => {
                   <Route path="/" element={<LandingPage lang={lang} onNavigate={navigateToTab} />} />
                   <Route path="/city-guide" element={<CityGuide lang={lang} />} />
                   <Route path="/history" element={<History lang={lang} />} />
-                  <Route path="/transportation" element={<Transportation lang={lang} />} />
+                  <Route path="/transportation" element={<Transportation lang={lang} onPlanInItinerary={() => navigateToTab(AppTab.TASK_MANAGER)} />} />
                   <Route path="/map" element={
                     <MapView
                       lang={lang}
