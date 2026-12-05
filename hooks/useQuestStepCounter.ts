@@ -117,6 +117,9 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
         if (stepsPref.value !== null) {
           setStepsByPhase(parsePhaseSteps(stepsPref.value));
         }
+        if (distancePref.value !== null) {
+          setDistanceMetersByPhase(parsePhaseDistance(distancePref.value));
+        }
       } catch {
         // Keep the localStorage fallback values.
       } finally {
@@ -227,6 +230,13 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
       return;
     }
 
+    // Keep accepted walking distance separate from rounded step estimates.
+    const phase = currentPhaseRef.current;
+    setDistanceMetersByPhase((prev) => ({
+      ...prev,
+      [phase]: (prev[phase] || 0) + distanceMeters,
+    }));
+
     // Carry fractional distance between GPS updates to avoid rounding every
     // small segment up or down independently.
     uncountedMetersRef.current += distanceMeters;
@@ -277,6 +287,8 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     toggleEnabled,
     stepsByPhase,
     totalSteps,
+    distanceMetersByPhase,
+    totalDistanceMeters: Object.values(distanceMetersByPhase).reduce((sum, meters) => sum + meters, 0),
     resetSteps,
   };
 }
