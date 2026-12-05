@@ -636,6 +636,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     toggleEnabled: toggleStepCounter,
     stepsByPhase,
     totalSteps,
+    distanceMetersByPhase,
     resetSteps,
   } = useQuestStepCounter({
     currentPhase,
@@ -1024,6 +1025,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         onToggleEnabled={toggleStepCounter}
         stepsByPhase={stepsByPhase}
         totalSteps={totalSteps}
+        distanceMetersByPhase={distanceMetersByPhase}
         currentPhase={currentPhase}
         isGrandFinaleDone={isGrandFinaleDone}
         onReset={resetSteps}
