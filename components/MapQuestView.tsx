@@ -449,7 +449,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
       if (!coords) return;
       const title = target.name[lang] || target.name.en || target.name.bs;
       const imageUrl = target.Image || matchedLoc?.image || '/assets/Gallery/QuestQRLocations/trgslobode.webp';
-      const customPoiColor = POI_COLORS[target.id] || '#3b82f6';
+      const customPoiColor = '#F5C451'; // Warm gold keeps every POI distinct from the live user marker.
       const poiThumb = QUEST_POI_THUMBNAILS[target.id] || imageUrl;
       const el = document.createElement('div');
       el.className = 'quest-target-marker select-none cursor-pointer';
@@ -680,7 +680,12 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
       if (!userMarkerRef.current) {
         const el = document.createElement('div');
         el.className = 'user-gps-marker';
-        el.innerHTML = `<div class="relative flex items-center justify-center w-6 h-6"><div style="background:#3b82f6;width:20px;height:20px;border-radius:50%;border:3px solid #ffe134ff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(0, 4, 211, 0.8);"><div style="width:6px;height:6px;background:#fff;border-radius:50%;"></div></div></div>`;
+        el.innerHTML = `<div class="relative flex h-9 w-9 items-center justify-center" aria-label="Your location">
+          <div class="absolute h-9 w-9 rounded-full bg-cyan-400/25 animate-ping"></div>
+          <div style="position:relative;width:20px;height:20px;border-radius:50%;background:#06B6D4;border:3px solid #FFFFFF;box-shadow:0 0 0 3px #102D55,0 0 16px rgba(6,182,212,.85);display:flex;align-items:center;justify-content:center;">
+            <div style="width:5px;height:5px;background:#FFFFFF;border-radius:50%;"></div>
+          </div>
+        </div>`;
         userMarkerRef.current = new maplibregl.Marker(el).setLngLat([longitude, latitude]).addTo(map.current);
       } else {
         userMarkerRef.current.setLngLat([longitude, latitude]);
