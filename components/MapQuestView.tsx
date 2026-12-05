@@ -183,7 +183,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const handleToggleProximityNotifications = async () => {
     if (proximityNotificationsEnabled) {
       setProximityNotificationsEnabled(false);
-      try { localStorage.setItem('tuzla.quest.proximity-notifications', 'false'); } catch {}
+      try { localStorage.setItem('tuzla.quest.proximity-notifications', 'false'); } catch { }
       return;
     }
 
@@ -204,7 +204,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
 
       if (granted) {
         setProximityNotificationsEnabled(true);
-        try { localStorage.setItem('tuzla.quest.proximity-notifications', 'true'); } catch {}
+        try { localStorage.setItem('tuzla.quest.proximity-notifications', 'true'); } catch { }
       } else {
         showProximityNotice(QUEST_NOTIFICATION_MESSAGES[lang]?.denied || QUEST_NOTIFICATION_MESSAGES.en.denied);
       }
@@ -681,11 +681,11 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         const el = document.createElement('div');
         el.className = 'user-gps-marker';
         el.innerHTML = `<div class="relative flex h-9 w-9 items-center justify-center" aria-label="Your location">
-          <div class="absolute h-9 w-9 rounded-full bg-cyan-400/25 animate-ping"></div>
-          <div style="position:relative;width:20px;height:20px;border-radius:50%;background:#06B6D4;border:3px solid #FFFFFF;box-shadow:0 0 0 3px #102D55,0 0 16px rgba(6,182,212,.85);display:flex;align-items:center;justify-content:center;">
-            <div style="width:5px;height:5px;background:#FFFFFF;border-radius:50%;"></div>
-          </div>
-        </div>`;
+        <div class="absolute h-9 w-9 rounded-full bg-red-500/25 animate-ping"></d  iv>
+      <div style="position:relative;width:20px;height:20px;border-radius:50%;background:#EF4444;border:3px solid #FFFFFF;box-shadow:0 0 0 3px #102D55,0 0 16px rgba(239,68,68,.85);display:flex;align-items:center;justify-content:center;">
+        <div style="width:5px;height:5px;background:#FFFFFF;border-radius:50%;"></div>  
+        </div>
+      </div>`;
         userMarkerRef.current = new maplibregl.Marker(el).setLngLat([longitude, latitude]).addTo(map.current);
       } else {
         userMarkerRef.current.setLngLat([longitude, latitude]);
@@ -961,11 +961,10 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         </button>
         <button
           onClick={() => setShowStepCounter(true)}
-          className={`relative w-9 h-9 flex items-center justify-center backdrop-blur-xl border rounded-full shadow-lg active:scale-95 transition-all ${
-            isStepCounterEnabled
+          className={`relative w-9 h-9 flex items-center justify-center backdrop-blur-xl border rounded-full shadow-lg active:scale-95 transition-all ${isStepCounterEnabled
               ? 'bg-emerald-600/90 border-emerald-400/60 text-white hover:bg-emerald-500'
               : 'bg-slate-900/90 border-amber-400/30 text-amber-300 hover:text-white'
-          }`}
+            }`}
           title={lang === 'bs' ? 'Brojač Koraka' : lang === 'de' ? 'Schrittzähler' : lang === 'tr' ? 'Adım Sayar' : 'Step Counter'}
           aria-label="Open step counter"
         >
