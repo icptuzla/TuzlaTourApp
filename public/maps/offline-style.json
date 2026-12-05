@@ -34,7 +34,7 @@
       "id": "background",
       "type": "background",
       "paint": {
-        "background-color": "#f8fafc"
+        "background-color": "#E0DCD5"
       }
     },
     {
@@ -71,9 +71,9 @@
           30,
           "#cbd5e1",
           60,
-          "#94a3b8",
+          "#7B85A2",
           100,
-          "#64748b"
+          "#626B7B"
         ],
         "fill-extrusion-height": [
           "coalesce",

@@ -99,7 +99,7 @@
         "id": "atelje_ismet"
       },
       "geometry": {
-        "type": "Point",
+        "type": "Dot",
         "coordinates": [
           18.681045,
           44.537146
