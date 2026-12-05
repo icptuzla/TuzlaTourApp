@@ -151,7 +151,12 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
 }) => {
   const t = COPY[lang] || COPY.en;
   const maxPhaseSteps = Math.max(1, ...Object.values(stepsByPhase));
-  const phaseSteps = stepsByPhase[currentPhase] || 0;\n  const phaseDistanceMeters = distanceMetersByPhase[currentPhase] || 0;\n  const phaseDistanceKm = phaseDistanceMeters / 1000;\n  // Approximation for a 70 kg adult: about 0.5 kcal per kg per kilometre walked.\n  const phaseCalories = Math.round(0.5 * 70 * phaseDistanceKm);\n  const formatMeters = (meters: number): string => meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
+  const phaseSteps = stepsByPhase[currentPhase] || 0;
+  const phaseDistanceMeters = distanceMetersByPhase[currentPhase] || 0;
+  const phaseDistanceKm = phaseDistanceMeters / 1000;
+  // Approximation for a 70 kg adult: about 0.5 kcal per kg per kilometre walked.
+  const phaseCalories = Math.round(0.5 * 70 * phaseDistanceKm);
+  const formatMeters = (meters: number): string => meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
   const phaseNumbers: QuestPhaseNumber[] = [1, 2, 3, 4];
 
   return (
