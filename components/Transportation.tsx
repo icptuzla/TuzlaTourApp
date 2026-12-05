@@ -73,7 +73,8 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
   const [activeSection, setActiveSection] = useState<TransportSection>('bus');
   const [selectedBusLine, setSelectedBusLine] = useState<string>('Ka');
   const [scheduleType, setScheduleType] = useState<'workday' | 'weekend'>('workday');
-  const [savedTrainTime, setSavedTrainTime] = useState<string | null>(null);
+  const [savedTrainTimes, setSavedTrainTimes] = useState<string[]>([]);
+  const [savedBusTimes, setSavedBusTimes] = useState<string[]>([]);
 
   const saveToItinerary = async (name: string, address: string, time?: string) => {
     try {
@@ -1124,13 +1125,17 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                         <span
                           role="button"
                           tabIndex={0}
-                          onClick={(e) => {
+                          onClick={async (e) => {
                             e.stopPropagation();
+                            const lineTitle = `Bus ${line.lineNumber} — ${line.badge[lang] || line.badge.en}`;
+                            await saveToItinerary(lineTitle, line.route);
                             onPlanInItinerary();
                           }}
-                          onKeyDown={(e) => {
+                          onKeyDown={async (e) => {
                             if (e.key === 'Enter' || e.key === ' ') {
                               e.stopPropagation();
+                              const lineTitle = `Bus ${line.lineNumber} — ${line.badge[lang] || line.badge.en}`;
+                              await saveToItinerary(lineTitle, line.route);
                               onPlanInItinerary();
                             }
                           }}
@@ -1254,14 +1259,29 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
 
                 {/* Departure pills matrix */}
                 <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
-                  {activeDepartures.map((time, idx) => (
-                    <div
-                      key={time + idx}
-                      className="p-2.5 rounded-xl bg-slate-100/80 border border-slate-200 text-center font-mono font-bold text-xs sm:text-sm text-slate-800 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300 transition-colors"
-                    >
-                      {time}
-                    </div>
-                  ))}
+                  {activeDepartures.map((time, idx) => {
+                    const busKey = `${currentLine.lineNumber}_${scheduleType}_${time}`;
+                    const isSaved = savedBusTimes.includes(busKey);
+                    return (
+                      <button
+                        key={time + idx}
+                        type="button"
+                        onClick={async () => {
+                          const title = `Bus ${currentLine.lineNumber} (${time})`;
+                          await saveToItinerary(title, currentLine.route, time);
+                          setSavedBusTimes((prev) => (prev.includes(busKey) ? prev : [...prev, busKey]));
+                        }}
+                        title={lang === 'bs' ? 'Dodaj u planer (obavijest 5 min ranije)' : 'Add to itinerary (5 min early alert)'}
+                        className={`p-2.5 rounded-xl border text-center font-mono font-bold text-xs sm:text-sm transition-colors cursor-pointer ${
+                          isSaved
+                            ? 'bg-emerald-50 border-emerald-500 text-emerald-800 shadow-xs'
+                            : 'bg-slate-100/80 border-slate-200 text-slate-800 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300'
+                        }`}
+                      >
+                        {time}
+                      </button>
+                    );
+                  })}
                 </div>
 
                 {/* Cash notice & Official Web link */}
@@ -1375,7 +1395,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
 
                 <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
                   {['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'].map((time) => {
-                    const isSaved = savedTrainTime === time;
+                    const isSaved = savedTrainTimes.includes(time);
                     return (
                       <button
                         key={time}
@@ -1390,8 +1410,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                               ? `Turistik Tren (${time})`
                               : `Touristic Train (${time})`;
                           await saveToItinerary(title, 'Trg slobode → Panonika', time);
-                          setSavedTrainTime(time);
-                          setTimeout(() => setSavedTrainTime((prev) => (prev === time ? null : prev)), 2500);
+                          setSavedTrainTimes((prev) => (prev.includes(time) ? prev : [...prev, time]));
                         }}
                         title={lang === 'bs' ? 'Dodaj u planer (obavijest 5 min ranije)' : 'Add to itinerary (5 min early alert)'}
                         className={`p-3 rounded-2xl border-2 text-center font-mono font-black text-xs sm:text-sm shadow-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer ${

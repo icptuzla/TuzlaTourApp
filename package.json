@@ -23,6 +23,7 @@
     "@capacitor/geolocation": "^8.2.0",
     "@capacitor/local-notifications": "^8.0.2",
     "@capacitor/preferences": "^8.0.1",
+    "@editorjs/editorjs": "^2.31.7",
     "@makina-corpus/maplibre-offline-pmtiles": "^2.1.1",
     "@maplibre/geojson-vt": "^6.1.1",
     "@supabase/supabase-js": "^2.118.0",
