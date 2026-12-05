@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Footprints, Power, RotateCcw, X, CheckCircle2, Activity } from 'lucide-react';
 import { Language } from '../types.ts';
-import { METERS_PER_STEP, PhaseStepsMap, QuestPhaseNumber } from '../hooks/useQuestStepCounter.ts';
+import { METERS_PER_STEP, PhaseDistanceMap, PhaseStepsMap, QuestPhaseNumber } from '../hooks/useQuestStepCounter.ts';
 
 interface QuestStepCounterModalProps {
   isOpen: boolean;
@@ -133,7 +133,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
   onReset,
 }) => {
   const t = COPY[lang] || COPY.en;
-  const maxPhaseSteps = Math.max(1, ...Object.values(stepsByPhase));
+  const maxPhaseSteps = Math.max(1, ...Object.values(stepsByPhase));\n  const phaseSteps = stepsByPhase[currentPhase] || 0;\n  const phaseDistanceMeters = distanceMetersByPhase[currentPhase] || 0;\n  const phaseDistanceKm = phaseDistanceMeters / 1000;\n  // Approximation for a 70 kg adult: about 0.5 kcal per kg per kilometre walked.\n  const phaseCalories = Math.round(0.5 * 70 * phaseDistanceKm);\n  const formatMeters = (meters: number): string => meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
   const phaseNumbers: QuestPhaseNumber[] = [1, 2, 3, 4];
 
   return (
@@ -215,6 +215,34 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
                   <span>{isEnabled ? t.on : t.off}</span>
                 </button>
               </div>
+            </div>
+
+            {/* Current quest phase activity: derived from the same shared GPS stream as steps. */}
+            <div className="mt-3 rounded-2xl border border-blue-400/25 bg-gradient-to-br from-[#102D55] to-[#1C416D] p-3">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span className="text-[10px] font-black uppercase tracking-widest text-amber-300">{t.phaseActivity}</span>
+                <span className={`rounded-full px-2 py-1 text-[9px] font-black uppercase tracking-wide ${isEnabled ? 'bg-emerald-400/15 text-emerald-300' : 'bg-white/10 text-slate-300'}`}>
+                  {isEnabled ? t.on : t.off}
+                </span>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="rounded-xl bg-slate-950/25 px-2 py-2">
+                  <Footprints size={15} className="mb-1 text-amber-300" />
+                  <div className="text-lg font-black tabular-nums text-white">{phaseSteps.toLocaleString()}</div>
+                  <div className="text-[9px] font-bold text-blue-100/75">{t.totalSteps}</div>
+                </div>
+                <div className="rounded-xl bg-slate-950/25 px-2 py-2">
+                  <Activity size={15} className="mb-1 text-amber-300" />
+                  <div className="text-lg font-black tabular-nums text-white">{formatMeters(phaseDistanceMeters)}</div>
+                  <div className="text-[9px] font-bold text-blue-100/75">{t.distance}</div>
+                </div>
+                <div className="rounded-xl bg-slate-950/25 px-2 py-2">
+                  <span className="mb-1 block text-base leading-[15px]">🔥</span>
+                  <div className="text-lg font-black tabular-nums text-white">{phaseCalories}</div>
+                  <div className="text-[9px] font-bold text-blue-100/75">{t.calories} · kcal</div>
+                </div>
+              </div>
+              <p className="mt-2 text-[9px] leading-snug text-blue-100/70">{t.trackingNote}</p>
             </div>
 
             {/* Steps by Phase */}
