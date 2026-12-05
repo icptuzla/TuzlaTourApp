@@ -27,6 +27,9 @@ const COPY: Record<
     off: string;
     totalSteps: string;
     distance: string;
+    calories: string;
+    phaseActivity: string;
+    trackingNote: string;
     byPhase: string;
     active: string;
     done: string;
@@ -42,6 +45,9 @@ const COPY: Record<
     off: 'ISKLJUČENO',
     totalSteps: 'Ukupno koraka',
     distance: 'Procijenjena udaljenost',
+    calories: 'Procijenjene kalorije',
+    phaseActivity: 'AKTIVNOST OVE FAZE',
+    trackingNote: 'Bilježi se samo kretanje tokom trenutne faze potrage.',
     byPhase: 'Koraci po fazama',
     active: 'Aktivna',
     done: 'Završeno',
@@ -61,6 +67,9 @@ const COPY: Record<
     off: 'OFF',
     totalSteps: 'Total steps',
     distance: 'Estimated distance',
+    calories: 'Estimated calories',
+    phaseActivity: 'THIS PHASE ACTIVITY',
+    trackingNote: 'Activity is counted only while this quest phase is active.',
     byPhase: 'Steps by phase',
     active: 'Active',
     done: 'Done',
@@ -80,6 +89,9 @@ const COPY: Record<
     off: 'AUS',
     totalSteps: 'Schritte gesamt',
     distance: 'Geschätzte Distanz',
+    calories: 'Geschätzte Kalorien',
+    phaseActivity: 'AKTIVITÄT DIESER PHASE',
+    trackingNote: 'Aktivität wird nur während der aktuellen Quest-Phase erfasst.',
     byPhase: 'Schritte pro Phase',
     active: 'Aktiv',
     done: 'Fertig',
@@ -99,6 +111,9 @@ const COPY: Record<
     off: 'KAPALI',
     totalSteps: 'Toplam adım',
     distance: 'Tahmini mesafe',
+    calories: 'Tahmini kalori',
+    phaseActivity: 'BU AŞAMANIN AKTİVİTESİ',
+    trackingNote: 'Aktivite yalnızca mevcut görev aşamasında kaydedilir.',
     byPhase: 'Aşamalara göre adımlar',
     active: 'Aktif',
     done: 'Tamam',
