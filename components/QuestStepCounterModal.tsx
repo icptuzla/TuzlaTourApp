@@ -12,6 +12,7 @@ interface QuestStepCounterModalProps {
   onToggleEnabled: () => void;
   stepsByPhase: PhaseStepsMap;
   totalSteps: number;
+  distanceMetersByPhase: PhaseDistanceMap;
   currentPhase: QuestPhaseNumber;
   isGrandFinaleDone: boolean;
   onReset: () => void;
@@ -128,6 +129,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
   onToggleEnabled,
   stepsByPhase,
   totalSteps,
+  distanceMetersByPhase,
   currentPhase,
   isGrandFinaleDone,
   onReset,
