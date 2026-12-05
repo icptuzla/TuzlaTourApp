@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "maplibre": {
+      "commit": "8e8ccc557e59e1b3a42607e0d97e89dc7efffb22",
+      "computedHash": "3ba375b8f4ba11d185292db863235226ba169a16483dfb01ae37529bf154bfbc",
+      "skillPath": "skills/maplibre/SKILL.md",
+      "source": "mapsnippets/maplibre-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
