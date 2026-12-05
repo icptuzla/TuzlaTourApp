@@ -275,6 +275,7 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
 
   const resetSteps = useCallback(() => {
     setStepsByPhase({ ...DEFAULT_PHASE_STEPS });
+    setDistanceMetersByPhase({ ...DEFAULT_PHASE_DISTANCE });
     uncountedMetersRef.current = 0;
     lastGeoRef.current = geoPosition;
   }, [geoPosition]);
