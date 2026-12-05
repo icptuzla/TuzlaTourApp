@@ -6,11 +6,14 @@ import { getDistance } from '../utils/geoUtils.ts';
 export type QuestPhaseNumber = 1 | 2 | 3 | 4;
 
 export type PhaseStepsMap = Record<QuestPhaseNumber, number>;
+export type PhaseDistanceMap = Record<QuestPhaseNumber, number>;
 
 const STORAGE_STEPS_KEY = 'tuzla_quest_steps_by_phase';
 const STORAGE_ENABLED_KEY = 'tuzla_quest_steps_enabled';
+const STORAGE_DISTANCE_KEY = 'tuzla_quest_distance_meters_by_phase';
 
 const DEFAULT_PHASE_STEPS: PhaseStepsMap = { 1: 0, 2: 0, 3: 0, 4: 0 };
+const DEFAULT_PHASE_DISTANCE: PhaseDistanceMap = { 1: 0, 2: 0, 3: 0, 4: 0 };
 
 // A simple walking estimate, not a medical-grade pedometer.
 export const METERS_PER_STEP = 0.762;
@@ -29,6 +32,21 @@ interface UseQuestStepCounterOptions {
   currentPhase: QuestPhaseNumber;
   geoPosition: StepCounterGeoPosition | null;
 }
+
+const parsePhaseDistance = (raw: string | null): PhaseDistanceMap => {
+  if (!raw) return { ...DEFAULT_PHASE_DISTANCE };
+  try {
+    const parsed = JSON.parse(raw);
+    return {
+      1: Math.max(0, Number(parsed[1]) || 0),
+      2: Math.max(0, Number(parsed[2]) || 0),
+      3: Math.max(0, Number(parsed[3]) || 0),
+      4: Math.max(0, Number(parsed[4]) || 0),
+    };
+  } catch {
+    return { ...DEFAULT_PHASE_DISTANCE };
+  }
+};
 
 const parsePhaseSteps = (raw: string | null): PhaseStepsMap => {
   if (!raw) return { ...DEFAULT_PHASE_STEPS };
@@ -64,6 +82,14 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     }
   });
 
+  const [distanceMetersByPhase, setDistanceMetersByPhase] = useState<PhaseDistanceMap>(() => {
+    try {
+      return parsePhaseDistance(localStorage.getItem(STORAGE_DISTANCE_KEY));
+    } catch {
+      return { ...DEFAULT_PHASE_DISTANCE };
+    }
+  });
+
   const [isHydrated, setIsHydrated] = useState(!isNative);
   const currentPhaseRef = useRef<QuestPhaseNumber>(currentPhase);
   const lastGeoRef = useRef<StepCounterGeoPosition | null>(null);
@@ -79,9 +105,10 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     let cancelled = false;
     (async () => {
       try {
-        const [enabledPref, stepsPref] = await Promise.all([
+        const [enabledPref, stepsPref, distancePref] = await Promise.all([
           Preferences.get({ key: STORAGE_ENABLED_KEY }),
           Preferences.get({ key: STORAGE_STEPS_KEY }),
+          Preferences.get({ key: STORAGE_DISTANCE_KEY }),
         ]);
         if (cancelled) return;
         if (enabledPref.value !== null) {
@@ -125,6 +152,19 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
       Preferences.set({ key: STORAGE_STEPS_KEY, value: serialized }).catch(() => {});
     }
   }, [stepsByPhase, isNative, isHydrated]);
+
+  useEffect(() => {
+    if (!isHydrated) return;
+    const serialized = JSON.stringify(distanceMetersByPhase);
+    try {
+      localStorage.setItem(STORAGE_DISTANCE_KEY, serialized);
+    } catch {
+      // Storage may be unavailable in a restricted browser.
+    }
+    if (isNative) {
+      Preferences.set({ key: STORAGE_DISTANCE_KEY, value: serialized }).catch(() => {});
+    }
+  }, [distanceMetersByPhase, isNative, isHydrated]);
 
   const addSteps = useCallback((count: number) => {
     if (count <= 0) return;
