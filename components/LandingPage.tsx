@@ -712,7 +712,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 className="flex items-center gap-2 group hover:text-blue-600 transition-colors border-b-2 border-transparent hover:border-blue-600 pb-1 text-slate-600"
               >
                 <img
-                  src="/assets/Gallery/aisologo.png"
+                  src="/assets/Gallery/aisologo.webp"
                   alt="AISO Logo"
                   className="w-10 h-10 object-contain pointer-events-none group-hover:scale-110 transition-transform"
                 />

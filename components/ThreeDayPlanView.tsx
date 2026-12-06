@@ -764,10 +764,10 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
           day: 2,
           time: '16:30 - Öğleden Sonra',
           category: 'quest',
-          title: 'Eski Şehir ve Tuz Meydanı (Soni Trg)',
+          title: 'Eski Şehir ve Tuz Meydanı ("Soni Trg")',
           description: '7.000 yılı aşkın tuz çıkarma geleneğini keşfedin.',
           points: [
-            'Neolitik salamura kaynatma kabının kopyasının bulunduğu Soni Trg’ye yürüyün',
+            'Neolitik salamura kaynatma kabının kopyasının bulunduğu "Soni Trg"’ye yürüyün',
             'Eşsiz taş minareye sahip Turali-beg Camii’ni görün',
             'Uygulamada ek sürprizler için gizli QR kodları arayın ve "Kod Bagija"da pankek porsiyonunda indirim kazanın',
           ],
@@ -839,241 +839,241 @@ export const ThreeDayPlanView: React.FC<ThreeDayPlanViewProps> = ({
 
   const t = copy[lang] ?? copy.en;
 
-      const filteredMilestones =
-        activeDay === 0 ? t.milestones : t.milestones.filter((m: { day: number; }) => m.day === activeDay);
+  const filteredMilestones =
+    activeDay === 0 ? t.milestones : t.milestones.filter((m: { day: number; }) => m.day === activeDay);
 
-      const completedCount = t.milestones.filter((m: { id: string; }) => completedIds.includes(m.id)).length;
-      const progressPercent = Math.round((completedCount / t.milestones.length) * 100);
+  const completedCount = t.milestones.filter((m: { id: string; }) => completedIds.includes(m.id)).length;
+  const progressPercent = Math.round((completedCount / t.milestones.length) * 100);
 
-      const getCategoryIcon = (cat: Milestone['category']) => {
-        switch (cat) {
-          case 'transit':
-            return <Plane className="h-4 w-4 text-blue-600" />;
-          case 'hotel':
-            return <Hotel className="h-4 w-4 text-indigo-600" />;
-          case 'food':
-            return <Utensils className="h-4 w-4 text-amber-600" />;
-          case 'quest':
-            return <Compass className="h-4 w-4 text-purple-600" />;
-          case 'lakes':
-            return <Sun className="h-4 w-4 text-cyan-600" />;
-          case 'nature':
-            return <Trees className="h-4 w-4 text-emerald-600" />;
-          case 'shopping':
-            return <ShoppingBag className="h-4 w-4 text-pink-600" />;
-          default:
-            return <MapPin className="h-4 w-4 text-blue-600" />;
-        }
-      };
+  const getCategoryIcon = (cat: Milestone['category']) => {
+    switch (cat) {
+      case 'transit':
+        return <Plane className="h-4 w-4 text-blue-600" />;
+      case 'hotel':
+        return <Hotel className="h-4 w-4 text-indigo-600" />;
+      case 'food':
+        return <Utensils className="h-4 w-4 text-amber-600" />;
+      case 'quest':
+        return <Compass className="h-4 w-4 text-purple-600" />;
+      case 'lakes':
+        return <Sun className="h-4 w-4 text-cyan-600" />;
+      case 'nature':
+        return <Trees className="h-4 w-4 text-emerald-600" />;
+      case 'shopping':
+        return <ShoppingBag className="h-4 w-4 text-pink-600" />;
+      default:
+        return <MapPin className="h-4 w-4 text-blue-600" />;
+    }
+  };
 
   return (
     <div className="w-full space-y-6">
-          {/* Top Banner Notice: Switch to Tourist Info */ }
-          < div className = "flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-cyan-200 bg-gradient-to-r from-cyan-50 via-blue-50 to-indigo-50 p-4 sm:p-5 shadow-sm" >
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-md shadow-cyan-600/20">
-                <Plane className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="text-xs font-black uppercase tracking-wider text-cyan-900">
-                  {lang === 'bs' ? 'Planirate dolazak letom?' : lang === 'de' ? 'Fluganreise nach Tuzla?' : lang === 'tr' ? 'Uçuşla mı geliyorsunuz?' : 'Planning Your Arrival?'}
-                </div>
-                <p className="mt-0.5 text-xs sm:text-sm font-semibold text-slate-700">
-                  {t.openPracticalGuideNotice}
-                </p>
-              </div>
+      {/* Top Banner Notice: Switch to Tourist Info */}
+      < div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 rounded-2xl border border-cyan-200 bg-gradient-to-r from-cyan-50 via-blue-50 to-indigo-50 p-4 sm:p-5 shadow-sm" >
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white shadow-md shadow-cyan-600/20">
+            <Plane className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="text-xs font-black uppercase tracking-wider text-cyan-900">
+              {lang === 'bs' ? 'Planirate dolazak letom?' : lang === 'de' ? 'Fluganreise nach Tuzla?' : lang === 'tr' ? 'Uçuşla mı geliyorsunuz?' : 'Planning Your Arrival?'}
             </div>
+            <p className="mt-0.5 text-xs sm:text-sm font-semibold text-slate-700">
+              {t.openPracticalGuideNotice}
+            </p>
+          </div>
+        </div>
 
         {onSwitchToPracticalInfo && (
-        <button
-          onClick={onSwitchToPracticalInfo}
-          className="inline-flex items-center gap-2 shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-xs sm:text-sm font-black text-white shadow-md shadow-blue-600/20 hover:bg-blue-700 transition-colors"
-        >
-          {t.openPracticalGuideBtn}
-        </button>
-      )
-  }
-      </div >
-
-  {/* Hero Header */ }
-  < div className = "rounded-[2rem] border border-blue-100 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 sm:p-8 text-white shadow-lg" >
-    <div className="flex flex-wrap items-center justify-between gap-4">
-      <div>
-        <span className="inline-flex items-center gap-2 rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-black uppercase tracking-widest text-cyan-300 border border-cyan-400/30">
-          <Calendar className="h-3.5 w-3.5" />
-          {t.badge}
-        </span>
-        <h2 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight">{t.title}</h2>
-        <p className="mt-2 max-w-2xl text-sm sm:text-base text-blue-100/80 leading-relaxed font-medium">
-          {t.subtitle}
-        </p>
-      </div>
-
-      {/* Progress Tracker Card */}
-      <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md p-4 min-w-[200px]">
-        <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider text-cyan-200">
-          <span>{t.progressTitle}</span>
-          <span>{progressPercent}%</span>
-        </div>
-        <div className="mt-2 text-2xl font-black text-white">
-          {completedCount} <span className="text-sm font-normal text-white/60">/ {t.milestones.length}</span>
-        </div>
-        {/* Progress Bar */}
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/20">
-          <div
-            className="h-full bg-cyan-400 transition-all duration-500 rounded-full"
-            style={{ width: `${progressPercent}%` }}
-          />
-        </div>
-        {completedCount > 0 && (
           <button
-            onClick={resetProgress}
-            className="mt-3 flex items-center gap-1.5 text-[11px] font-bold text-white/70 hover:text-white transition-colors"
+            onClick={onSwitchToPracticalInfo}
+            className="inline-flex items-center gap-2 shrink-0 rounded-xl bg-blue-600 px-4 py-2.5 text-xs sm:text-sm font-black text-white shadow-md shadow-blue-600/20 hover:bg-blue-700 transition-colors"
           >
-            <RotateCcw className="h-3 w-3" />
-            {t.resetBtn}
+            {t.openPracticalGuideBtn}
           </button>
-        )}
-      </div>
-    </div>
-
-{/* Day Selector Pills */ }
-<div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-white/10">
-  <button
-    onClick={() => setActiveDay(0)}
-    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 0
-      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-      : 'bg-white/10 text-white/80 hover:bg-white/20'
-      }`}
-  >
-    {t.allDays}
-  </button>
-  <button
-    onClick={() => setActiveDay(1)}
-    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 1
-      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-      : 'bg-white/10 text-white/80 hover:bg-white/20'
-      }`}
-  >
-    {t.day1}
-  </button>
-  <button
-    onClick={() => setActiveDay(2)}
-    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 2
-      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-      : 'bg-white/10 text-white/80 hover:bg-white/20'
-      }`}
-  >
-    {t.day2}
-  </button>
-  <button
-    onClick={() => setActiveDay(3)}
-    className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 3
-      ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
-      : 'bg-white/10 text-white/80 hover:bg-white/20'
-      }`}
-  >
-    {t.day3}
-  </button>
-</div>
+        )
+        }
       </div >
 
-  {/* Milestones List */ }
-  < div className = "space-y-4" >
-  {
-    filteredMilestones.map((milestone: Milestone) => {
-      const isDone = completedIds.includes(milestone.id);
+      {/* Hero Header */}
+      < div className="rounded-[2rem] border border-blue-100 bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 p-6 sm:p-8 text-white shadow-lg" >
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-black uppercase tracking-widest text-cyan-300 border border-cyan-400/30">
+              <Calendar className="h-3.5 w-3.5" />
+              {t.badge}
+            </span>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-black tracking-tight">{t.title}</h2>
+            <p className="mt-2 max-w-2xl text-sm sm:text-base text-blue-100/80 leading-relaxed font-medium">
+              {t.subtitle}
+            </p>
+          </div>
 
-      return (
-        <div
-          key={milestone.id}
-          className={`rounded-[1.75rem] border transition-all p-5 sm:p-6 shadow-sm ${isDone
-            ? 'border-emerald-200 bg-emerald-50/40 opacity-90'
-            : 'border-slate-200/90 bg-white hover:border-blue-300'
-            }`}
-        >
-          <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
-            <div className="flex items-start gap-4 flex-1">
-              {/* Interactive Completion Checkbox */}
-              <button
-                onClick={() => toggleMilestone(milestone.id)}
-                className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform hover:scale-110 active:scale-95"
-                aria-label={isDone ? 'Mark as incomplete' : 'Mark as complete'}
-              >
-                {isDone ? (
-                  <CheckCircle2 className="h-7 w-7 text-emerald-600 fill-emerald-100" />
-                ) : (
-                  <Circle className="h-7 w-7 text-slate-300 hover:text-blue-500" />
-                )}
-              </button>
-
-              <div className="flex-1">
-                {/* Header tags: Day, Time, Category */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-lg bg-blue-100 px-2.5 py-0.5 text-xs font-black text-blue-800">
-                    Day {milestone.day}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
-                    <Clock className="h-3 w-3" />
-                    {milestone.time}
-                  </span>
-                  <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
-                    {getCategoryIcon(milestone.category)}
-                    {t.categories[milestone.category]}
-                  </span>
-                </div>
-
-                {/* Title */}
-                <h3
-                  className={`mt-2 text-lg sm:text-xl font-black ${isDone ? 'text-slate-500 line-through' : 'text-slate-900'
-                    }`}
-                >
-                  {milestone.title}
-                </h3>
-
-                {/* Short Description */}
-                <p className="mt-1 text-xs sm:text-sm text-slate-600 font-medium">
-                  {milestone.description}
-                </p>
-
-                {/* Actionable points */}
-                <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 font-medium">
-                  {milestone.points.map((pt: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined, idx: React.Key | null | undefined) => (
-                    <li key={idx} className="flex items-start gap-2">
-                      <span className="text-blue-500 font-bold">•</span>
-                      <span>{pt}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Contextual Tip */}
-                {milestone.tip && (
-                  <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs sm:text-sm font-semibold text-amber-950">
-                    💡 {milestone.tip}
-                  </div>
-                )}
-              </div>
+          {/* Progress Tracker Card */}
+          <div className="rounded-2xl border border-white/10 bg-white/10 backdrop-blur-md p-4 min-w-[200px]">
+            <div className="flex items-center justify-between text-xs font-black uppercase tracking-wider text-cyan-200">
+              <span>{t.progressTitle}</span>
+              <span>{progressPercent}%</span>
             </div>
-
-            {/* Optional Action Button */}
-            {milestone.actionLabel && milestone.actionType === 'practicalInfo' && onSwitchToPracticalInfo && (
+            <div className="mt-2 text-2xl font-black text-white">
+              {completedCount} <span className="text-sm font-normal text-white/60">/ {t.milestones.length}</span>
+            </div>
+            {/* Progress Bar */}
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/20">
+              <div
+                className="h-full bg-cyan-400 transition-all duration-500 rounded-full"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            {completedCount > 0 && (
               <button
-                onClick={onSwitchToPracticalInfo}
-                className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100 transition-colors self-end sm:self-start"
+                onClick={resetProgress}
+                className="mt-3 flex items-center gap-1.5 text-[11px] font-bold text-white/70 hover:text-white transition-colors"
               >
-                <Info className="h-3.5 w-3.5" />
-                <span>{milestone.actionLabel}</span>
+                <RotateCcw className="h-3 w-3" />
+                {t.resetBtn}
               </button>
             )}
           </div>
         </div>
-      );
-    })
-  }
+
+        {/* Day Selector Pills */}
+        <div className="mt-6 flex flex-wrap gap-2 pt-4 border-t border-white/10">
+          <button
+            onClick={() => setActiveDay(0)}
+            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 0
+              ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+              : 'bg-white/10 text-white/80 hover:bg-white/20'
+              }`}
+          >
+            {t.allDays}
+          </button>
+          <button
+            onClick={() => setActiveDay(1)}
+            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 1
+              ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+              : 'bg-white/10 text-white/80 hover:bg-white/20'
+              }`}
+          >
+            {t.day1}
+          </button>
+          <button
+            onClick={() => setActiveDay(2)}
+            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 2
+              ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+              : 'bg-white/10 text-white/80 hover:bg-white/20'
+              }`}
+          >
+            {t.day2}
+          </button>
+          <button
+            onClick={() => setActiveDay(3)}
+            className={`rounded-xl px-4 py-2.5 text-xs sm:text-sm font-black transition-all ${activeDay === 3
+              ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-400/20'
+              : 'bg-white/10 text-white/80 hover:bg-white/20'
+              }`}
+          >
+            {t.day3}
+          </button>
+        </div>
       </div >
 
-  {/* Friendly farewell card */ }
-  < div className = "rounded-[1.75rem] border border-blue-100 bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 p-6 sm:p-8 text-center shadow-sm" >
+      {/* Milestones List */}
+      < div className="space-y-4" >
+        {
+          filteredMilestones.map((milestone: Milestone) => {
+            const isDone = completedIds.includes(milestone.id);
+
+            return (
+              <div
+                key={milestone.id}
+                className={`rounded-[1.75rem] border transition-all p-5 sm:p-6 shadow-sm ${isDone
+                  ? 'border-emerald-200 bg-emerald-50/40 opacity-90'
+                  : 'border-slate-200/90 bg-white hover:border-blue-300'
+                  }`}
+              >
+                <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+                  <div className="flex items-start gap-4 flex-1">
+                    {/* Interactive Completion Checkbox */}
+                    <button
+                      onClick={() => toggleMilestone(milestone.id)}
+                      className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-transform hover:scale-110 active:scale-95"
+                      aria-label={isDone ? 'Mark as incomplete' : 'Mark as complete'}
+                    >
+                      {isDone ? (
+                        <CheckCircle2 className="h-7 w-7 text-emerald-600 fill-emerald-100" />
+                      ) : (
+                        <Circle className="h-7 w-7 text-slate-300 hover:text-blue-500" />
+                      )}
+                    </button>
+
+                    <div className="flex-1">
+                      {/* Header tags: Day, Time, Category */}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded-lg bg-blue-100 px-2.5 py-0.5 text-xs font-black text-blue-800">
+                          Day {milestone.day}
+                        </span>
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-500">
+                          <Clock className="h-3 w-3" />
+                          {milestone.time}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+                          {getCategoryIcon(milestone.category)}
+                          {t.categories[milestone.category]}
+                        </span>
+                      </div>
+
+                      {/* Title */}
+                      <h3
+                        className={`mt-2 text-lg sm:text-xl font-black ${isDone ? 'text-slate-500 line-through' : 'text-slate-900'
+                          }`}
+                      >
+                        {milestone.title}
+                      </h3>
+
+                      {/* Short Description */}
+                      <p className="mt-1 text-xs sm:text-sm text-slate-600 font-medium">
+                        {milestone.description}
+                      </p>
+
+                      {/* Actionable points */}
+                      <ul className="mt-3 space-y-1.5 text-xs sm:text-sm text-slate-700 font-medium">
+                        {milestone.points.map((pt: string | number | bigint | boolean | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | React.ReactPortal | Promise<string | number | bigint | boolean | React.ReactPortal | React.ReactElement<unknown, string | React.JSXElementConstructor<any>> | Iterable<React.ReactNode> | null | undefined> | null | undefined, idx: React.Key | null | undefined) => (
+                          <li key={idx} className="flex items-start gap-2">
+                            <span className="text-blue-500 font-bold">•</span>
+                            <span>{pt}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      {/* Contextual Tip */}
+                      {milestone.tip && (
+                        <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/70 p-3 text-xs sm:text-sm font-semibold text-amber-950">
+                          💡 {milestone.tip}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Optional Action Button */}
+                  {milestone.actionLabel && milestone.actionType === 'practicalInfo' && onSwitchToPracticalInfo && (
+                    <button
+                      onClick={onSwitchToPracticalInfo}
+                      className="inline-flex items-center gap-1.5 shrink-0 rounded-xl border border-blue-200 bg-blue-50 px-3.5 py-2 text-xs font-bold text-blue-700 hover:bg-blue-100 transition-colors self-end sm:self-start"
+                    >
+                      <Info className="h-3.5 w-3.5" />
+                      <span>{milestone.actionLabel}</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div >
+
+      {/* Friendly farewell card */}
+      < div className="rounded-[1.75rem] border border-blue-100 bg-gradient-to-r from-blue-50 via-indigo-50 to-slate-50 p-6 sm:p-8 text-center shadow-sm" >
         <h4 className="text-xl sm:text-2xl font-black text-slate-900">{t.thanksTitle}</h4>
         <p className="mt-1 text-sm sm:text-base font-semibold text-slate-600">
           {t.thanksSubtitle}

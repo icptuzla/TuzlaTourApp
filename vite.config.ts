@@ -61,9 +61,9 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           'assets/x.svg',
           'assets/bluesky.svg',
           'favicon.ico',
-          'resources/TuzlaTourAppLogo96x96.png',
-          'resources/TuzlaTourAppLogo192x192.png',
-          'resources/TuzlaTourAppLogo512x512.png',
+          'resources/TuzlaTourAppLogo96x96.webp',
+          'resources/TuzlaTourGuideIcon192x192.webp',
+          'resources/TuzlaTourGuideIcon512x512.webp',
           'maps/sprite.json',
           'maps/sprite.png',
           'maps/sprite@2x.json',
@@ -85,25 +85,25 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           start_url: '/',
           icons: [
             {
-              src: '/resources/TuzlaTourAppLogo192x192.png',
+              src: '/resources/TuzlaTourGuideIcon192x192.webp',
               sizes: '192x192',
-              type: 'image/png'
+              type: 'image/webp'
             },
             {
-              src: '/resources/TuzlaTourAppLogo512x512.png',
+              src: '/resources/TuzlaTourGuideIcon512x512.webp',
               sizes: '512x512',
-              type: 'image/png'
+              type: 'image/webp'
             },
             {
-              src: '/resources/TuzlaTourAppLogo512x512.png',
+              src: '/resources/TuzlaTourGuideIcon512x512.webp',
               sizes: '512x512',
-              type: 'image/png',
+              type: 'image/webp',
               purpose: 'any'
             },
             {
-              src: '/resources/TuzlaTourAppLogo512x512.png',
+              src: '/resources/TuzlaTourGuideIcon512x512.webp',
               sizes: '512x512',
-              type: 'image/png',
+              type: 'image/webp',
               purpose: 'maskable'
             }
           ]

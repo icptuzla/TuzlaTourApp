@@ -1063,7 +1063,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                 <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
                   <div className="w-36 h-20 bg-white rounded-2xl p-2.5 flex items-center justify-center shrink-0 shadow-md border border-white/20">
                     <img
-                      src="/assets/Gallery/gipslogo.png"
+                      src="/assets/Gallery/gipslogo.webp"
                       alt="GIPS Tuzla Logo"
                       className="w-full h-full object-contain"
                     />

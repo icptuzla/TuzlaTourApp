@@ -1,6 +1,4 @@
 {
-  "manifest_version": 3,
-  "version": "1",
   "name": "Tuzla Tour Guide App",
   "short_name": "Tuzla Guide",
   "description": "Multilingual tour guide for Tuzla with GPS, QR quests, audio guides, itinerary, and all local info to explore the city of Tuzla.",
@@ -25,22 +23,36 @@
   ],
   "lang": "en",
   "dir": "ltr",
-  "icons": {
-    "96": "/resources/TuzlaTourAppLogo96x96.png",
-    "192": "/resources/TuzlaTourAppLogo192x192.png",
-    "512": "/resources/TuzlaTourAppLogo512x512.png"
-  },
+  "icons": [
+    {
+      "src": "/resources/TuzlaTourAppLogo96x96.webp",
+      "sizes": "96x96",
+      "type": "image/webp"
+    },
+    {
+      "src": "/resources/TuzlaTourGuideIcon192x192.webp",
+      "sizes": "192x192",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "/resources/TuzlaTourGuideIcon512x512.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any maskable"
+    }
+  ],
   "shortcuts": [
     {
-      "name": "QR Quest & Scavenger Hunt",
+      "name": "QR Quest & Hunt Tuzla",
       "short_name": "QR Quest",
       "description": "Explore Tuzla landmarks with QR codes, scan and earn rewards",
       "url": "/?tab=quest",
       "icons": [
         {
-          "src": "/resources/TuzlaTourAppLogo96x96.png",
+          "src": "/resources/TuzlaTourAppLogo96x96.webp",
           "sizes": "96x96",
-          "type": "image/png",
+          "type": "image/webp",
           "purpose": "any"
         }
       ]
@@ -52,9 +64,9 @@
       "url": "/?tab=map",
       "icons": [
         {
-          "src": "/resources/TuzlaTourAppLogo96x96.png",
+          "src": "/resources/TuzlaTourAppLogo96x96.webp",
           "sizes": "96x96",
-          "type": "image/png",
+          "type": "image/webp",
           "purpose": "any"
         }
       ]
@@ -66,9 +78,9 @@
       "url": "/?tab=transportation",
       "icons": [
         {
-          "src": "/resources/TuzlaTourAppLogo96x96.png",
+          "src": "/resources/TuzlaTourAppLogo96x96.webp",
           "sizes": "96x96",
-          "type": "image/png",
+          "type": "image/webp",
           "purpose": "any"
         }
       ]
@@ -80,9 +92,9 @@
       "url": "/?tab=task-manager",
       "icons": [
         {
-          "src": "/resources/TuzlaTourAppLogo96x96.png",
+          "src": "/resources/TuzlaTourAppLogo96x96.webp",
           "sizes": "96x96",
-          "type": "image/png",
+          "type": "image/webp",
           "purpose": "any"
         }
       ]

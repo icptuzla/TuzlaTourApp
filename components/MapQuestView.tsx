@@ -778,7 +778,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
               if (registration && typeof registration.showNotification === 'function') {
                 await registration.showNotification(title, {
                   body,
-                  icon: '/assets/icons/icon-192x192.png',
+                  icon: '/resources/TuzlaTourGuideIcon192x192.webp',
                   tag: `quest-proximity-${target.id}`,
                 });
                 shown = true;

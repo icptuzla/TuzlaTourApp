@@ -1,0 +1,103 @@
+{
+    "name": "Turistički vodič Tuzle",
+    "short_name": "Vodič Tuzla",
+    "description": "Višejezični turistički vodič kroz Tuzlu s GPS-om, QR zadacima, audio vodičima, planom putovanja i lokalnim informacijama.",
+    "id": "/",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "display_override": [
+        "window-controls-overlay",
+        "standalone",
+        "browser"
+    ],
+    "orientation": "portrait",
+    "background_color": "#000000",
+    "theme_color": "#1e3a8a",
+    "categories": [
+        "travel",
+        "navigation",
+        "entertainment",
+        "lifestyle",
+        "education"
+    ],
+    "lang": "bs",
+    "dir": "ltr",
+    "icons": [
+        {
+            "src": "/resources/TuzlaTourAppLogo96x96.png",
+            "sizes": "96x96",
+            "type": "image/png"
+        },
+        {
+            "src": "/resources/TuzlaTourAppLogo192x192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/resources/TuzlaTourAppLogo512x512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+        }
+    ],
+    "shortcuts": [
+        {
+            "name": "QR zadaci i potraga za blagom",
+            "short_name": "QR zadaci",
+            "description": "Istražite znamenitosti Tuzle pomoću QR kodova i osvajajte nagrade.",
+            "url": "/?tab=quest",
+            "icons": [
+                {
+                    "src": "/resources/TuzlaTourAppLogo96x96.png",
+                    "sizes": "96x96",
+                    "type": "image/png",
+                    "purpose": "any"
+                }
+            ]
+        },
+        {
+            "name": "3D GPS mapa i navigacija",
+            "short_name": "GPS mapa",
+            "description": "Krećite se Tuzlom uz 3D vektorske mape, planiranje ruta i podršku za korištenje van mreže.",
+            "url": "/?tab=map",
+            "icons": [
+                {
+                    "src": "/resources/TuzlaTourAppLogo96x96.png",
+                    "sizes": "96x96",
+                    "type": "image/png",
+                    "purpose": "any"
+                }
+            ]
+        },
+        {
+            "name": "Prijevoz",
+            "short_name": "Prijevoz",
+            "description": "Informacije o prijevozu u Tuzli, uključujući autobuse, taksije i iznajmljivanje automobila.",
+            "url": "/?tab=transportation",
+            "icons": [
+                {
+                    "src": "/resources/TuzlaTourAppLogo96x96.png",
+                    "sizes": "96x96",
+                    "type": "image/png",
+                    "purpose": "any"
+                }
+            ]
+        },
+        {
+            "name": "Plan putovanja i troškovi",
+            "short_name": "Plan putovanja",
+            "description": "Organizujte boravak, označite posjećena mjesta i pratite troškove putovanja.",
+            "url": "/?tab=task-manager",
+            "icons": [
+                {
+                    "src": "/resources/TuzlaTourAppLogo96x96.png",
+                    "sizes": "96x96",
+                    "type": "image/png",
+                    "purpose": "any"
+                }
+            ]
+        }
+    ]
+}
