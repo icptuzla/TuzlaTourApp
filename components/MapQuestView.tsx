@@ -791,7 +791,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
             try {
               new Notification(title, {
                 body,
-                icon: '/assets/icons/icon-192x192.png',
+                icon: '/assets/icons/icon-192x192.webp',
                 tag: `quest-proximity-${target.id}`,
               });
               shown = true;
@@ -962,8 +962,8 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         <button
           onClick={() => setShowStepCounter(true)}
           className={`relative w-9 h-9 flex items-center justify-center backdrop-blur-xl border rounded-full shadow-lg active:scale-95 transition-all ${isStepCounterEnabled
-              ? 'bg-emerald-600/90 border-emerald-400/60 text-white hover:bg-emerald-500'
-              : 'bg-slate-900/90 border-amber-400/30 text-amber-300 hover:text-white'
+            ? 'bg-emerald-600/90 border-emerald-400/60 text-white hover:bg-emerald-500'
+            : 'bg-slate-900/90 border-amber-400/30 text-amber-300 hover:text-white'
             }`}
           title={lang === 'bs' ? 'Brojač Koraka' : lang === 'de' ? 'Schrittzähler' : lang === 'tr' ? 'Adım Sayar' : 'Step Counter'}
           aria-label="Open step counter"
