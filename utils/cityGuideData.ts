@@ -36,7 +36,7 @@ export const CITY_GUIDE_PAGES: CityGuideItem[] = [
     },
     audioText: {
       bs: 'Dobrodošli u Tuzlu! Grad koji je nastao iz soli i koji već hiljadama godina čuva svoju posebnu priču. Tuzla je jedno od najstarijih kontinuirano naseljenih mjesta u Bosni i Hercegovini. Njena historija traje duže od šest hiljada godina. Sam naziv grada dolazi od turske riječi tuz – što znači so. Upravo so je oblikovala sudbinu Tuzle, od prahistorije pa sve do danas. Uživajte u obilasku!',
-      en: 'Welcome to Tuzla! A city born from salt, preserving its unique story for thousands of years. Tuzla is one of the oldest continuousl inhabited urban settlements in Bosnia and Herzegovina with over 6,000 years of history. Enjoy exploring our city guide!'
+      en: 'Welcome to Tuzla! A city born from salt, preserving its unique story for thousands of years. Tuzla is one of the oldest continuously inhabited urban settlements in Bosnia and Herzegovina with over 6,000 years of history. Enjoy exploring our city guide!'
     },
     bsImage: '/assets/Gallery/City Guide/GradTuzla-1.webp',
     enImage: '/assets/Gallery/City Guide/TUZLA-CITY-GUIDEen_page-0001.webp',

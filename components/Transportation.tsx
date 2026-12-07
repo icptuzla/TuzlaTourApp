@@ -714,7 +714,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       busesTab: 'Buses (GIPS)',
       intlBusTab: 'Intercity & Intl. Bus',
       flightsTab: 'Flights (TZL)',
-      taxiTab: 'Taxis (Call)',
+      taxiTab: 'Taxi(Call)',
       rentacarTab: 'Rent a Car',
       gipsBannerTitle: 'City & Regional Bus Network',
       gipsBannerDesc: 'GIPS d.d. Tuzla operates city lines (Ka, Kb, 2) at 1.50 BAM (€0.77) and airport connections (11, 34) at 2.50–5.50 BAM. Cash only on board.',
@@ -822,11 +822,11 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
     },
     de: {
       title: 'Verkehr & Mobilität Tuzla',
-      subtitle: 'Kompletter Nahverkehrsführer: GIPS-Buslinien mit Fahrplan, Fernbusse, Flughafen TZL, Taxis und Mietwagen.',
+      subtitle: 'Kompletter Nahverkehrsführer: GIPS-Buslinien mit Fahrplan, Fernbusse, Flughafen TZL, Taxiund Mietwagen.',
       busesTab: 'Busse (GIPS)',
       intlBusTab: 'Fern- & Int. Busse',
       flightsTab: 'Flüge (TZL)',
-      taxiTab: 'Taxis (Anruf)',
+      taxiTab: 'Taxi(Anruf)',
       rentacarTab: 'Mietwagen',
       gipsBannerTitle: 'Offizielles Liniennetz GIPS Tuzla',
       gipsBannerDesc: 'GIPS d.d. Tuzla bedient Stadtlinien (Ka, Kb, 2) für 1.50 BAM sowie Flughafenbusse (11, 34) für 2.50–5.50 BAM. Barzahlung im Bus.',
@@ -844,7 +844,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       bookWizz: 'Auf WizzAir.com buchen',
       airportSite: 'Flughafen Tuzla Website',
       taxiHeader: 'Lizenzierte Taxiunternehmen in Tuzla',
-      taxiSub: 'Taxis fahren mit geeichten Taxametern. Eine Fahrt vom Flughafen ins Zentrum kostet ca. 30–40 BAM (15–20 €).',
+      taxiSub: 'Taxifahren mit geeichten Taxametern. Eine Fahrt vom Flughafen ins Zentrum kostet ca. 30–40 BAM (15–20 €).',
       callNow: 'Taxi jetzt anrufen',
       rentacarHeader: 'Mietwagen am Flughafen TZL',
       rentacarSub: 'Mietwagenschalter befinden sich direkt in der Ankunftshalle des Flughafens Tuzla.',
@@ -1272,11 +1272,10 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                           setSavedBusTimes((prev) => (prev.includes(busKey) ? prev : [...prev, busKey]));
                         }}
                         title={lang === 'bs' ? 'Dodaj u planer (obavijest 5 min ranije)' : 'Add to itinerary (5 min early alert)'}
-                        className={`p-2.5 rounded-xl border text-center font-mono font-bold text-xs sm:text-sm transition-colors cursor-pointer ${
-                          isSaved
+                        className={`p-2.5 rounded-xl border text-center font-mono font-bold text-xs sm:text-sm transition-colors cursor-pointer ${isSaved
                             ? 'bg-emerald-50 border-emerald-500 text-emerald-800 shadow-xs'
                             : 'bg-slate-100/80 border-slate-200 text-slate-800 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300'
-                        }`}
+                          }`}
                       >
                         {time}
                       </button>
@@ -1405,19 +1404,18 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                             lang === 'bs'
                               ? `Turistički vozić (${time})`
                               : lang === 'de'
-                              ? `Touristenzug (${time})`
-                              : lang === 'tr'
-                              ? `Turistik Tren (${time})`
-                              : `Touristic Train (${time})`;
+                                ? `Touristenzug (${time})`
+                                : lang === 'tr'
+                                  ? `Turistik Tren (${time})`
+                                  : `Touristic Train (${time})`;
                           await saveToItinerary(title, 'Trg slobode → Panonika', time);
                           setSavedTrainTimes((prev) => (prev.includes(time) ? prev : [...prev, time]));
                         }}
                         title={lang === 'bs' ? 'Dodaj u planer (obavijest 5 min ranije)' : 'Add to itinerary (5 min early alert)'}
-                        className={`p-3 rounded-2xl border-2 text-center font-mono font-black text-xs sm:text-sm shadow-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
-                          isSaved
+                        className={`p-3 rounded-2xl border-2 text-center font-mono font-black text-xs sm:text-sm shadow-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer ${isSaved
                             ? 'bg-emerald-50 border-emerald-500 text-emerald-800 scale-[1.03]'
                             : 'bg-white/90 border-amber-200 text-slate-900 hover:border-amber-400 hover:bg-amber-100/60 active:scale-95'
-                        }`}
+                          }`}
                       >
                         <span>{time}</span>
                         <span className="text-[9px] font-sans font-bold uppercase tracking-wider flex items-center gap-0.5 text-amber-700">
@@ -1742,9 +1740,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed">
                   {lang === 'bs' ? 'Linija 34 (GIPS) vozi direktno ispred terminala aerodroma. Licencirani taksi prevoz dostupan je na izlazu (cca 30-40 KM do centra Tuzle).' :
-                    lang === 'de' ? 'Die Buslinie 34 (GIPS) hält direkt vor dem Terminal. Offizielle Taxis stehen am Ausgang bereit (ca. 30-40 BAM ins Zentrum).' :
+                    lang === 'de' ? 'Die Buslinie 34 (GIPS) hält direkt vor dem Terminal. Offizielle Taxistehen am Ausgang bereit (ca. 30-40 BAM ins Zentrum).' :
                       lang === 'tr' ? '34 numaralı GIPS otobüsü terminalin tam önünden kalkar. Çıkışta lisanslı taksiler mevcuttur (Tuzla merkezine yaklaşık 30-40 KM).' :
-                        'Bus Line 34 (GIPS) departs directly in front of the terminal. Official licensed taxis available at arrivals (~30-40 BAM to Tuzla center).'}
+                        'Bus Line 34 (GIPS) departs directly in front of the terminal. Official licensed Taxiavailable at arrivals (~30-40 BAM to Tuzla center).'}
                 </p>
               </div>
               <button

@@ -91,7 +91,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
           { label: 'Airport Direct', value: 'Line 34 (Direct)' },
         ],
         cashWarning: 'Crucial: Bus drivers accept CASH ONLY in KM. Fares range from 2.50 KM to 5.50 KM depending on distance. Please carry exact change, as drivers cannot accept cards or Euros.',
-        taxiAlternative: 'Taxi Alternative:  taxis wait directly outside arrivals. A trip to downtown Tuzla takes ~20–25 minutes and costs approximately 30–40 BAM (€15–20). Always confirm the fare before departing.',
+        taxiAlternative: 'Taxi Alternative:  Taxiwait directly outside arrivals. A trip to downtown Tuzla takes ~20–25 minutes and costs approximately 30–40 BAM (€15–20). Always confirm the fare before departing.',
         line34: {
           title: 'Line 34: Tuzla (AS Istok) – B. Malta – Tuzla Airport (Dubrave)',
           badge: 'Direct to Airport Terminal',
@@ -351,7 +351,7 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
           { label: 'Flughafen Direkt', value: 'Linie 34 (Direkt)' },
         ],
         cashWarning: 'Sehr wichtig: Der Fahrer akzeptiert NUR BARGELD in KM (BAM). Der Fahrpreis liegt je nach Strecke zwischen 2.50 KM und 5.50 KM. Bitte halten Sie Bargeld passend bereit.',
-        taxiAlternative: 'Taxi-Alternative: Taxis stehen direkt am Ankunftsbereich. Eine Fahrt ins Stadtzentrum dauert 20–25 Minuten und kostet etwa 30–40 BAM (15–20 €). Vereinbaren Sie den Preis vorab.',
+        taxiAlternative: 'Taxi-Alternative: Taxistehen direkt am Ankunftsbereich. Eine Fahrt ins Stadtzentrum dauert 20–25 Minuten und kostet etwa 30–40 BAM (15–20 €). Vereinbaren Sie den Preis vorab.',
         line34: {
           title: 'Linie 34: Tuzla (AS Istok) – B. Malta – Flughafen Tuzla (Dubrave)',
           badge: 'Direktverbindung zum Flughafen',
