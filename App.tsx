@@ -2,20 +2,21 @@ import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useNavigate, useLocation } from 'react-router-dom';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import { Menu } from 'lucide-react';
+import { Home } from 'lucide-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const queryClient = new QueryClient();
 import { Analytics } from "@vercel/analytics/react"
 import CookieConsentBanner from './components/CookieConsentBanner';
-import Sidebar from './components/Sidebar';
+import BottomNavigation from './components/BottomNavigation';
+import TopSubtabBar from './components/TopSubtabBar';
 import LandingPage from './components/LandingPage';
 import LanguageSelector from './components/LanguageSelector';
 import FullScreenImageViewer from './components/FullScreenImageViewer';
 import ErrorBoundary from './components/ErrorBoundary';
 import ReloadPrompt from './components/ReloadPrompt';
 import OfflineIndicator from './components/OfflineIndicator';
-const MapQuestView = React.lazy(() => import('./components/MapQuestView'));
+import MapQuestView from "./components/MapQuestView";
 import { AppTab } from './types';
 import { supabase } from './lib/supabaseClient';
 import { ensurePlayerSession } from './lib/playerSession';
@@ -27,17 +28,10 @@ import AudioControlBar from './components/AudioControlBar';
 import { useDraggablePopups } from './hooks/useDraggablePopups';
 import { useGeolocationWatcher } from './hooks/useGeolocationWatcher';
 import { SpeedInsights } from "@vercel/speed-insights/react"
-const TvrtkoScratchCardModal = React.lazy(() =>
-  import('./components/TvrtkoScratchCardModal').then((module) => ({ default: module.TvrtkoScratchCardModal }))
-);
-const KulinCharterModal = React.lazy(() =>
-  import('./components/KulinCharterModal').then((module) => ({ default: module.KulinCharterModal }))
-);
-const PhaseCelebrationModal = React.lazy(() =>
-  import('./components/PhaseCelebrationModal').then((module) => ({ default: module.PhaseCelebrationModal }))
-);
-const MapView = React.lazy(() => import('./components/MapView'));
-import CityGuide from './components/CityGuide';
+import { TvrtkoScratchCardModal } from './components/TvrtkoScratchCardModal';
+import { KulinCharterModal } from './components/KulinCharterModal';
+import { PhaseCelebrationModal } from './components/PhaseCelebrationModal';
+
 const KULIN_BAN_STONE_COORDS = { lat: 44.538791, lon: 18.678778 };
 
 function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -54,13 +48,11 @@ function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: numbe
   return R * c;
 }
 
-
-const Transportation = React.lazy(() => import('./components/Transportation'));
-const PlayerDashboard = React.lazy(() => import('./components/PlayerDashboard'));
-const TaskManager = React.lazy(() => import('./components/TaskManager'));
-const PracticalTravelInfo = React.lazy(() =>
-  import('./components/PracticalTravelInfo').then((module) => ({ default: module.PracticalTravelInfo }))
-);
+import MapView from './components/MapView';
+import CityGuide from './components/CityGuide';
+import Transportation from './components/Transportation';
+import PlayerDashboard from './components/PlayerDashboard';
+import TaskManager from './components/TaskManager';
 
 const History = React.lazy(() => import('./components/History'));
 const Food = React.lazy(() => import('./components/Food'));
@@ -77,7 +69,6 @@ const getTabFromPath = (path: string): AppTab => {
     case '/dashboard': return AppTab.DASHBOARD;
     case '/admin': return AppTab.DASHBOARD;
     case '/task-manager': return AppTab.TASK_MANAGER;
-    case '/quick-tour-info': return AppTab.QUICK_TOUR_INFO;
     case '/food': return AppTab.FOOD;
     case '/accommodation': return AppTab.ACCOMMODATION;
     case '/ar': return AppTab.QUEST;
@@ -96,7 +87,6 @@ const getPathFromTab = (tab: AppTab): string => {
     case AppTab.QR_SCAN: return '/quest';
     case AppTab.DASHBOARD: return '/dashboard';
     case AppTab.TASK_MANAGER: return '/task-manager';
-    case AppTab.QUICK_TOUR_INFO: return '/quick-tour-info';
     case AppTab.FOOD: return '/food';
     case AppTab.ACCOMMODATION: return '/accommodation';
     case AppTab.AR: return '/quest';
@@ -162,23 +152,6 @@ const AppContent: React.FC = () => {
   const activeTab = getTabFromPath(location.pathname);
   const [navigationTarget, setNavigationTarget] = useState<any | null>(null);
   const [autoOpenScanner, setAutoOpenScanner] = useState(false);
-  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const mainRef = useRef<HTMLElement>(null);
-
-
-
-  useEffect(() => {
-    const scrollToTop = () => {
-      if (mainRef.current) {
-        mainRef.current.scrollTop = 0;
-      }
-      window.scrollTo(0, 0);
-    };
-    scrollToTop();
-    const rafId = requestAnimationFrame(scrollToTop);
-    return () => cancelAnimationFrame(rafId);
-  }, [location.pathname]);
-
 
   const completeQuest = async (
     questId: string,
@@ -222,20 +195,12 @@ const AppContent: React.FC = () => {
     const path = getPathFromTab(tab);
     if (location.pathname !== path) {
       navigate(path);
-    } else if (mainRef.current) {
-      mainRef.current.scrollTop = 0;
     }
     setAutoOpenScanner(options?.openScanner || false);
-    setIsDrawerOpen(false);
   };
 
   useEffect(() => {
     const handleBackButton = async () => {
-      if (isDrawerOpen) {
-        setIsDrawerOpen(false);
-        return;
-      }
-
       if (location.pathname !== '/') {
         navigate(-1);
       } else {
@@ -253,7 +218,7 @@ const AppContent: React.FC = () => {
     return () => {
       registration.then(r => r.remove()).catch(() => { });
     };
-  }, [isDrawerOpen, lang, location.pathname, navigate]);
+  }, [lang, location.pathname, navigate]);
 
   useEffect(() => {
     (window as any).playPoiAudio = (poiId: string, poiTitle: string, audioUrl?: string) => {
@@ -305,19 +270,21 @@ const AppContent: React.FC = () => {
         </>
       )}
 
-      <header className="fixed top-0 left-0 right-0 bg-white/80 backdrop-blur-md z-[80] border-b border-slate-100 flex items-center justify-between px-3 sm:px-6 shadow-sm" style={{ height: 'calc(58px + env(safe-area-inset-top, 0px))', paddingTop: 'env(safe-area-inset-top, 0px)' }}>
-        <div className="flex items-center z-10 w-16 sm:w-20">
+      <header className="fixed top-0 left-0 right-0 bg-sky-50/75 backdrop-blur-md z-[80] border-b border-sky-200/60 flex items-center justify-between px-3 sm:px-6 shadow-xs" style={{ height: 'calc(58px + env(safe-area-inset-top, 0px))', paddingTop: 'env(safe-area-inset-top, 0px)' }}>
+        <div className="flex items-center gap-1 sm:gap-2 z-10 w-20 sm:w-24">
           <button
-            onClick={() => setIsDrawerOpen(true)}
+            onClick={() => navigate('/')}
             className="flex flex-col items-center justify-center p-0.7 bg-transparent border-none transition-all active:scale-95 group focus:outline-none"
+            aria-label="Go home"
+            title={lang === 'bs' ? 'Početna' : 'Home'}
           >
-            <Menu className="w-6 h-6 sm:w-7 sm:h-7 text-blue-900 transition-transform group-hover:scale-110" />
-            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-blue-900 mt-0.5">Menu</span>
+            <Home className="w-5 h-5 sm:w-6 sm:h-6 text-blue-900 transition-transform group-hover:scale-110" />
+            <span className="text-[9px] sm:text-[10px] uppercase font-bold text-blue-900 mt-0.5">Home</span>
           </button>
         </div>
 
-        <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center z-0 w-[55%] sm:w-auto pointer-events-none">
-          <h1 className="text-[4vw] sm:text-xl lg:text-2xl font-black tracking-tight leading-none uppercase flex flex-row flex-wrap sm:flex-nowrap justify-center items-center gap-1 sm:gap-1.5 text-center">
+        <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center justify-center z-0 w-[50%] sm:w-auto pointer-events-none">
+          <h1 className="text-[3.8vw] sm:text-xl lg:text-2xl font-black tracking-tight leading-none uppercase flex flex-row flex-wrap sm:flex-nowrap justify-center items-center gap-1 sm:gap-1.5 text-center">
             <span className="text-blue-900">Tuzla</span>
             <span className="text-blue-500">Tour</span>
             <span className="text-amber-500">Guide</span>
@@ -341,28 +308,20 @@ const AppContent: React.FC = () => {
       </svg>
 
       <div className="relative h-[100dvh] min-h-[100dvh] max-h-[100dvh] w-full max-w-full bg-white flex overflow-hidden" style={{ paddingTop: 'calc(58px + env(safe-area-inset-top, 0px))' }}>
-        <Sidebar
-          isOpen={isDrawerOpen}
-          onClose={() => setIsDrawerOpen(false)}
-          activeTab={activeTab}
-          onSelectTab={navigateToTab}
-          lang={lang}
-        />
-
         <div
           className="flex-1 flex flex-col overflow-hidden w-full min-w-0"
           style={{
             height: 'calc(100dvh - 58px - env(safe-area-inset-top, 0px))',
             minHeight: 'calc(100dvh - 58px - env(safe-area-inset-top, 0px))',
-            paddingBottom: 'env(safe-area-inset-bottom, 0px)',
           }}
         >
+          <TopSubtabBar lang={lang} />
           <main
-            ref={mainRef}
             className="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain flex flex-col w-full min-w-0"
             style={{
               WebkitOverflowScrolling: 'touch',
               touchAction: 'pan-y',
+              paddingBottom: 'calc(68px + env(safe-area-inset-bottom, 0px))',
             }}
           >
             <ErrorBoundary>
@@ -378,7 +337,7 @@ const AppContent: React.FC = () => {
                   <Route path="/" element={<LandingPage lang={lang} onNavigate={navigateToTab} />} />
                   <Route path="/city-guide" element={<CityGuide lang={lang} />} />
                   <Route path="/history" element={<History lang={lang} />} />
-                  <Route path="/transportation" element={<Transportation lang={lang} onPlanInItinerary={() => navigateToTab(AppTab.TASK_MANAGER)} />} />
+                  <Route path="/transportation" element={<Transportation lang={lang} />} />
                   <Route path="/map" element={
                     <MapView
                       lang={lang}
@@ -410,18 +369,7 @@ const AppContent: React.FC = () => {
                     />
                   } />
                   <Route path="/admin" element={<Navigate to="/dashboard" replace />} />
-                  <Route path="/task-manager" element={<TaskManager lang={lang} onOpenQuickTourInfo={() => navigateToTab(AppTab.QUICK_TOUR_INFO)} />} />
-                  <Route
-                    path="/quick-tour-info"
-                    element={
-                      <div className="w-full mx-auto max-w-5xl px-3 sm:px-6 py-4 sm:py-6 pb-28">
-                        <PracticalTravelInfo
-                          lang={lang}
-                          onSwitchToItinerary={() => navigateToTab(AppTab.TASK_MANAGER)}
-                        />
-                      </div>
-                    }
-                  />
+                  <Route path="/task-manager" element={<TaskManager lang={lang} />} />
                   <Route
                     path="/food"
                     element={
@@ -444,6 +392,8 @@ const AppContent: React.FC = () => {
         </div>
       </div>
 
+      <BottomNavigation lang={lang} />
+
       {/* Floating Global Audio Control Bar */}
       {currentNarration && (
         <AudioControlBar
@@ -463,50 +413,39 @@ const AppContent: React.FC = () => {
       )}
 
       <FullScreenImageViewer />
-      {/* Optional reward experiences are loaded only when opened. */}
-      {isTvrtkoScratchOpen && (
-        <Suspense fallback={null}>
-          <TvrtkoScratchCardModal
-            isOpen={isTvrtkoScratchOpen}
-            onClose={() => setIsTvrtkoScratchOpen(false)}
-            lang={lang}
-            onNavigateToStone={() => {
-              setNavigationTarget({
-                name: lang === 'bs' ? 'Spomen-ploča Povelja Kulina bana' : 'Charter of Kulin Ban Stone',
-                lat: KULIN_BAN_STONE_COORDS.lat,
-                lon: KULIN_BAN_STONE_COORDS.lon,
-              });
-              navigateToTab(AppTab.QUEST);
-            }}
-          />
-        </Suspense>
-      )}
+      {/* King Tvrtko Celebration & Scratch Card Modal */}
+      <TvrtkoScratchCardModal
+        isOpen={isTvrtkoScratchOpen}
+        onClose={() => setIsTvrtkoScratchOpen(false)}
+        lang={lang}
+        onNavigateToStone={() => {
+          setNavigationTarget({
+            name: lang === 'bs' ? 'Spomen-ploča Povelja Kulina bana' : 'Charter of Kulin Ban Stone',
+            lat: KULIN_BAN_STONE_COORDS.lat,
+            lon: KULIN_BAN_STONE_COORDS.lon,
+          });
+          navigateToTab(AppTab.QUEST);
+        }}
+      />
 
-      {isKulinCharterCubeOpen && (
-        <Suspense fallback={null}>
-          <KulinCharterModal
-            isOpen={isKulinCharterCubeOpen}
-            onClose={() => setIsKulinCharterCubeOpen(false)}
-            lang={lang}
-          />
-        </Suspense>
-      )}
+      {/* 3D Charter of Kulin Ban Cube Modal (Autoplays on coords 44.538791, 18.678778) */}
+      <KulinCharterModal
+        isOpen={isKulinCharterCubeOpen}
+        onClose={() => setIsKulinCharterCubeOpen(false)}
+        lang={lang}
+      />
 
-      {activePhaseCelebration !== null && (
-        <Suspense fallback={null}>
-          <PhaseCelebrationModal
-            phase={activePhaseCelebration}
-            isOpen={activePhaseCelebration !== null}
-            onClose={() => setActivePhaseCelebration(null)}
-            lang={lang}
-            onContinue={() => {
-              setActivePhaseCelebration(null);
-              navigateToTab(AppTab.QUEST);
-            }}
-          />
-        </Suspense>
-      )}
-
+      {/* Phase Completion Celebration & Reward Modal (Old Town, Bosnian Kingdom, Pannonian Sailor) */}
+      <PhaseCelebrationModal
+        phase={activePhaseCelebration}
+        isOpen={activePhaseCelebration !== null}
+        onClose={() => setActivePhaseCelebration(null)}
+        lang={lang}
+        onContinue={() => {
+          setActivePhaseCelebration(null);
+          navigateToTab(AppTab.QUEST);
+        }}
+      />
     </ImageProvider>
   );
 };

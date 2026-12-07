@@ -571,7 +571,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   ];
 
   return (
-    <div className="min-h-full w-full bg-slate-50/80 px-3 py-4 sm:px-6 sm:py-6">
+    <div className="min-h-full w-full bg-slate-50/80 px-3 pt-4 pb-28 sm:px-6 sm:pt-6 sm:pb-32">
       <div className="mx-auto max-w-4xl space-y-6">
 
         {/* ── 1. HEAD BANNER ON TOP ── */}
@@ -1222,6 +1222,11 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
             </a>
           </div>
         </section>
+
+        {/* Footer line */}
+        <footer className="border-t border-slate-200/80 pt-5 pb-4 text-center text-[11px] font-bold uppercase tracking-widest text-slate-400">
+          Tuzla Tour Guide • Tuzla Quest
+        </footer>
 
       </div>
 
