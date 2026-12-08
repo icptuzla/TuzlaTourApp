@@ -34,7 +34,7 @@ import { QuestStepCounterModal } from './QuestStepCounterModal.tsx';
 export interface MapQuestViewProps {
   lang: Language; features: AppFeatures; unlockedRewards: string[];
   onRewardFound: (id: string, qrPayload: string, position: { lat: number; lon: number } | null) => Promise<{ ok: boolean; code?: string; xp_awarded?: number; xp_total?: number; level?: number }>;
-  navigationTarget?: any | null; onClearNavigation?: () => void; initialOpenScanner?: boolean;
+  navigationTarget?: any | null; onClearNavigation?: () => void; initialOpenScanner?: boolean; onScannerRequestHandled?: () => void;
 }
 
 const QUEST_TARGET_COORDS: Record<string, { lat: number; lon: number }> = {
@@ -124,7 +124,7 @@ const MAP_LAYER_OPTIONS = [
   { id: 'offline', name: { bs: 'Lokalna PMTiles 3D (Offline)', en: 'Local PMTiles 3D (Offline)' }, url: OFFLINE_STYLE },
 ];
 
-const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRewards, onRewardFound, navigationTarget, onClearNavigation, initialOpenScanner = false }) => {
+const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRewards, onRewardFound, navigationTarget, onClearNavigation, initialOpenScanner = false, onScannerRequestHandled }) => {
   const { setIsTvrtkoScratchOpen } = useGlobalApp();
   const { playNarration, currentNarration, isPlaying, pauseNarration } = useAudioGuide();
   const mapContainer = useRef<HTMLDivElement>(null);
@@ -135,6 +135,12 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
   const [userLocation, setUserLocation] = useState<[number, number] | null>(null);
   const userLocationRef = useRef<[number, number] | null>(null);
   const [isScannerOpen, setIsScannerOpen] = useState(initialOpenScanner);
+
+  useEffect(() => {
+    if (!initialOpenScanner) return;
+    setIsScannerOpen(true);
+    onScannerRequestHandled?.();
+  }, [initialOpenScanner, onScannerRequestHandled]);
   const [selectedNavTarget, setSelectedNavTarget] = useState<{ name: string; lat: number; lon: number } | null>(null);
   const [isNavigating, setIsNavigating] = useState(false);
   const [playingQuestVideo, setPlayingQuestVideo] = useState<{ url: string; title: string } | null>(null);
