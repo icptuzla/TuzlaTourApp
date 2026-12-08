@@ -344,6 +344,33 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
   // 4. Ledger & Completed Quests State
   const [ledger, setLedger] = useState<LedgerEntry[]>([]);
   const [showClearConfirm, setShowClearConfirm] = useState(false);
+  const [stepBonusXp, setStepBonusXp] = useState<number>(() => {
+    try {
+      return Math.max(0, Number(localStorage.getItem('tuzla_quest_step_bonus_xp')) || 0);
+    } catch {
+      return 0;
+    }
+  });
+
+  useEffect(() => {
+    const syncStepXp = async () => {
+      try {
+        const localVal = Math.max(0, Number(localStorage.getItem('tuzla_quest_step_bonus_xp')) || 0);
+        if (localVal > 0) {
+          setStepBonusXp(localVal);
+        } else {
+          const { value } = await Preferences.get({ key: 'tuzla_quest_step_bonus_xp' });
+          setStepBonusXp(Math.max(0, Number(value) || 0));
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    };
+    syncStepXp();
+    window.addEventListener('tuzla-step-xp-updated', syncStepXp);
+    return () => window.removeEventListener('tuzla-step-xp-updated', syncStepXp);
+  }, []);
+
   const [activeRewardHtml, setActiveRewardHtml] = useState<{ url: string; title: string } | null>(null);
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
 
@@ -804,8 +831,13 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 <span>{t.xp}</span>
               </div>
               <p className="mt-1 text-lg sm:text-2xl font-black text-blue-950 leading-tight">
-                {(data?.xp_total || 0).toLocaleString()}
+                {((data?.xp_total || 0) + stepBonusXp).toLocaleString()}
               </p>
+              {stepBonusXp > 0 && (
+                <p className="text-[10px] font-bold text-amber-600">
+                  +{stepBonusXp} XP ({lang === 'bs' ? 'koraci' : 'steps'})
+                </p>
+              )}
             </div>
 
             <div className="rounded-xl border border-slate-200/80 bg-gradient-to-b from-white to-slate-50/80 p-3 text-center shadow-2xs">

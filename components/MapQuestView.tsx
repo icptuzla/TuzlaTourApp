@@ -637,6 +637,14 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
     stepsByPhase,
     totalSteps,
     distanceMetersByPhase,
+    totalDistanceMeters,
+    caloriesByPhase,
+    totalCalories,
+    weightKg,
+    setWeightKg,
+    heightCm,
+    setHeightCm,
+    stepBonusXp,
     resetSteps,
   } = useQuestStepCounter({
     currentPhase,
@@ -1030,6 +1038,14 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         stepsByPhase={stepsByPhase}
         totalSteps={totalSteps}
         distanceMetersByPhase={distanceMetersByPhase}
+        totalDistanceMeters={totalDistanceMeters}
+        caloriesByPhase={caloriesByPhase}
+        totalCalories={totalCalories}
+        weightKg={weightKg}
+        onChangeWeightKg={setWeightKg}
+        heightCm={heightCm}
+        onChangeHeightCm={setHeightCm}
+        stepBonusXp={stepBonusXp}
         currentPhase={currentPhase}
         isGrandFinaleDone={isGrandFinaleDone}
         onReset={resetSteps}

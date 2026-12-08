@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Footprints, Power, RotateCcw, X, CheckCircle2, Activity } from 'lucide-react';
+import { Footprints, Power, RotateCcw, X, CheckCircle2, Activity, Zap, SlidersHorizontal } from 'lucide-react';
 import { Language } from '../types.ts';
-import { METERS_PER_STEP, PhaseDistanceMap, PhaseStepsMap, QuestPhaseNumber } from '../hooks/useQuestStepCounter.ts';
+import {
+  PhaseCaloriesMap,
+  PhaseDistanceMap,
+  PhaseStepsMap,
+  QuestPhaseNumber,
+} from '../hooks/useQuestStepCounter.ts';
+import { STEPS_PER_XP_MILESTONE, XP_PER_10K_MILESTONE } from '../utils/stepCounterEngine.ts';
 
 interface QuestStepCounterModalProps {
   isOpen: boolean;
@@ -13,6 +19,14 @@ interface QuestStepCounterModalProps {
   stepsByPhase: PhaseStepsMap;
   totalSteps: number;
   distanceMetersByPhase: PhaseDistanceMap;
+  totalDistanceMeters: number;
+  caloriesByPhase: PhaseCaloriesMap;
+  totalCalories: number;
+  weightKg: number;
+  onChangeWeightKg: (kg: number) => void;
+  heightCm: number | null;
+  onChangeHeightCm: (cm: number | null) => void;
+  stepBonusXp: number;
   currentPhase: QuestPhaseNumber;
   isGrandFinaleDone: boolean;
   onReset: () => void;
@@ -34,7 +48,16 @@ const COPY: Record<
     active: string;
     done: string;
     reset: string;
+    confirmReset: string;
+    cancel: string;
     close: string;
+    xpMilestoneTitle: string;
+    xpMilestoneDesc: string;
+    xpEarned: string;
+    biometrics: string;
+    weightLabel: string;
+    heightLabel: string;
+    autoStride: string;
     phases: Record<QuestPhaseNumber, string>;
   }
 > = {
@@ -44,15 +67,24 @@ const COPY: Record<
     on: 'UKLJUČENO',
     off: 'ISKLJUČENO',
     totalSteps: 'Ukupno koraka',
-    distance: 'Procijenjena udaljenost',
-    calories: 'Procijenjene kalorije',
+    distance: 'Udaljenost',
+    calories: 'Kalorije',
     phaseActivity: 'AKTIVNOST OVE FAZE',
-    trackingNote: 'Bilježi se samo kretanje tokom trenutne faze potrage.',
+    trackingNote: 'GPS + senzor kadence sprečavaju lažno brojanje trešnjom telefona.',
     byPhase: 'Koraci po fazama',
     active: 'Aktivna',
     done: 'Završeno',
     reset: 'Resetuj',
+    confirmReset: 'Potvrdi reset?',
+    cancel: 'Otkaži',
     close: 'Zatvori',
+    xpMilestoneTitle: '10.000 koraka = +10 XP nagrada',
+    xpMilestoneDesc: 'Svakih 10.000 koraka dodaje +10 XP na vaš Player Dashboard.',
+    xpEarned: 'Osvojeno',
+    biometrics: 'Biometrija (korak i MET)',
+    weightLabel: 'Težina (kg)',
+    heightLabel: 'Visina (cm)',
+    autoStride: 'Auto (0.76m)',
     phases: {
       1: 'Faza 1 • Stari Grad',
       2: 'Faza 2 • Srednjovjekovna Bosanska Kraljevina',
@@ -66,15 +98,24 @@ const COPY: Record<
     on: 'ON',
     off: 'OFF',
     totalSteps: 'Total steps',
-    distance: 'Estimated distance',
-    calories: 'Estimated calories',
+    distance: 'Distance',
+    calories: 'Calories',
     phaseActivity: 'THIS PHASE ACTIVITY',
-    trackingNote: 'Activity is counted only while this quest phase is active.',
+    trackingNote: 'GPS + cadence validation prevents shake-spoofing and drift.',
     byPhase: 'Steps by phase',
     active: 'Active',
     done: 'Done',
     reset: 'Reset',
+    confirmReset: 'Confirm reset?',
+    cancel: 'Cancel',
     close: 'Close',
+    xpMilestoneTitle: '10,000 Steps = +10 XP Reward',
+    xpMilestoneDesc: 'Every 10,000 steps awards +10 XP to your Player Dashboard.',
+    xpEarned: 'Earned',
+    biometrics: 'Biometrics (Stride & MET)',
+    weightLabel: 'Weight (kg)',
+    heightLabel: 'Height (cm)',
+    autoStride: 'Default (0.76m)',
     phases: {
       1: 'Phase 1 • Old Town',
       2: 'Phase 2 • Medieval Bosnian Kingdom',
@@ -88,15 +129,24 @@ const COPY: Record<
     on: 'EIN',
     off: 'AUS',
     totalSteps: 'Schritte gesamt',
-    distance: 'Geschätzte Distanz',
-    calories: 'Geschätzte Kalorien',
+    distance: 'Distanz',
+    calories: 'Kalorien',
     phaseActivity: 'AKTIVITÄT DIESER PHASE',
-    trackingNote: 'Aktivität wird nur während der aktuellen Quest-Phase erfasst.',
+    trackingNote: 'GPS + Kadenz-Prüfung verhindert Schüttel-Manipulation.',
     byPhase: 'Schritte pro Phase',
     active: 'Aktiv',
     done: 'Fertig',
     reset: 'Zurücksetzen',
+    confirmReset: 'Zurücksetzen bestätigen?',
+    cancel: 'Abbrechen',
     close: 'Schließen',
+    xpMilestoneTitle: '10.000 Schritte = +10 XP Belohnung',
+    xpMilestoneDesc: 'Alle 10.000 Schritte erhältst du +10 XP im Player Dashboard.',
+    xpEarned: 'Verdient',
+    biometrics: 'Biometrie (Schritt & MET)',
+    weightLabel: 'Gewicht (kg)',
+    heightLabel: 'Größe (cm)',
+    autoStride: 'Standard (0.76m)',
     phases: {
       1: 'Phase 1 • Altstadt',
       2: 'Phase 2 • Mittelalterliches Bosnisches Königreich',
@@ -110,15 +160,24 @@ const COPY: Record<
     on: 'AÇIK',
     off: 'KAPALI',
     totalSteps: 'Toplam adım',
-    distance: 'Tahmini mesafe',
-    calories: 'Tahmini kalori',
+    distance: 'Mesafe',
+    calories: 'Kalori',
     phaseActivity: 'BU AŞAMANIN AKTİVİTESİ',
-    trackingNote: 'Aktivite yalnızca mevcut görev aşamasında kaydedilir.',
+    trackingNote: 'GPS + kadans doğrulaması telefon sallama hilesini engeller.',
     byPhase: 'Aşamalara göre adımlar',
     active: 'Aktif',
     done: 'Tamam',
     reset: 'Sıfırla',
+    confirmReset: 'Sıfırlamayı onayla?',
+    cancel: 'İptal',
     close: 'Kapat',
+    xpMilestoneTitle: '10.000 Adım = +10 XP Ödülü',
+    xpMilestoneDesc: 'Her 10.000 adımda Oyuncu Paneline +10 XP eklenir.',
+    xpEarned: 'Kazanılan',
+    biometrics: 'Biyometri (Adım & MET)',
+    weightLabel: 'Kilo (kg)',
+    heightLabel: 'Boy (cm)',
+    autoStride: 'Varsayılan (0.76m)',
     phases: {
       1: 'Aşama 1 • Eski Şehir',
       2: 'Aşama 2 • Orta Çağ Bosna Krallığı',
@@ -128,12 +187,12 @@ const COPY: Record<
   },
 };
 
-const formatDistance = (steps: number): string => {
-  const meters = Math.round(steps * METERS_PER_STEP);
-  if (meters >= 1000) {
-    return `${(meters / 1000).toFixed(2)} km`;
+const formatMeters = (meters: number): string => {
+  const safe = Math.max(0, meters || 0);
+  if (safe >= 1000) {
+    return `${(safe / 1000).toFixed(2)} km`;
   }
-  return `${meters} m`;
+  return `${Math.round(safe)} m`;
 };
 
 export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
@@ -145,19 +204,45 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
   stepsByPhase,
   totalSteps,
   distanceMetersByPhase,
+  totalDistanceMeters,
+  caloriesByPhase,
+  totalCalories,
+  weightKg,
+  onChangeWeightKg,
+  heightCm,
+  onChangeHeightCm,
+  stepBonusXp,
   currentPhase,
   isGrandFinaleDone,
   onReset,
 }) => {
+  const [confirmingReset, setConfirmingReset] = useState(false);
+  const [showBiometrics, setShowBiometrics] = useState(false);
+
+  // Escape key dismissal
+  useEffect(() => {
+    if (!isOpen) {
+      setConfirmingReset(false);
+      return;
+    }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   const t = COPY[lang] || COPY.en;
   const maxPhaseSteps = Math.max(1, ...Object.values(stepsByPhase));
   const phaseSteps = stepsByPhase[currentPhase] || 0;
   const phaseDistanceMeters = distanceMetersByPhase[currentPhase] || 0;
-  const phaseDistanceKm = phaseDistanceMeters / 1000;
-  // Approximation for a 70 kg adult: about 0.5 kcal per kg per kilometre walked.
-  const phaseCalories = Math.round(0.5 * 70 * phaseDistanceKm);
-  const formatMeters = (meters: number): string => meters >= 1000 ? `${(meters / 1000).toFixed(2)} km` : `${Math.round(meters)} m`;
+  const phaseCalories = Math.round(caloriesByPhase[currentPhase] || 0);
   const phaseNumbers: QuestPhaseNumber[] = [1, 2, 3, 4];
+
+  const stepsIntoCurrentMilestone = totalSteps % STEPS_PER_XP_MILESTONE;
+  const milestonePct = Math.min(100, Math.round((stepsIntoCurrentMilestone / STEPS_PER_XP_MILESTONE) * 100));
 
   return (
     <AnimatePresence>
@@ -170,12 +255,15 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
           onClick={onClose}
         >
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="step-counter-modal-title"
             initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             transition={{ type: 'spring', stiffness: 360, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-3xl border border-amber-400/25 bg-slate-900/95 p-4 text-white shadow-2xl"
+            className="w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-3xl border border-amber-400/25 bg-slate-900/95 p-4 text-white shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
@@ -190,36 +278,89 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
                   <Footprints size={18} />
                 </div>
                 <div>
-                  <h3 className="text-sm font-black tracking-tight text-white leading-tight">
+                  <h3 id="step-counter-modal-title" className="text-sm font-black tracking-tight text-white leading-tight">
                     {t.title}
                   </h3>
                   <p className="text-[11px] font-medium text-slate-400">{t.subtitle}</p>
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
-                aria-label={t.close}
-              >
-                <X size={16} />
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setShowBiometrics((prev) => !prev)}
+                  className={`flex h-8 w-8 items-center justify-center rounded-xl transition-colors ${
+                    showBiometrics ? 'bg-amber-400/20 text-amber-300' : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white'
+                  }`}
+                  aria-label={t.biometrics}
+                  title={t.biometrics}
+                >
+                  <SlidersHorizontal size={15} />
+                </button>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white transition-colors"
+                  aria-label={t.close}
+                >
+                  <X size={16} />
+                </button>
+              </div>
             </div>
 
-            {/* On / Off + Total Summary Card */}
+            {/* Optional Biometrics Panel */}
+            {showBiometrics && (
+              <div className="mt-3 rounded-2xl border border-white/10 bg-slate-950/60 p-3 space-y-2">
+                <div className="text-[10px] font-black uppercase tracking-wider text-amber-300">
+                  {t.biometrics}
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="block">
+                    <span className="text-[10px] font-bold text-slate-400">{t.weightLabel}</span>
+                    <input
+                      type="number"
+                      min={20}
+                      max={300}
+                      value={weightKg}
+                      onChange={(e) => onChangeWeightKg(Number(e.target.value))}
+                      className="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-white focus:border-amber-400 focus:outline-none"
+                    />
+                  </label>
+                  <label className="block">
+                    <span className="text-[10px] font-bold text-slate-400">{t.heightLabel}</span>
+                    <input
+                      type="number"
+                      min={100}
+                      max={250}
+                      placeholder={t.autoStride}
+                      value={heightCm ?? ''}
+                      onChange={(e) => {
+                        const val = e.target.value.trim();
+                        onChangeHeightCm(val ? Number(val) : null);
+                      }}
+                      className="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                    />
+                  </label>
+                </div>
+              </div>
+            )}
+
+            {/* On / Off + Total Summary Card (unified first-class metrics) */}
             <div className="mt-3 rounded-2xl border border-white/10 bg-slate-950/70 p-3.5">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     {t.totalSteps}
                   </span>
-                  <div className="flex items-baseline gap-2 mt-0.5">
+                  <div className="flex items-baseline gap-2 mt-0.5 flex-wrap">
                     <span className="text-3xl font-black tabular-nums text-amber-300">
                       {totalSteps.toLocaleString()}
                     </span>
-                    <span className="text-xs font-bold text-slate-400">
-                      • {formatDistance(totalSteps)}
+                    <span className="text-xs font-bold text-slate-300">
+                      • {formatMeters(totalDistanceMeters)}
+                    </span>
+                    <span className="text-xs font-bold text-amber-200/80">
+                      • {Math.round(totalCalories)} kcal
                     </span>
                   </div>
                 </div>
@@ -227,7 +368,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
                 <button
                   type="button"
                   onClick={onToggleEnabled}
-                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-black uppercase tracking-wider border transition-all active:scale-95 ${
+                  className={`flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[11px] font-black uppercase tracking-wider border transition-all active:scale-95 shrink-0 ${
                     isEnabled
                       ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300 shadow-lg shadow-emerald-500/15'
                       : 'border-slate-600/60 bg-slate-800/80 text-slate-300 hover:bg-slate-700/80'
@@ -240,7 +381,33 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
               </div>
             </div>
 
-            {/* Current quest phase activity: derived from the same shared GPS stream as steps. */}
+            {/* 10,000 Steps -> +10 XP Milestone Follow-up */}
+            <div className="mt-3 rounded-2xl border border-amber-400/25 bg-amber-500/10 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-1.5 text-xs font-black text-amber-300">
+                  <Zap size={14} className="shrink-0" />
+                  <span>{t.xpMilestoneTitle}</span>
+                </div>
+                <span className="rounded-full bg-amber-400/20 px-2 py-0.5 text-[10px] font-black text-amber-200">
+                  {t.xpEarned}: +{stepBonusXp} XP
+                </span>
+              </div>
+              <p className="mt-1 text-[10px] text-amber-100/80 leading-snug">{t.xpMilestoneDesc}</p>
+              <div className="mt-2 flex items-center justify-between text-[10px] font-bold text-amber-200/90 tabular-nums">
+                <span>
+                  {stepsIntoCurrentMilestone.toLocaleString()} / {STEPS_PER_XP_MILESTONE.toLocaleString()}
+                </span>
+                <span>+{XP_PER_10K_MILESTONE} XP</span>
+              </div>
+              <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-900/80">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 transition-all duration-300"
+                  style={{ width: `${milestonePct}%` }}
+                />
+              </div>
+            </div>
+
+            {/* Current quest phase activity */}
             <div className="mt-3 rounded-2xl border border-blue-400/25 bg-gradient-to-br from-[#102D55] to-[#1C416D] p-3">
               <div className="mb-2 flex items-center justify-between gap-2">
                 <span className="text-[10px] font-black uppercase tracking-widest text-amber-300">{t.phaseActivity}</span>
@@ -268,7 +435,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
               <p className="mt-2 text-[9px] leading-snug text-blue-100/70">{t.trackingNote}</p>
             </div>
 
-            {/* Steps by Phase */}
+            {/* Steps by Phase (reading directly from distanceMetersByPhase) */}
             <div className="mt-3.5">
               <div className="flex items-center justify-between px-1 mb-2">
                 <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">
@@ -280,6 +447,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
               <div className="space-y-2">
                 {phaseNumbers.map((phase) => {
                   const steps = stepsByPhase[phase] || 0;
+                  const distMeters = distanceMetersByPhase[phase] || 0;
                   const isDone = isGrandFinaleDone || phase < currentPhase;
                   const isActive = !isGrandFinaleDone && phase === currentPhase;
                   const pct = steps > 0 ? Math.max(6, Math.round((steps / maxPhaseSteps) * 100)) : 0;
@@ -322,7 +490,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
                         <div className="shrink-0 text-right tabular-nums">
                           <span className="font-black text-white">{steps.toLocaleString()}</span>
                           <span className="ml-1.5 text-[10px] font-semibold text-slate-400">
-                            ({formatDistance(steps)})
+                            ({formatMeters(distMeters)})
                           </span>
                         </div>
                       </div>
@@ -345,16 +513,38 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
               </div>
             </div>
 
-            {/* Footer */}
+            {/* Footer with two-step confirmation guard on Reset */}
             <div className="mt-4 flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-              <button
-                type="button"
-                onClick={onReset}
-                className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-400 hover:bg-white/5 hover:text-white transition-colors"
-              >
-                <RotateCcw size={13} />
-                <span>{t.reset}</span>
-              </button>
+              {!confirmingReset ? (
+                <button
+                  type="button"
+                  onClick={() => setConfirmingReset(true)}
+                  className="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-slate-400 hover:bg-white/5 hover:text-white transition-colors"
+                >
+                  <RotateCcw size={13} />
+                  <span>{t.reset}</span>
+                </button>
+              ) : (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onReset();
+                      setConfirmingReset(false);
+                    }}
+                    className="rounded-xl bg-red-500/20 border border-red-400/50 px-2.5 py-1.5 text-xs font-black text-red-200 hover:bg-red-500/30 transition-colors"
+                  >
+                    {t.confirmReset}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingReset(false)}
+                    className="rounded-xl px-2 py-1.5 text-xs font-bold text-slate-400 hover:text-white transition-colors"
+                  >
+                    {t.cancel}
+                  </button>
+                </div>
+              )}
 
               <button
                 type="button"
@@ -372,4 +562,3 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
 };
 
 export default QuestStepCounterModal;
-

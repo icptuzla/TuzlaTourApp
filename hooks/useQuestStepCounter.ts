@@ -1,66 +1,50 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
-import { getDistance } from '../utils/geoUtils.ts';
+import {
+  CadenceGate,
+  DEFAULT_METERS_PER_STEP,
+  DEFAULT_WEIGHT_KG,
+  PhaseNumberMap,
+  QuestPhaseNumber,
+  StepCounterGeoPosition,
+  clampNonNegative,
+  createEmptyPhaseMap,
+  evaluateGpsSegment,
+  getStepBonusXp,
+  getStepMilestoneCount,
+  parsePhaseNumberMap,
+} from '../utils/stepCounterEngine.ts';
 
-export type QuestPhaseNumber = 1 | 2 | 3 | 4;
+export type { QuestPhaseNumber };
+export type PhaseStepsMap = PhaseNumberMap;
+export type PhaseDistanceMap = PhaseNumberMap;
+export type PhaseCaloriesMap = PhaseNumberMap;
 
-export type PhaseStepsMap = Record<QuestPhaseNumber, number>;
-export type PhaseDistanceMap = Record<QuestPhaseNumber, number>;
+export const METERS_PER_STEP = DEFAULT_METERS_PER_STEP;
 
-const STORAGE_STEPS_KEY = 'tuzla_quest_steps_by_phase';
-const STORAGE_ENABLED_KEY = 'tuzla_quest_steps_enabled';
-const STORAGE_DISTANCE_KEY = 'tuzla_quest_distance_meters_by_phase';
-
-const DEFAULT_PHASE_STEPS: PhaseStepsMap = { 1: 0, 2: 0, 3: 0, 4: 0 };
-const DEFAULT_PHASE_DISTANCE: PhaseDistanceMap = { 1: 0, 2: 0, 3: 0, 4: 0 };
-
-// A simple walking estimate, not a medical-grade pedometer.
-export const METERS_PER_STEP = 0.762;
-const MAX_GPS_ACCURACY_METERS = 25;
-const MAX_WALKING_SPEED_MPS = 3.2;
-const MAX_SAMPLE_GAP_MS = 45_000;
-
-interface StepCounterGeoPosition {
-  lat: number;
-  lng: number;
-  accuracy: number;
-  timestamp: number;
-}
+export const STORAGE_STEPS_KEY = 'tuzla_quest_steps_by_phase';
+export const STORAGE_ENABLED_KEY = 'tuzla_quest_steps_enabled';
+export const STORAGE_DISTANCE_KEY = 'tuzla_quest_distance_meters_by_phase';
+export const STORAGE_CALORIES_KEY = 'tuzla_quest_calories_by_phase';
+export const STORAGE_WEIGHT_KEY = 'tuzla_quest_user_weight_kg';
+export const STORAGE_HEIGHT_KEY = 'tuzla_quest_user_height_cm';
+export const STORAGE_10K_MILESTONES_KEY = 'tuzla_quest_10k_milestones_claimed';
+export const STORAGE_STEP_BONUS_XP_KEY = 'tuzla_quest_step_bonus_xp';
 
 interface UseQuestStepCounterOptions {
   currentPhase: QuestPhaseNumber;
   geoPosition: StepCounterGeoPosition | null;
 }
 
-const parsePhaseDistance = (raw: string | null): PhaseDistanceMap => {
-  if (!raw) return { ...DEFAULT_PHASE_DISTANCE };
-  try {
-    const parsed = JSON.parse(raw);
-    return {
-      1: Math.max(0, Number(parsed[1]) || 0),
-      2: Math.max(0, Number(parsed[2]) || 0),
-      3: Math.max(0, Number(parsed[3]) || 0),
-      4: Math.max(0, Number(parsed[4]) || 0),
-    };
-  } catch {
-    return { ...DEFAULT_PHASE_DISTANCE };
-  }
+const parseWeightKg = (raw: string | null): number => {
+  const num = clampNonNegative(raw);
+  return num >= 20 && num <= 300 ? num : DEFAULT_WEIGHT_KG;
 };
 
-const parsePhaseSteps = (raw: string | null): PhaseStepsMap => {
-  if (!raw) return { ...DEFAULT_PHASE_STEPS };
-  try {
-    const parsed = JSON.parse(raw);
-    return {
-      1: Number(parsed[1]) || 0,
-      2: Number(parsed[2]) || 0,
-      3: Number(parsed[3]) || 0,
-      4: Number(parsed[4]) || 0,
-    };
-  } catch {
-    return { ...DEFAULT_PHASE_STEPS };
-  }
+const parseHeightCm = (raw: string | null): number | null => {
+  const num = clampNonNegative(raw);
+  return num >= 100 && num <= 250 ? num : null;
 };
 
 export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepCounterOptions) {
@@ -76,17 +60,49 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
 
   const [stepsByPhase, setStepsByPhase] = useState<PhaseStepsMap>(() => {
     try {
-      return parsePhaseSteps(localStorage.getItem(STORAGE_STEPS_KEY));
+      return parsePhaseNumberMap(localStorage.getItem(STORAGE_STEPS_KEY), true);
     } catch {
-      return { ...DEFAULT_PHASE_STEPS };
+      return createEmptyPhaseMap();
     }
   });
 
   const [distanceMetersByPhase, setDistanceMetersByPhase] = useState<PhaseDistanceMap>(() => {
     try {
-      return parsePhaseDistance(localStorage.getItem(STORAGE_DISTANCE_KEY));
+      return parsePhaseNumberMap(localStorage.getItem(STORAGE_DISTANCE_KEY), false);
     } catch {
-      return { ...DEFAULT_PHASE_DISTANCE };
+      return createEmptyPhaseMap();
+    }
+  });
+
+  const [caloriesByPhase, setCaloriesByPhase] = useState<PhaseCaloriesMap>(() => {
+    try {
+      return parsePhaseNumberMap(localStorage.getItem(STORAGE_CALORIES_KEY), false);
+    } catch {
+      return createEmptyPhaseMap();
+    }
+  });
+
+  const [weightKg, setWeightKgState] = useState<number>(() => {
+    try {
+      return parseWeightKg(localStorage.getItem(STORAGE_WEIGHT_KEY));
+    } catch {
+      return DEFAULT_WEIGHT_KG;
+    }
+  });
+
+  const [heightCm, setHeightCmState] = useState<number | null>(() => {
+    try {
+      return parseHeightCm(localStorage.getItem(STORAGE_HEIGHT_KEY));
+    } catch {
+      return null;
+    }
+  });
+
+  const [claimed10kMilestones, setClaimed10kMilestones] = useState<number>(() => {
+    try {
+      return Math.floor(clampNonNegative(localStorage.getItem(STORAGE_10K_MILESTONES_KEY)));
+    } catch {
+      return 0;
     }
   });
 
@@ -94,8 +110,15 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
   const currentPhaseRef = useRef<QuestPhaseNumber>(currentPhase);
   const lastGeoRef = useRef<StepCounterGeoPosition | null>(null);
   const uncountedMetersRef = useRef(0);
+  const cadenceGateRef = useRef(new CadenceGate());
+  const motionEventsActiveRef = useRef(false);
 
+  // Reset fractional meter carryover when switching quest phases
   useEffect(() => {
+    if (currentPhaseRef.current !== currentPhase) {
+      uncountedMetersRef.current = 0;
+      cadenceGateRef.current.reset();
+    }
     currentPhaseRef.current = currentPhase;
   }, [currentPhase]);
 
@@ -105,23 +128,35 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     let cancelled = false;
     (async () => {
       try {
-        const [enabledPref, stepsPref, distancePref] = await Promise.all([
+        const [
+          enabledPref,
+          stepsPref,
+          distancePref,
+          caloriesPref,
+          weightPref,
+          heightPref,
+          milestonesPref,
+        ] = await Promise.all([
           Preferences.get({ key: STORAGE_ENABLED_KEY }),
           Preferences.get({ key: STORAGE_STEPS_KEY }),
           Preferences.get({ key: STORAGE_DISTANCE_KEY }),
+          Preferences.get({ key: STORAGE_CALORIES_KEY }),
+          Preferences.get({ key: STORAGE_WEIGHT_KEY }),
+          Preferences.get({ key: STORAGE_HEIGHT_KEY }),
+          Preferences.get({ key: STORAGE_10K_MILESTONES_KEY }),
         ]);
         if (cancelled) return;
-        if (enabledPref.value !== null) {
-          setIsEnabled(enabledPref.value === 'true');
-        }
-        if (stepsPref.value !== null) {
-          setStepsByPhase(parsePhaseSteps(stepsPref.value));
-        }
-        if (distancePref.value !== null) {
-          setDistanceMetersByPhase(parsePhaseDistance(distancePref.value));
+        if (enabledPref.value !== null) setIsEnabled(enabledPref.value === 'true');
+        if (stepsPref.value !== null) setStepsByPhase(parsePhaseNumberMap(stepsPref.value, true));
+        if (distancePref.value !== null) setDistanceMetersByPhase(parsePhaseNumberMap(distancePref.value, false));
+        if (caloriesPref.value !== null) setCaloriesByPhase(parsePhaseNumberMap(caloriesPref.value, false));
+        if (weightPref.value !== null) setWeightKgState(parseWeightKg(weightPref.value));
+        if (heightPref.value !== null) setHeightCmState(parseHeightCm(heightPref.value));
+        if (milestonesPref.value !== null) {
+          setClaimed10kMilestones(Math.floor(clampNonNegative(milestonesPref.value)));
         }
       } catch {
-        // Keep the localStorage fallback values.
+        // Keep localStorage fallback values.
       } finally {
         if (!cancelled) setIsHydrated(true);
       }
@@ -131,124 +166,151 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     };
   }, [isNative]);
 
+  const persistValue = useCallback(
+    (key: string, value: string) => {
+      if (!isHydrated) return;
+      try {
+        localStorage.setItem(key, value);
+      } catch {
+        // Storage may be unavailable in restricted browsers.
+      }
+      if (isNative) {
+        Preferences.set({ key, value }).catch(() => {});
+      }
+    },
+    [isHydrated, isNative]
+  );
+
+  useEffect(() => persistValue(STORAGE_ENABLED_KEY, String(isEnabled)), [isEnabled, persistValue]);
+  useEffect(() => persistValue(STORAGE_STEPS_KEY, JSON.stringify(stepsByPhase)), [stepsByPhase, persistValue]);
+  useEffect(
+    () => persistValue(STORAGE_DISTANCE_KEY, JSON.stringify(distanceMetersByPhase)),
+    [distanceMetersByPhase, persistValue]
+  );
+  useEffect(
+    () => persistValue(STORAGE_CALORIES_KEY, JSON.stringify(caloriesByPhase)),
+    [caloriesByPhase, persistValue]
+  );
+  useEffect(() => persistValue(STORAGE_WEIGHT_KEY, String(weightKg)), [weightKg, persistValue]);
+  useEffect(
+    () => persistValue(STORAGE_HEIGHT_KEY, heightCm !== null ? String(heightCm) : ''),
+    [heightCm, persistValue]
+  );
+
+  // Sync 10,000-step XP milestones (+10 XP per 10,000 steps)
+  const totalSteps = stepsByPhase[1] + stepsByPhase[2] + stepsByPhase[3] + stepsByPhase[4];
   useEffect(() => {
     if (!isHydrated) return;
-    try {
-      localStorage.setItem(STORAGE_ENABLED_KEY, String(isEnabled));
-    } catch {
-      // Storage may be unavailable in a restricted browser.
+    const earnedMilestones = getStepMilestoneCount(totalSteps);
+    if (earnedMilestones > claimed10kMilestones) {
+      setClaimed10kMilestones(earnedMilestones);
+      const bonusXp = getStepBonusXp(earnedMilestones);
+      persistValue(STORAGE_10K_MILESTONES_KEY, String(earnedMilestones));
+      persistValue(STORAGE_STEP_BONUS_XP_KEY, String(bonusXp));
+      if (typeof window !== 'undefined') {
+        window.dispatchEvent(new Event('tuzla-step-xp-updated'));
+      }
     }
-    if (isNative) {
-      Preferences.set({ key: STORAGE_ENABLED_KEY, value: String(isEnabled) }).catch(() => {});
-    }
-  }, [isEnabled, isNative, isHydrated]);
+  }, [totalSteps, claimed10kMilestones, isHydrated, persistValue]);
 
+  // Lightweight DeviceMotion cadence gate (strictly a confirmation gate; never increments alone)
   useEffect(() => {
-    if (!isHydrated) return;
-    const serialized = JSON.stringify(stepsByPhase);
-    try {
-      localStorage.setItem(STORAGE_STEPS_KEY, serialized);
-    } catch {
-      // Storage may be unavailable in a restricted browser.
+    if (!isEnabled || typeof window === 'undefined' || !('DeviceMotionEvent' in window)) {
+      motionEventsActiveRef.current = false;
+      cadenceGateRef.current.reset();
+      return;
     }
-    if (isNative) {
-      Preferences.set({ key: STORAGE_STEPS_KEY, value: serialized }).catch(() => {});
-    }
-  }, [stepsByPhase, isNative, isHydrated]);
 
-  useEffect(() => {
-    if (!isHydrated) return;
-    const serialized = JSON.stringify(distanceMetersByPhase);
-    try {
-      localStorage.setItem(STORAGE_DISTANCE_KEY, serialized);
-    } catch {
-      // Storage may be unavailable in a restricted browser.
-    }
-    if (isNative) {
-      Preferences.set({ key: STORAGE_DISTANCE_KEY, value: serialized }).catch(() => {});
-    }
-  }, [distanceMetersByPhase, isNative, isHydrated]);
+    let lastSamplePeak = 0;
+    const handleMotion = (event: DeviceMotionEvent) => {
+      const acc = event.accelerationIncludingGravity || event.acceleration;
+      if (!acc) return;
+      const x = acc.x ?? 0;
+      const y = acc.y ?? 0;
+      const z = acc.z ?? 0;
+      const mag = Math.sqrt(x * x + y * y + z * z);
+      motionEventsActiveRef.current = true;
 
-  const addSteps = useCallback((count: number) => {
-    if (count <= 0) return;
-    const phase = currentPhaseRef.current;
-    setStepsByPhase((prev) => ({
-      ...prev,
-      [phase]: (prev[phase] || 0) + count,
-    }));
+      const now = Date.now();
+      // Peak threshold (~11.4 m/s² with gravity, or ~2.2 m/s² linear)
+      const isGravityIncluded = Boolean(event.accelerationIncludingGravity);
+      const threshold = isGravityIncluded ? 11.4 : 2.2;
+      if (mag > threshold && now - lastSamplePeak >= 250) {
+        lastSamplePeak = now;
+        cadenceGateRef.current.recordPeak(now);
+      }
+    };
+
+    window.addEventListener('devicemotion', handleMotion, { passive: true });
+    return () => {
+      window.removeEventListener('devicemotion', handleMotion);
+      motionEventsActiveRef.current = false;
+    };
+  }, [isEnabled]);
+
+  const setWeightKg = useCallback((kg: number) => {
+    const safe = clampNonNegative(kg);
+    if (safe >= 20 && safe <= 300) {
+      setWeightKgState(Math.round(safe));
+    }
   }, []);
 
-  const processGeoDelta = useCallback((nextPos: StepCounterGeoPosition | null) => {
-    if (!nextPos) {
-      lastGeoRef.current = null;
+  const setHeightCm = useCallback((cm: number | null) => {
+    if (cm === null) {
+      setHeightCmState(null);
       return;
     }
-
-    const timestamp = Number.isFinite(nextPos.timestamp) ? nextPos.timestamp : Date.now();
-    const normalizedPosition = { ...nextPos, timestamp };
-
-    // Poor GPS fixes are common indoors and can create large false jumps.
-    if (
-      !Number.isFinite(nextPos.lat) ||
-      !Number.isFinite(nextPos.lng) ||
-      !Number.isFinite(nextPos.accuracy) ||
-      nextPos.accuracy <= 0 ||
-      nextPos.accuracy > MAX_GPS_ACCURACY_METERS
-    ) {
-      lastGeoRef.current = null;
-      return;
+    const safe = clampNonNegative(cm);
+    if (safe >= 100 && safe <= 250) {
+      setHeightCmState(Math.round(safe));
     }
+  }, []);
 
-    const previous = lastGeoRef.current;
-    lastGeoRef.current = normalizedPosition;
-    if (!previous) return;
+  const processGeoDelta = useCallback(
+    (nextPos: StepCounterGeoPosition | null) => {
+      const cadenceVerified = motionEventsActiveRef.current
+        ? cadenceGateRef.current.isWalkingVerified(Date.now())
+        : null;
 
-    const elapsedMs = timestamp - previous.timestamp;
-    if (elapsedMs <= 0 || elapsedMs > MAX_SAMPLE_GAP_MS) {
-      uncountedMetersRef.current = 0;
-      return;
-    }
+      const result = evaluateGpsSegment(lastGeoRef.current, nextPos, {
+        weightKg,
+        heightCm,
+        cadenceVerified,
+      });
 
-    const distanceMeters = getDistance(
-      previous.lat,
-      previous.lng,
-      normalizedPosition.lat,
-      normalizedPosition.lng
-    );
+      lastGeoRef.current = result.nextPrevious;
+      if (result.shouldResetCarryover) {
+        uncountedMetersRef.current = 0;
+      }
 
-    const speedMps = distanceMeters / (elapsedMs / 1000);
+      if (!result.accepted) return;
 
-    // Ignore GPS drift and movement too fast to be ordinary walking.
-    const noiseThreshold = Math.max(
-      2.5,
-      Math.min(6, (previous.accuracy + normalizedPosition.accuracy) * 0.2)
-    );
+      const phase = currentPhaseRef.current;
 
-    if (distanceMeters < noiseThreshold) return;
-    if (speedMps > MAX_WALKING_SPEED_MPS) {
-      uncountedMetersRef.current = 0;
-      return;
-    }
+      setDistanceMetersByPhase((prev) => ({
+        ...prev,
+        [phase]: clampNonNegative(prev[phase]) + result.distanceMeters,
+      }));
 
-    // Keep accepted walking distance separate from rounded step estimates.
-    const phase = currentPhaseRef.current;
-    setDistanceMetersByPhase((prev) => ({
-      ...prev,
-      [phase]: (prev[phase] || 0) + distanceMeters,
-    }));
+      setCaloriesByPhase((prev) => ({
+        ...prev,
+        [phase]: clampNonNegative(prev[phase]) + result.caloriesKcal,
+      }));
 
-    // Carry fractional distance between GPS updates to avoid rounding every
-    // small segment up or down independently.
-    uncountedMetersRef.current += distanceMeters;
-    const estimatedSteps = Math.floor(uncountedMetersRef.current / METERS_PER_STEP);
-    if (estimatedSteps > 0) {
-      uncountedMetersRef.current -= estimatedSteps * METERS_PER_STEP;
-      addSteps(estimatedSteps);
-    }
-  }, [addSteps]);
+      uncountedMetersRef.current += result.distanceMeters;
+      const estimatedSteps = Math.floor(uncountedMetersRef.current / result.strideMeters);
+      if (estimatedSteps > 0) {
+        uncountedMetersRef.current -= estimatedSteps * result.strideMeters;
+        setStepsByPhase((prev) => ({
+          ...prev,
+          [phase]: Math.floor(clampNonNegative(prev[phase])) + estimatedSteps,
+        }));
+      }
+    },
+    [weightKg, heightCm]
+  );
 
-  // Use the same shared GPS stream as the quest map. No second GPS watcher and
-  // no accelerometer listener are needed for this lightweight estimate.
+  // Consume the single shared geoPosition stream from MapQuestView
   useEffect(() => {
     if (!isEnabled) {
       lastGeoRef.current = geoPosition;
@@ -263,25 +325,35 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
       setIsEnabled(false);
       lastGeoRef.current = geoPosition;
       uncountedMetersRef.current = 0;
+      cadenceGateRef.current.reset();
       return;
     }
-
-    // MapQuestView already owns the shared GPS watcher and requests location
-    // permission. Start from its latest fix so old movement is never counted.
     lastGeoRef.current = geoPosition;
     uncountedMetersRef.current = 0;
+    cadenceGateRef.current.reset();
     setIsEnabled(true);
   }, [isEnabled, geoPosition]);
 
   const resetSteps = useCallback(() => {
-    setStepsByPhase({ ...DEFAULT_PHASE_STEPS });
-    setDistanceMetersByPhase({ ...DEFAULT_PHASE_DISTANCE });
+    setStepsByPhase(createEmptyPhaseMap());
+    setDistanceMetersByPhase(createEmptyPhaseMap());
+    setCaloriesByPhase(createEmptyPhaseMap());
     uncountedMetersRef.current = 0;
+    cadenceGateRef.current.reset();
     lastGeoRef.current = geoPosition;
   }, [geoPosition]);
 
-  const totalSteps =
-    stepsByPhase[1] + stepsByPhase[2] + stepsByPhase[3] + stepsByPhase[4];
+  const totalDistanceMeters =
+    distanceMetersByPhase[1] +
+    distanceMetersByPhase[2] +
+    distanceMetersByPhase[3] +
+    distanceMetersByPhase[4];
+
+  const totalCalories =
+    caloriesByPhase[1] +
+    caloriesByPhase[2] +
+    caloriesByPhase[3] +
+    caloriesByPhase[4];
 
   return {
     isEnabled,
@@ -289,7 +361,15 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     stepsByPhase,
     totalSteps,
     distanceMetersByPhase,
-    totalDistanceMeters: Object.values(distanceMetersByPhase).reduce((sum, meters) => sum + meters, 0),
+    totalDistanceMeters,
+    caloriesByPhase,
+    totalCalories,
+    weightKg,
+    setWeightKg,
+    heightCm,
+    setHeightCm,
+    claimed10kMilestones,
+    stepBonusXp: getStepBonusXp(claimed10kMilestones),
     resetSteps,
   };
 }
