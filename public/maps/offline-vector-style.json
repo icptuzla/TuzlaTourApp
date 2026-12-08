@@ -222,6 +222,14 @@
       "source-layer": "roads",
       "minzoom": 2,
       "maxzoom": 24,
+      "filter": [
+        "!",
+        [
+          "in",
+          ["get", "kind"],
+          ["literal", ["pedestrian", "service", "path"]]
+        ]
+      ],
       "paint": {
         "line-color": "#cec2af",
         "line-width": [
@@ -274,20 +282,48 @@
         ],
         "line-width": [
           "interpolate",
-          [
-            "linear"
-          ],
-          [
-            "zoom"
-          ],
+          ["linear"],
+          ["zoom"],
           3,
-          0.5,
+          [
+            "match",
+            ["get", "kind"],
+            "pedestrian", 0.15,
+            "service", 0.15,
+            "path", 0.1,
+            0.5
+          ],
           10,
-          1.4,
+          [
+            "match",
+            ["get", "kind"],
+            "pedestrian", 0.35,
+            "service", 0.35,
+            "path", 0.25,
+            1.4
+          ],
           14,
-          2.5,
+          [
+            "match",
+            ["get", "kind"],
+            "highway", 4.5,
+            "major_road", 3.5,
+            "pedestrian", 0.8,
+            "service", 0.8,
+            "path", 0.6,
+            2.5
+          ],
           16,
-          4.0
+          [
+            "match",
+            ["get", "kind"],
+            "highway", 6.5,
+            "major_road", 5.0,
+            "pedestrian", 1.25,
+            "service", 1.25,
+            "path", 0.9,
+            4.0
+          ]
         ]
       }
     },

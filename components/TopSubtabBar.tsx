@@ -7,6 +7,7 @@ import {
   History as HistoryIcon,
   Map as MapIcon,
   QrCode,
+  Trophy,
   Utensils,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
@@ -29,7 +30,7 @@ export const CATEGORY_SUBTABS: Record<Exclude<MainCategory, null>, SubTabItem[]>
     },
     {
       path: '/accommodation',
-      label: { en: 'Accommodation', bs: 'Smještaj', de: 'Unterkunft', tr: 'Konaklama' },
+      label: { en: 'Hotels', bs: 'Smještaj', de: 'Unterkunft', tr: 'Konaklama' },
       icon: Bed,
     },
     {
@@ -58,6 +59,11 @@ export const CATEGORY_SUBTABS: Record<Exclude<MainCategory, null>, SubTabItem[]>
       path: '/qr-scan',
       label: { en: 'QR Scan', bs: 'QR Sken', de: 'QR-Scan', tr: 'QR Tarama' },
       icon: QrCode,
+    },
+    {
+      path: '/dashboard',
+      label: { en: 'Dashboard', bs: 'Dashboard', de: 'Dashboard', tr: 'Panel' },
+      icon: Trophy,
     },
   ],
   'tour-info': [

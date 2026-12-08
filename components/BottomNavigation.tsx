@@ -90,7 +90,7 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/80 to-transparent" />
-      <div className="relative mx-auto flex h-16 max-w-md items-center justify-around px-3">
+      <div className="relative mx-auto flex h-[58px] max-w-md items-center justify-around px-3">
         {MAIN_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeCategory === tab.id;
@@ -114,7 +114,8 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                       const SubIcon = subtab.icon;
                       const isSubtabActive = location.pathname === subtab.path
                         || (subtab.path === '/quest' && ['/ar', '/qr-scan'].includes(location.pathname))
-                        || (subtab.path === '/qr-scan' && location.pathname === '/quest');
+                        || (subtab.path === '/qr-scan' && location.pathname === '/quest')
+                        || (subtab.path === '/dashboard' && location.pathname === '/admin');
 
                       return (
                         <motion.button
@@ -134,13 +135,13 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                           }}
                           exit={{ opacity: 0, y: 8, scale: 0.82, transition: { duration: 0.12 } }}
                           onClick={() => handleSubtabClick(subtab.path)}
-                          className={`flex w-max max-w-[min(78vw,18rem)] items-center gap-2 rounded-full border px-3.5 py-2 text-left text-[11px] font-extrabold shadow-[0_5px_16px_rgba(30,64,175,0.12)] backdrop-blur-2xl transition-colors active:scale-95 ${
+                          className={`flex min-h-[50px] w-max max-w-[min(80vw,19rem)] items-center gap-2.5 rounded-full border-2 px-4 py-3 text-left text-xs font-extrabold backdrop-blur-md transition-all active:scale-95 ${
                             isSubtabActive
-                              ? 'border-amber-300/80 bg-white/95 text-blue-950 ring-1 ring-amber-200/70'
-                              : 'border-sky-200/75 bg-white/82 text-slate-700 hover:bg-sky-50/95'
+                              ? 'border-sky-300 bg-white/60 text-blue-950 shadow-[0_0_22px_rgba(56,189,248,0.9),0_6px_18px_rgba(14,116,144,0.25),inset_0_2px_8px_rgba(255,255,255,0.85),inset_0_-3px_8px_rgba(56,189,248,0.28)] ring-2 ring-amber-300/75'
+                              : 'border-sky-300/80 bg-white/45 text-blue-950 shadow-[0_0_16px_rgba(56,189,248,0.68),0_4px_14px_rgba(14,116,144,0.16),inset_0_2px_7px_rgba(255,255,255,0.75),inset_0_-3px_8px_rgba(56,189,248,0.2)] hover:bg-white/55 hover:shadow-[0_0_22px_rgba(56,189,248,0.85)]'
                           }`}
                         >
-                          <SubIcon className={`h-3.5 w-3.5 shrink-0 ${isSubtabActive ? 'text-amber-500' : 'text-sky-700'}`} />
+                          <SubIcon className={`h-4 w-4 shrink-0 ${isSubtabActive ? 'text-amber-500' : 'text-blue-900'}`} />
                           <span className="whitespace-nowrap">{subtab.label[lang] || subtab.label.en}</span>
                         </motion.button>
                       );

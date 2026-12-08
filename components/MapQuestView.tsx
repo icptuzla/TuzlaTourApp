@@ -923,7 +923,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
 
       {/* FLOATING ACTION BUTTONS (ILLUSTRATED MAP, LOCATION, RULES, LAYERS) */}
       <div
-        className="absolute z-30 flex flex-col items-center gap-1.5 transition-all duration-150 left-3"
+        className="absolute z-[65] flex flex-col items-center gap-2 transition-all duration-150 left-3"
         style={{ bottom: 'calc(35% + 0.85rem)' }}
       >
         <button
@@ -994,7 +994,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
       {/* Layer Menu Dropdown */}
       <AnimatePresence>
         {showLayerMenu && (
-          <motion.div initial={{ opacity: 0, y: 10, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.9 }} className="absolute z-30 w-64 p-3 bg-slate-900/95 backdrop-blur-2xl border border-blue-500/30 rounded-2xl shadow-2xl space-y-1.5 transition-all duration-150 left-14" style={{ bottom: 'calc(35% + 0.85rem)' }}>
+          <motion.div initial={{ opacity: 0, y: 10, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.9 }} className="absolute z-[68] w-64 p-3 bg-slate-900/95 backdrop-blur-2xl border border-blue-500/30 rounded-2xl shadow-2xl space-y-1.5 transition-all duration-150 left-16" style={{ bottom: 'calc(35% + 0.85rem)' }}>
             <div className="text-[10px] font-black uppercase tracking-widest text-slate-400 px-2 py-1 border-b border-white/5 flex items-center justify-between"><span>{lang === 'bs' ? 'Sloj Mape' : 'Map Layer'}</span><Layers size={12} className="text-blue-400" /></div>
             {MAP_LAYER_OPTIONS.map((layerOpt) => {
               const isSelected = activeStyle === layerOpt.url;
@@ -1012,7 +1012,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
       {/* Quest Game Rules Dialog */}
       <AnimatePresence>
         {showRules && (
-          <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} className="absolute z-40 max-w-[300px] p-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-amber-500/40 shadow-2xl text-xs text-slate-200 left-14" style={{ bottom: 'calc(35% + 0.85rem)' }}>
+          <motion.div initial={{ opacity: 0, y: 10, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 10, scale: 0.95 }} className="absolute z-[68] max-w-[300px] p-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-amber-500/40 shadow-2xl text-xs text-slate-200 left-16" style={{ bottom: 'calc(35% + 0.85rem)' }}>
             <div className="flex items-center justify-between mb-2 pb-1 border-b border-white/10">
               <span className="font-black text-amber-400 uppercase tracking-wide text-[10px]">{QUEST_GAME_RULES[lang]?.title || QUEST_GAME_RULES.en.title}</span>
               <button onClick={() => setShowRules(false)} className="text-white/60 hover:text-white"><X size={14} /></button>

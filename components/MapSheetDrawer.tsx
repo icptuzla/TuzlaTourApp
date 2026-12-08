@@ -176,7 +176,7 @@ export const MapSheetDrawer: React.FC<MapSheetDrawerProps> = ({
       onDragEnd={handleDragEnd}
       animate={{ height: getDrawerHeight() }}
       transition={{ type: 'spring', damping: 30, stiffness: 340, mass: 0.8 }}
-      className="absolute bottom-0 left-0 right-0 z-[160] mx-auto w-full max-w-2xl bg-slate-950/92 backdrop-blur-2xl border-t border-white/15 rounded-t-[2.2rem] shadow-[0_-12px_45px_rgba(0,0,0,0.65)] flex flex-col overflow-hidden text-white transition-[border-color] duration-300 pointer-events-auto"
+      className="absolute bottom-0 left-0 right-0 z-[60] pb-16 mx-auto w-full max-w-2xl bg-slate-950/92 backdrop-blur-2xl border-t border-white/15 rounded-t-[2.2rem] shadow-[0_-12px_45px_rgba(0,0,0,0.65)] flex flex-col overflow-hidden text-white transition-[border-color] duration-300 pointer-events-auto"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       {/* ── DRAG HANDLE & TOP BAR ── */}

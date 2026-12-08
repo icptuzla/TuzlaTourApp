@@ -182,7 +182,12 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
   );
 
   useEffect(() => persistValue(STORAGE_ENABLED_KEY, String(isEnabled)), [isEnabled, persistValue]);
-  useEffect(() => persistValue(STORAGE_STEPS_KEY, JSON.stringify(stepsByPhase)), [stepsByPhase, persistValue]);
+  useEffect(() => {
+    persistValue(STORAGE_STEPS_KEY, JSON.stringify(stepsByPhase));
+    if (isHydrated && typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('tuzla-steps-updated'));
+    }
+  }, [stepsByPhase, isHydrated, persistValue]);
   useEffect(
     () => persistValue(STORAGE_DISTANCE_KEY, JSON.stringify(distanceMetersByPhase)),
     [distanceMetersByPhase, persistValue]

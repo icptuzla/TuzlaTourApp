@@ -676,7 +676,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
             <h2 className="text-[28px] font-black text-blue-900 tracking-tight uppercase font-quicksand">
               {t.communityTitle}
             </h2>
-            <div className="w-20 h-2 bg-blue-600 rounded-full mt-2" />
+            <div className="w-18 h-2 bg-blue-600 rounded-full mt-2" />
           </div>
 
           <div className="flex flex-col items-center gap-8">
@@ -690,11 +690,11 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] uppercase font-bold px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Bluesky</span>
               </a>
               <a href="https://facebook.com/profile.php?id=61589883383077" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-slate-100 text-slate-400 hover:text-[#4267B2] hover:bg-[#4267B2]/10 transition-colors relative group">
-                <Facebook className="w-6 h-6" />
+                <Facebook className="w-5 h-5" />
                 <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] uppercase font-bold px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">Facebook</span>
               </a>
               <a href="https://www.linkedin.com/in/aiso-tuzla-ab356a34b/?isSelfProfile=true" target="_blank" rel="noopener noreferrer" className="p-4 rounded-full bg-slate-100 text-slate-400 hover:text-[#0077b5] hover:bg-[#0077b5]/10 transition-colors relative group">
-                <Linkedin className="w-6 h-6" />
+                <Linkedin className="w-5 h-5" />
                 <span className="absolute -top-10 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-[10px] uppercase font-bold px-3 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">LinkedIn</span>
               </a>
               <button onClick={handleShare} className="p-4 rounded-full bg-slate-100 text-slate-400 hover:text-amber-500 hover:bg-amber-50 transition-colors relative group cursor-pointer">

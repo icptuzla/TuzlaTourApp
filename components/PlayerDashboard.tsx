@@ -22,12 +22,15 @@ import {
   Trash2,
   X,
   Zap,
+  Footprints,
+  Activity,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Preferences } from '@capacitor/preferences';
 
 import { supabase } from '../lib/supabaseClient';
 import { ensurePlayerSession } from '../lib/playerSession';
+import { parsePhaseNumberMap, STEPS_PER_XP_MILESTONE } from '../utils/stepCounterEngine';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
 import { Language } from '../types';
 import { useGlobalApp } from '../contexts/GlobalAppContext';
@@ -352,6 +355,27 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
     }
   });
 
+  const [stepStats, setStepStats] = useState<{
+    totalSteps: number;
+    totalDistanceMeters: number;
+    totalCalories: number;
+    isEnabled: boolean;
+  }>(() => {
+    try {
+      const stepsMap = parsePhaseNumberMap(localStorage.getItem('tuzla_quest_steps_by_phase'), true);
+      const distMap = parsePhaseNumberMap(localStorage.getItem('tuzla_quest_distance_meters_by_phase'), false);
+      const calMap = parsePhaseNumberMap(localStorage.getItem('tuzla_quest_calories_by_phase'), false);
+      return {
+        totalSteps: stepsMap[1] + stepsMap[2] + stepsMap[3] + stepsMap[4],
+        totalDistanceMeters: distMap[1] + distMap[2] + distMap[3] + distMap[4],
+        totalCalories: calMap[1] + calMap[2] + calMap[3] + calMap[4],
+        isEnabled: localStorage.getItem('tuzla_quest_steps_enabled') === 'true',
+      };
+    } catch {
+      return { totalSteps: 0, totalDistanceMeters: 0, totalCalories: 0, isEnabled: false };
+    }
+  });
+
   useEffect(() => {
     const syncStepXp = async () => {
       try {
@@ -362,13 +386,39 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
           const { value } = await Preferences.get({ key: 'tuzla_quest_step_bonus_xp' });
           setStepBonusXp(Math.max(0, Number(value) || 0));
         }
+
+        const localSteps = localStorage.getItem('tuzla_quest_steps_by_phase');
+        const localDist = localStorage.getItem('tuzla_quest_distance_meters_by_phase');
+        const localCal = localStorage.getItem('tuzla_quest_calories_by_phase');
+        const localEnabled = localStorage.getItem('tuzla_quest_steps_enabled');
+
+        const [stepsRaw, distRaw, calRaw, enabledRaw] = await Promise.all([
+          localSteps !== null ? Promise.resolve({ value: localSteps }) : Preferences.get({ key: 'tuzla_quest_steps_by_phase' }),
+          localDist !== null ? Promise.resolve({ value: localDist }) : Preferences.get({ key: 'tuzla_quest_distance_meters_by_phase' }),
+          localCal !== null ? Promise.resolve({ value: localCal }) : Preferences.get({ key: 'tuzla_quest_calories_by_phase' }),
+          localEnabled !== null ? Promise.resolve({ value: localEnabled }) : Preferences.get({ key: 'tuzla_quest_steps_enabled' }),
+        ]);
+
+        const stepsMap = parsePhaseNumberMap(stepsRaw.value, true);
+        const distMap = parsePhaseNumberMap(distRaw.value, false);
+        const calMap = parsePhaseNumberMap(calRaw.value, false);
+        setStepStats({
+          totalSteps: stepsMap[1] + stepsMap[2] + stepsMap[3] + stepsMap[4],
+          totalDistanceMeters: distMap[1] + distMap[2] + distMap[3] + distMap[4],
+          totalCalories: calMap[1] + calMap[2] + calMap[3] + calMap[4],
+          isEnabled: enabledRaw.value === 'true',
+        });
       } catch {
         // Ignore storage errors
       }
     };
     syncStepXp();
     window.addEventListener('tuzla-step-xp-updated', syncStepXp);
-    return () => window.removeEventListener('tuzla-step-xp-updated', syncStepXp);
+    window.addEventListener('tuzla-steps-updated', syncStepXp);
+    return () => {
+      window.removeEventListener('tuzla-step-xp-updated', syncStepXp);
+      window.removeEventListener('tuzla-steps-updated', syncStepXp);
+    };
   }, []);
 
   const [activeRewardHtml, setActiveRewardHtml] = useState<{ url: string; title: string } | null>(null);
@@ -862,6 +912,77 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 {data?.quests_completed || ledger.length}
                 <span className="text-xs font-normal text-slate-400">/12</span>
               </p>
+            </div>
+          </div>
+
+          {/* Connected Step Counter & Activity Summary */}
+          <div className="mt-3 rounded-xl border border-sky-200/80 bg-gradient-to-r from-sky-50/80 via-white to-blue-50/80 p-3.5 shadow-2xs">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="flex items-center gap-2">
+                <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-sky-100 text-sky-700 border border-sky-200">
+                  <Footprints size={14} />
+                </div>
+                <span className="text-xs font-black uppercase tracking-wide text-blue-950">
+                  {lang === 'bs' ? 'Brojač koraka' : lang === 'de' ? 'Schrittzähler' : lang === 'tr' ? 'Adım Sayar' : 'Step Counter'}
+                </span>
+                <span className={`rounded-full px-2 py-0.5 text-[9px] font-black uppercase ${
+                  stepStats.isEnabled ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'
+                }`}>
+                  {stepStats.isEnabled ? (lang === 'bs' ? 'Uključen' : 'ON') : (lang === 'bs' ? 'Isključen' : 'OFF')}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/quest')}
+                className="text-[11px] font-black text-blue-700 hover:text-blue-900 underline underline-offset-2"
+              >
+                {lang === 'bs' ? 'Otvori' : 'Open'}
+              </button>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-lg bg-white/90 border border-slate-100 p-2">
+                <div className="text-sm sm:text-base font-black text-blue-950 tabular-nums">
+                  {stepStats.totalSteps.toLocaleString()}
+                </div>
+                <div className="text-[10px] font-bold text-slate-500">
+                  {lang === 'bs' ? 'Koraci' : 'Steps'}
+                </div>
+              </div>
+              <div className="rounded-lg bg-white/90 border border-slate-100 p-2">
+                <div className="text-sm sm:text-base font-black text-blue-950 tabular-nums flex items-center justify-center gap-1">
+                  <Activity size={12} className="text-sky-600" />
+                  {stepStats.totalDistanceMeters >= 1000
+                    ? `${(stepStats.totalDistanceMeters / 1000).toFixed(2)} km`
+                    : `${Math.round(stepStats.totalDistanceMeters)} m`}
+                </div>
+                <div className="text-[10px] font-bold text-slate-500">
+                  {lang === 'bs' ? 'Udaljenost' : 'Distance'}
+                </div>
+              </div>
+              <div className="rounded-lg bg-white/90 border border-slate-100 p-2">
+                <div className="text-sm sm:text-base font-black text-blue-950 tabular-nums">
+                  {Math.round(stepStats.totalCalories)} kcal
+                </div>
+                <div className="text-[10px] font-bold text-slate-500">
+                  {lang === 'bs' ? 'Kalorije' : 'Calories'}
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-2.5 flex items-center justify-between text-[10px] font-bold text-slate-500">
+              <span>
+                {(stepStats.totalSteps % STEPS_PER_XP_MILESTONE).toLocaleString()} / {STEPS_PER_XP_MILESTONE.toLocaleString()} (+10 XP)
+              </span>
+              <span className="text-amber-600 font-black">+{stepBonusXp} XP</span>
+            </div>
+            <div className="mt-1 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-sky-500 to-amber-400 transition-all duration-300"
+                style={{
+                  width: `${Math.min(100, Math.round(((stepStats.totalSteps % STEPS_PER_XP_MILESTONE) / STEPS_PER_XP_MILESTONE) * 100))}%`,
+                }}
+              />
             </div>
           </div>
 
