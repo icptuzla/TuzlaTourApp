@@ -27,7 +27,7 @@ const OfflineIndicator: React.FC<{ lang: string }> = ({ lang }) => {
           exit={{ y: -50, opacity: 0 }}
           className="fixed top-[92px] left-0 right-0 z-[70] flex justify-center px-4 pointer-events-none"
         >
-          <div className="bg-amber-500/90 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-amber-400/50">
+          <div className="bg-amber-500/50 backdrop-blur-md text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 border border-amber-400/50">
             <WifiOff size={16} className="animate-pulse" />
             <span className="text-xs font-bold tracking-wide uppercase">
               {lang === 'bs' ? 'Trenutno ste offline' : 'You are currently offline'}

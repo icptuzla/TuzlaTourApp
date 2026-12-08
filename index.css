@@ -451,3 +451,12 @@ body {
         opacity: 1;
     }
 }
+
+/* MapLibre User Location Marker Override (Red) */
+.maplibregl-user-location-dot,
+.maplibregl-user-location-dot::before {
+  background-color: #dc2626 !important;
+}
+.maplibregl-user-location-accuracy-circle {
+  background-color: rgba(220, 38, 38, 0.2) !important;
+}

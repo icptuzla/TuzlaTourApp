@@ -681,8 +681,8 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         const el = document.createElement('div');
         el.className = 'user-gps-marker';
         el.innerHTML = `<div class="relative flex h-9 w-9 items-center justify-center" aria-label="Your location">
-        <div class="absolute h-9 w-9 rounded-full bg-red-500/25 animate-ping"></d  iv>
-      <div style="position:relative;width:20px;height:20px;border-radius:50%;background:#EF4444;border:3px solid #FFFFFF;box-shadow:0 0 0 3px #102D55,0 0 16px rgba(239,68,68,.85);display:flex;align-items:center;justify-content:center;">
+        <div class="absolute h-9 w-9 rounded-full bg-red-500/25 animate-ping"></div>
+      <div style="position:relative;width:20px;height:20px;border-radius:50%;background:#dc2626;border:3px solid #FFFFFF;box-shadow:0 0 0 3px rgba(220,38,38,0.28),0 0 16px rgba(220,38,38,0.85);display:flex;align-items:center;justify-content:center;">
         <div style="width:5px;height:5px;background:#FFFFFF;border-radius:50%;"></div>  
         </div>
       </div>`;

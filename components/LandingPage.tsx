@@ -197,7 +197,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
               onVideoStart?.();
               try {
                 sessionStorage.setItem('tuzla_hero_video_played', 'true');
-              } catch {}
+              } catch { }
             }
           })
           .catch((err) => {
@@ -263,7 +263,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
     onVideoEnd?.();
     try {
       sessionStorage.setItem('tuzla_hero_video_played', 'true');
-    } catch {}
+    } catch { }
   };
 
   const handleReplay = (e?: React.MouseEvent) => {
@@ -719,11 +719,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 <span>AISO Tuzla</span>
               </a>
             </div>
-            <img
-              src="/assets/Gallery/ilovebos.webp"
-              alt="Ilovebos"
-              className="w-22 h-14 object-contain pointer-events-none group-hover:scale-110 transition-transform"
-            />
+
           </div>
         </section>
       </div>
