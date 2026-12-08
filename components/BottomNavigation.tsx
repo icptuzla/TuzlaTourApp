@@ -1,129 +1,182 @@
-import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Language } from '../types';
-import { BookOpen, Gamepad2, Info } from 'lucide-react';
-import { getCategoryFromPath, MainCategory } from './TopSubtabBar';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useLocation, useNavigate } from 'react-router-dom';
+import type { Language } from '../types';
+import {
+  BookOpen,
+  Gamepad2,
+  Info,
+} from 'lucide-react';
+import { CATEGORY_SUBTABS, getCategoryFromPath, type MainCategory } from './TopSubtabBar';
 
 interface MainTabConfig {
-    id: Exclude<MainCategory, null>;
-    defaultPath: string;
-    label: Record<Language, string>;
-    icon: React.ComponentType<{ className?: string }>;
+  id: Exclude<MainCategory, null>;
+  defaultPath: string;
+  label: Record<Language, string>;
+  icon: React.ComponentType<{ className?: string }>;
 }
 
 const MAIN_TABS: MainTabConfig[] = [
-    {
-        id: 'city-guide',
-        defaultPath: '/city-guide',
-        label: {
-            en: 'City Guide',
-            bs: 'Gradski Vodič',
-            de: 'Stadtführer',
-            tr: 'Şehir Rehberi',
-        },
-        icon: BookOpen,
-    },
-    {
-        id: 'tuzla-quest',
-        defaultPath: '/map',
-        label: {
-            en: 'Tuzla Quest',
-            bs: 'Tuzla Quest',
-            de: 'Tuzla Quest',
-            tr: 'Tuzla Quest',
-        },
-        icon: Gamepad2,
-    },
-    {
-        id: 'tour-info',
-        defaultPath: '/task-manager',
-        label: {
-            en: 'Tour Info',
-            bs: 'Tour Info',
-            de: 'Tour-Info',
-            tr: 'Tur Bilgisi',
-        },
-        icon: Info,
-    },
+  {
+    id: 'city-guide',
+    defaultPath: '/city-guide',
+    label: { en: 'City Guide', bs: 'Gradski Vodič', de: 'Stadtführer', tr: 'Şehir Rehberi' },
+    icon: BookOpen,
+  },
+  {
+    id: 'tuzla-quest',
+    defaultPath: '/map',
+    label: { en: 'Tuzla Quest', bs: 'Tuzla Quest', de: 'Tuzla Quest', tr: 'Tuzla Quest' },
+    icon: Gamepad2,
+  },
+  {
+    id: 'tour-info',
+    defaultPath: '/transportation',
+    label: { en: 'Tour Info', bs: 'Tour Info', de: 'Tour-Info', tr: 'Tur Bilgisi' },
+    icon: Info,
+  },
 ];
 
 interface BottomNavigationProps {
-    lang: Language;
+  lang: Language;
+  onOpenScanner: () => void;
 }
 
-const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang }) => {
-    const navigate = useNavigate();
-    const location = useLocation();
-    const activeCategory = getCategoryFromPath(location.pathname);
+const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner }) => {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const navRef = useRef<HTMLElement>(null);
+  const [openCategory, setOpenCategory] = useState<Exclude<MainCategory, null> | null>(null);
+  const activeCategory = getCategoryFromPath(location.pathname);
 
-    const handleTabClick = (tab: MainTabConfig) => {
-        if (activeCategory === tab.id) {
-            if (location.pathname !== tab.defaultPath) {
-                navigate(tab.defaultPath);
-            }
-        } else {
-            navigate(tab.defaultPath);
-        }
+  useEffect(() => {
+    if (!openCategory) return;
+
+    const handleOutsidePointer = (event: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setOpenCategory(null);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setOpenCategory(null);
     };
 
-    return (
-        <nav
-            aria-label="Bottom Navigation"
-            className="fixed bottom-0 left-0 right-0 z-[85] bg-gradient-to-r from-sky-50/95 via-blue-50/90 to-sky-100/95 backdrop-blur-xl border-t border-sky-300/70 shadow-[0_-8px_30px_rgba(56,189,248,0.22)] overflow-hidden"
-            style={{
-                paddingBottom: 'env(safe-area-inset-bottom, 0px)',
-            }}
-        >
-            {/* Light Blue Glossy Glass Highlight & Sheen */}
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-sky-300/90 to-transparent shadow-[0_0_10px_#38bdf8]" />
-            <div className="pointer-events-none absolute -top-12 left-1/4 w-40 h-20 bg-sky-300/20 blur-2xl rounded-full" />
-            <div className="pointer-events-none absolute -bottom-10 right-1/4 w-48 h-20 bg-blue-400/15 blur-2xl rounded-full" />
+    document.addEventListener('pointerdown', handleOutsidePointer);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('pointerdown', handleOutsidePointer);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, [openCategory]);
 
-            <div className="relative max-w-md mx-auto h-16 px-4 flex items-center justify-around">
-                {MAIN_TABS.map((tab) => {
-                    const Icon = tab.icon;
-                    const isActive = activeCategory === tab.id;
-                    const labelText = tab.label[lang] || tab.label.en;
+  useEffect(() => {
+    setOpenCategory(null);
+  }, [location.pathname]);
 
-                    return (
-                        <button
-                            key={tab.id}
-                            onClick={() => handleTabClick(tab)}
-                            className={`relative flex flex-col items-center justify-center flex-1 h-full py-1 transition-all duration-200 group active:scale-95 select-none focus:outline-none`}
+  const handleSubtabClick = (path: string) => {
+    setOpenCategory(null);
+    if (path === '/qr-scan') {
+      onOpenScanner();
+      return;
+    }
+    navigate(path);
+  };
+
+  return (
+    <nav
+      ref={navRef}
+      aria-label="Main navigation"
+      className="fixed bottom-0 left-0 right-0 z-[85] overflow-visible border-t border-sky-200/70 bg-gradient-to-r from-white/90 via-sky-50/88 to-blue-50/90 shadow-[0_-8px_28px_rgba(59,130,246,0.13)] backdrop-blur-2xl"
+      style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
+    >
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/80 to-transparent" />
+      <div className="relative mx-auto flex h-16 max-w-md items-center justify-around px-3">
+        {MAIN_TABS.map((tab) => {
+          const Icon = tab.icon;
+          const isActive = activeCategory === tab.id;
+          const isOpen = openCategory === tab.id;
+          const subtabs = CATEGORY_SUBTABS[tab.id];
+
+          return (
+            <div key={tab.id} className="relative flex h-full flex-1 items-center justify-center">
+              <AnimatePresence>
+                {isOpen && (
+                  <motion.div
+                    key={tab.id}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="absolute bottom-[calc(100%+0.55rem)] left-1/2 z-[90] flex w-max -translate-x-1/2 flex-col-reverse items-center gap-1.5"
+                    role="group"
+                    aria-label={tab.label[lang] || tab.label.en}
+                  >
+                    {subtabs.map((subtab, index) => {
+                      const SubIcon = subtab.icon;
+                      const isSubtabActive = location.pathname === subtab.path
+                        || (subtab.path === '/quest' && ['/ar', '/qr-scan'].includes(location.pathname))
+                        || (subtab.path === '/qr-scan' && location.pathname === '/quest');
+
+                      return (
+                        <motion.button
+                          key={subtab.path}
+                          type="button"
+                          initial={{ opacity: 0, y: 14, scale: 0.72 }}
+                          animate={{
+                            opacity: 1,
+                            y: 0,
+                            scale: 1,
+                            transition: {
+                              delay: index * 0.075,
+                              type: 'spring',
+                              stiffness: 520,
+                              damping: 23,
+                            },
+                          }}
+                          exit={{ opacity: 0, y: 8, scale: 0.82, transition: { duration: 0.12 } }}
+                          onClick={() => handleSubtabClick(subtab.path)}
+                          className={`flex w-max max-w-[min(78vw,18rem)] items-center gap-2 rounded-full border px-3.5 py-2 text-left text-[11px] font-extrabold shadow-[0_5px_16px_rgba(30,64,175,0.12)] backdrop-blur-2xl transition-colors active:scale-95 ${
+                            isSubtabActive
+                              ? 'border-amber-300/80 bg-white/95 text-blue-950 ring-1 ring-amber-200/70'
+                              : 'border-sky-200/75 bg-white/82 text-slate-700 hover:bg-sky-50/95'
+                          }`}
                         >
-                            {/* Active Indicator Pill */}
-                            <div className="relative flex items-center justify-center w-14 h-8 rounded-full transition-colors duration-200">
-                                {isActive && (
-                                    <motion.div
-                                        layoutId="activeBottomTabPill"
-                                        className="absolute inset-0 bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 rounded-full shadow-md shadow-blue-900/35 border border-sky-300/30"
-                                        transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                                    />
-                                )}
-                                <Icon
-                                    className={`relative z-10 w-5 h-5 transition-transform duration-200 ${isActive
-                                            ? 'text-amber-400 scale-110'
-                                            : 'text-slate-600 group-hover:text-blue-900 group-hover:scale-105'
-                                        }`}
-                                />
-                            </div>
+                          <SubIcon className={`h-3.5 w-3.5 shrink-0 ${isSubtabActive ? 'text-amber-500' : 'text-sky-700'}`} />
+                          <span className="whitespace-nowrap">{subtab.label[lang] || subtab.label.en}</span>
+                        </motion.button>
+                      );
+                    })}
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
-                            {/* Label */}
-                            <span
-                                className={`text-[11px] tracking-tight transition-all duration-200 mt-0.5 ${isActive
-                                        ? 'font-black text-blue-950 scale-105 drop-shadow-xs'
-                                        : 'font-extrabold text-slate-600 group-hover:text-slate-900'
-                                    }`}
-                            >
-                                {labelText}
-                            </span>
-                        </button>
-                    );
-                })}
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                aria-haspopup="true"
+                onClick={() => setOpenCategory((current) => current === tab.id ? null : tab.id)}
+                className="group flex h-full w-full select-none flex-col items-center justify-center gap-0.5 py-1 outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+              >
+                <span className={`relative flex h-8 w-14 items-center justify-center rounded-full border transition-all duration-200 ${
+                  isActive || isOpen
+                    ? 'border-sky-200/70 bg-gradient-to-r from-blue-700 to-blue-800 shadow-md shadow-blue-900/20'
+                    : 'border-transparent bg-white/35 group-hover:bg-white/75'
+                }`}>
+                  <Icon className={`relative z-10 h-5 w-5 transition-transform duration-200 group-hover:scale-105 ${
+                    isActive || isOpen ? 'text-amber-300' : 'text-slate-600'
+                  }`} />
+                </span>
+                <span className={`text-[10px] tracking-tight ${
+                  isActive || isOpen ? 'font-black text-blue-950' : 'font-bold text-slate-600'
+                }`}>
+                  {tab.label[lang] || tab.label.en}
+                </span>
+              </button>
             </div>
-        </nav>
-    );
+          );
+        })}
+      </div>
+    </nav>
+  );
 };
 
 export default React.memo(BottomNavigation);

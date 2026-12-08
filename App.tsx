@@ -9,7 +9,6 @@ const queryClient = new QueryClient();
 import { Analytics } from "@vercel/analytics/react"
 import CookieConsentBanner from './components/CookieConsentBanner';
 import BottomNavigation from './components/BottomNavigation';
-import TopSubtabBar from './components/TopSubtabBar';
 import LandingPage from './components/LandingPage';
 import LanguageSelector from './components/LanguageSelector';
 import FullScreenImageViewer from './components/FullScreenImageViewer';
@@ -315,7 +314,6 @@ const AppContent: React.FC = () => {
             minHeight: 'calc(100dvh - 58px - env(safe-area-inset-top, 0px))',
           }}
         >
-          <TopSubtabBar lang={lang} />
           <main
             className="flex-1 overflow-y-auto overflow-x-hidden overscroll-y-contain flex flex-col w-full min-w-0"
             style={{
@@ -356,6 +354,7 @@ const AppContent: React.FC = () => {
                       navigationTarget={navigationTarget}
                       onClearNavigation={() => setNavigationTarget(null)}
                       initialOpenScanner={autoOpenScanner}
+                      onScannerRequestHandled={() => setAutoOpenScanner(false)}
                     />
                   } />
                   <Route path="/qr-scan" element={<Navigate to="/quest" replace />} />
@@ -392,7 +391,13 @@ const AppContent: React.FC = () => {
         </div>
       </div>
 
-      <BottomNavigation lang={lang} />
+      <BottomNavigation
+        lang={lang}
+        onOpenScanner={() => {
+          setAutoOpenScanner(true);
+          if (location.pathname !== '/quest') navigate('/quest');
+        }}
+      />
 
       {/* Floating Global Audio Control Bar */}
       {currentNarration && (
