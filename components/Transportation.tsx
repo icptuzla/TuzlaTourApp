@@ -54,8 +54,12 @@ interface TouristBusLine {
   route: string;
   startPoint: string;
   endPoint: string;
-  frequency: string;
-  operatingHours: string;
+  scheduleHours: {
+    workday: string;
+    weekend: string;
+  };
+  workdayFrequencyMinutes?: number;
+  weekendFrequencyMinutes?: number;
   priceNotice: string;
   description: {
     en: string;
@@ -72,9 +76,7 @@ interface TouristBusLine {
 export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInItinerary }) => {
   const [activeSection, setActiveSection] = useState<TransportSection>('bus');
   const [selectedBusLine, setSelectedBusLine] = useState<string>('Ka');
-  const [scheduleType, setScheduleType] = useState<'workday' | 'weekend'>('workday');
   const [savedTrainTimes, setSavedTrainTimes] = useState<string[]>([]);
-  const [savedBusTimes, setSavedBusTimes] = useState<string[]>([]);
 
   const saveToItinerary = async (name: string, address: string, time?: string) => {
     try {
@@ -255,8 +257,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       route: 'Siporeks – Ekonomska – Tenis (Panonika) – B. Malta – Mejdan – Pivara – Siporeks',
       startPoint: 'Siporeks (Zapad)',
       endPoint: 'Kružna linija',
-      frequency: '~30 min (Radni dan & Subota) • 60 min (Nedjelja)',
-      operatingHours: 'Workdays 06:00–21:00 every 30 min • Weekends 07:00–20:00 every hour',
+      scheduleHours: { workday: '06:00–21:00h', weekend: '06:00–23:00h' },
+      workdayFrequencyMinutes: 30,
+      weekendFrequencyMinutes: 60,
 
       priceNotice: '1.50 KM (BAM gotovina u busu)',
       description: {
@@ -283,9 +286,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
         '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'
       ],
       weekendDepartures: [
-        '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
-        '13:00', '14:00', '15:00', '16:00', '17:00', '18:00',
-        '19:00', '20:00'
+        '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
+        '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
+        '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'
       ]
     },
     {
@@ -300,8 +303,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       route: 'Siporeks – Pivara – Mejdan – MUP – B. Malta – Tenis – Ekonomska – Siporeks',
       startPoint: 'Siporeks (Zapad)',
       endPoint: 'Kružna linija',
-      frequency: '~30 min (Radni dan & Subota) • 60 min (Nedjelja)',
-      operatingHours: 'Workdays 06:00–21:00 every 30 min • Weekends 07:00–20:00 every hour',
+      scheduleHours: { workday: '06:00–21:00h', weekend: '06:00–23:00h' },
+      workdayFrequencyMinutes: 30,
+      weekendFrequencyMinutes: 60,
       priceNotice: '1.50 KM (BAM gotovina u busu)',
       description: {
         en: 'Tuzla core circular artery running counter-clockwise. Provides fast direct transit from Mejdan arena, southern boulevard, and east commercial zone into downtown.',
@@ -327,9 +331,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
         '18:00', '18:30', '19:00', '19:30', '20:00', '20:30', '21:00'
       ],
       weekendDepartures: [
-        '07:00', '08:00', '09:00', '10:00', '11:00', '12:00',
-        '13:00', '14:00', '15:00', '16:00', '17:00', '18:00',
-        '19:00', '20:00'
+        '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
+        '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
+        '18:00', '19:00', '20:00', '21:00', '22:00', '23:00'
       ]
     },
     {
@@ -344,8 +348,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       route: 'Solina – Skojevska – Ekonomska škola – Centar – Paša Bunar – Siporeks',
       startPoint: 'Solina (Sjever)',
       endPoint: 'Siporeks (Zapad)',
-      frequency: '~20–30 min',
-      operatingHours: '05:30–22:30 every 30 min (last bus 22:15)',
+      scheduleHours: { workday: '05:30–21:00h', weekend: '05:30–21:00h' },
+      workdayFrequencyMinutes: 30,
+      weekendFrequencyMinutes: 60,
       priceNotice: '1.50 KM (BAM gotovina u busu)',
       description: {
         en: 'High-frequency city mainline linking northern Solina residential valley directly through Skojevska to central schools and the western commercial zone.',
@@ -366,12 +371,13 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
         '08:30', '09:00', '09:30', '10:00', '10:30', '11:00',
         '11:30', '12:00', '12:30', '13:00', '13:30', '14:00',
         '14:30', '15:00', '15:30', '16:00', '16:30', '17:00',
-        '17:30', '18:00', '18:30', '19:00', '20:00', '21:00', '22:15'
+        '17:30', '18:00', '18:30', '19:00', '19:30', '20:00',
+        '20:30', '21:00'
       ],
       weekendDepartures: [
-        '06:00', '07:00', '08:00', '09:00', '10:00', '11:00',
-        '12:00', '13:00', '14:00', '15:00', '16:00', '17:00',
-        '18:00', '19:00', '20:00', '21:00'
+        '05:30', '06:30', '07:30', '08:30', '09:30', '10:30',
+        '11:30', '12:30', '13:30', '14:30', '15:30', '16:30',
+        '17:30', '18:30', '19:30', '20:30'
       ]
     },
     {
@@ -386,8 +392,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       route: 'Tuzla (AS Istok) – Brčanska Malta – Slavinovići – Donje Dubrave (Aerodrom ~800m) – Kalesija',
       startPoint: 'Tuzla AS Istok',
       endPoint: 'Kalesija AS',
-      frequency: '~60–75 min',
-      operatingHours: '05:55 – 18:55',
+      scheduleHours: { workday: '05:55–18:55h', weekend: '06:45–18:55h' },
       priceNotice: '2.50 – 5.50 KM (Ovisno o zoni, BAM gotovina)',
       description: {
         en: 'Regional line connecting East Bus Station to Kalesija via Dubrave stop, located ~800m (10 min easy walk) from Tuzla Airport passenger terminal.',
@@ -422,8 +427,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       route: 'Aerodrom Tuzla (Terminal Dubrave) – Dubrave Gornje – Brčanska Malta – Tuzla AS Istok',
       startPoint: 'Aerodrom Tuzla (TZL)',
       endPoint: 'Tuzla AS Istok',
-      frequency: '~Svaka 1.5 – 2h (Usklađeno s letovima)',
-      operatingHours: '07:00 – 22:30 (Dnevno)',
+      scheduleHours: { workday: '07:00–22:30h', weekend: '07:00–22:30h' },
       priceNotice: '2.50 – 5.50 KM (~€2.80, BAM gotovina)',
       description: {
         en: 'Direct express bus stopping directly in front of Tuzla Airport passenger terminal building. Fully synchronized with flight arrival schedules.',
@@ -725,6 +729,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       timetableHeader: ' Timetable & Departures',
       workdays: 'Workday & Saturday',
       sunday: 'Sunday & Holidays',
+      weekdaySchedule: 'Weekdays',
+      weekendSchedule: 'Weekends',
+      frequencyEvery: (minutes: number) => `Every ${minutes} min`,
       departuresCount: 'scheduled departures daily',
       cashNotice: 'Driver accepts Cash BAM (KM) only upon boarding. Please have exact change.',
       openGipsWeb: 'View on GIPS Portal',
@@ -781,6 +788,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       timetableHeader: 'Zvanični red vožnje i polasci',
       workdays: 'Radni dan i Subota',
       sunday: 'Nedjelja i Praznici',
+      weekdaySchedule: 'Radnim danima',
+      weekendSchedule: 'Vikendom',
+      frequencyEvery: (minutes: number) => `Svakih ${minutes} min`,
       departuresCount: 'redovnih polazaka dnevno',
       cashNotice: 'Karta se kupuje kod vozača isključivo u gotovini (KM). Pripremite tačan iznos.',
       openGipsWeb: 'Otvori na GIPS portalu',
@@ -837,6 +847,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       timetableHeader: 'Offizieller Fahrplan & Abfahrten',
       workdays: 'Werktag & Samstag',
       sunday: 'Sonntag & Feiertage',
+      weekdaySchedule: 'Wochentags',
+      weekendSchedule: 'Am Wochenende',
+      frequencyEvery: (minutes: number) => `Alle ${minutes} Min.`,
       departuresCount: 'geplante Abfahrten täglich',
       cashNotice: 'Fahrkarten werden beim Fahrer ausschließlich in bar (BAM) bezahlt.',
       openGipsWeb: 'Auf GIPS-Portal ansehen',
@@ -893,6 +906,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       timetableHeader: 'Resmi Hareket Saatleri',
       workdays: 'Hafta İçi ve Cumartesi',
       sunday: 'Pazar ve Tatil Günleri',
+      weekdaySchedule: 'Hafta içi',
+      weekendSchedule: 'Hafta sonu',
+      frequencyEvery: (minutes: number) => `${minutes} dakikada bir`,
       departuresCount: 'günlük tarifeli sefer',
       cashNotice: 'Biletler otobüse binerken şoförden sadece nakit KM ile alınır.',
       openGipsWeb: 'GIPS Sitesinde Aç',
@@ -937,7 +953,6 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
 
   const currentT = t[lang] || t.en;
   const currentLine = TOURIST_BUS_LINES.find((l) => l.lineNumber === selectedBusLine) || TOURIST_BUS_LINES[0];
-  const activeDepartures = scheduleType === 'workday' ? currentLine.workdayDepartures : currentLine.weekendDepartures;
 
   return (
     <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-6 pb-36 space-y-6">
@@ -1168,7 +1183,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                   </p>
                 </div>
 
-                {/* Badges */}
+                {/* Fare */}
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-center">
                     <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
@@ -1178,15 +1193,53 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                       {currentLine.priceNotice.split('(')[0]}
                     </div>
                   </div>
-                  <div className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-center max-w-xs">
-                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
-                      {lang === 'bs' ? 'Radno vrijeme' : 'Hours'}
-                    </div>
-                    <div className="text-xs sm:text-sm font-black text-slate-900">
-                      {currentLine.operatingHours}
-                    </div>
-                  </div>
                 </div>
+              </div>
+
+              {/* WEEKDAY AND WEEKEND DEPARTURES */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  {
+                    label: currentT.weekdaySchedule,
+                    hours: currentLine.scheduleHours.workday,
+                    departures: currentLine.workdayDepartures,
+                    frequency: currentLine.workdayFrequencyMinutes,
+                  },
+                  {
+                    label: currentT.weekendSchedule,
+                    hours: currentLine.scheduleHours.weekend,
+                    departures: currentLine.weekendDepartures,
+                    frequency: currentLine.weekendFrequencyMinutes,
+                  },
+                ].map((schedule) => (
+                  <section
+                    key={schedule.label}
+                    className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-50 via-white to-sky-50 p-4 shadow-[inset_0_0_18px_rgba(37,99,235,0.12)]"
+                    aria-label={`${schedule.label}, ${schedule.hours}`}
+                  >
+                    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h4 className="text-sm font-black text-blue-950">{schedule.label}</h4>
+                        <p className="text-xs font-bold text-blue-700">{schedule.hours}</p>
+                      </div>
+                      {schedule.frequency && (
+                        <span className="rounded-full border border-blue-200 bg-white/90 px-2.5 py-1 text-[11px] font-black text-blue-800">
+                          {currentT.frequencyEvery(schedule.frequency)}
+                        </span>
+                      )}
+                    </div>
+                    <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-1.5">
+                      {schedule.departures.map((time) => (
+                        <span
+                          key={time}
+                          className="rounded-lg border border-blue-100 bg-white/90 px-1.5 py-1 text-center font-mono text-xs font-bold text-slate-800"
+                        >
+                          {time}
+                        </span>
+                      ))}
+                    </div>
+                  </section>
+                ))}
               </div>
 
               {/* ROUTE TIMELINE / STOPS */}

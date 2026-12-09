@@ -86,11 +86,11 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
     <nav
       ref={navRef}
       aria-label="Main navigation"
-      className="fixed bottom-0 left-0 right-0 z-[85] overflow-visible border-t border-sky-200/70 bg-gradient-to-r from-white/90 via-sky-50/88 to-blue-50/90 shadow-[0_-8px_28px_rgba(59,130,246,0.13),inset_0_2px_14px_rgba(56,189,248,0.35)] backdrop-blur-2xl"
+      className="fixed bottom-0 left-0 right-0 z-[85] overflow-visible border-t border-sky-200/70 bg-gradient-to-r from-white/90 via-sky-50/88 to-blue-50/90 shadow-[0_-8px_28px_rgba(59,130,246,0.13),inset_0_2px_18px_rgba(37,99,235,0.42)] backdrop-blur-2xl"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/80 to-transparent" />
-      <div className="relative mx-auto flex h-[55px] max-w-md items-center justify-around px-3">
+      <div className="relative mx-auto flex h-[39px] max-w-md items-center justify-around px-3">
         {MAIN_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeCategory === tab.id;
@@ -133,13 +133,13 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                           }}
                           exit={{ opacity: 0, y: 6, transition: { duration: 0.1, ease: 'easeIn' } }}
                           onClick={() => handleSubtabClick(subtab.path)}
-                          className={`flex min-h-[60px] w-max max-w-[min(80vw,19rem)] items-center gap-2.5 rounded-full border-2 bg-white/80 px-4 py-3.5 text-left text-xs backdrop-blur-md transition-colors duration-150 shadow-[0_0_12px_rgba(56,189,248,0.5),0_4px_10px_rgba(15,23,42,0.12)] ${
+                          className={`flex min-h-[90px] w-max max-w-[min(90vw,28.5rem)] items-center gap-3.5 rounded-full border-2 bg-white/85 px-6 py-5 text-left text-sm backdrop-blur-md transition-colors duration-150 shadow-[inset_0_0_16px_rgba(37,99,235,0.2),0_6px_15px_rgba(15,23,42,0.14)] ${
                             isSubtabActive
                               ? 'border-amber-500 font-extrabold text-amber-700'
                               : 'border-sky-400/80 font-bold text-blue-950'
                           }`}
                         >
-                          <SubIcon className={`h-4 w-4 shrink-0 ${isSubtabActive ? 'text-amber-600' : 'text-blue-900'}`} />
+                          <SubIcon className={`h-6 w-6 shrink-0 ${isSubtabActive ? 'text-amber-600' : 'text-blue-900'}`} />
                           <span className="whitespace-nowrap">{subtab.label[lang] || subtab.label.en}</span>
                         </motion.button>
                       );
@@ -153,14 +153,14 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                 aria-expanded={isOpen}
                 aria-haspopup="true"
                 onClick={() => setOpenCategory((current) => current === tab.id ? null : tab.id)}
-                className="group flex h-full w-full select-none flex-col items-center justify-center gap-0.5 py-1 outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
+                className="group flex h-full w-full select-none flex-col items-center justify-center gap-0.5 outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
               >
-                <span className={`relative flex h-8 w-14 items-center justify-center rounded-full border transition-all duration-200 ${
+                <span className={`relative flex h-6 w-12 items-center justify-center rounded-full border transition-all duration-200 ${
                   isActive || isOpen
                     ? 'border-sky-200/70 bg-gradient-to-r from-blue-700 to-blue-800 shadow-md shadow-blue-900/20'
                     : 'border-transparent bg-white/35 group-hover:bg-white/75'
                 }`}>
-                  <Icon className={`relative z-10 h-5 w-5 transition-transform duration-200 group-hover:scale-105 ${
+                  <Icon className={`relative z-10 h-4 w-4 transition-transform duration-200 group-hover:scale-105 ${
                     isActive || isOpen ? 'text-amber-300' : 'text-slate-600'
                   }`} />
                 </span>
