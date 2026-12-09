@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { Preferences } from '@capacitor/preferences';
+import { supabase } from '../lib/supabaseClient.ts';
+import { ensurePlayerSession } from '../lib/playerSession.ts';
 import {
   CadenceGate,
   DEFAULT_METERS_PER_STEP,
@@ -359,6 +361,50 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     caloriesByPhase[2] +
     caloriesByPhase[3] +
     caloriesByPhase[4];
+
+  // Sync step stats to Supabase (quest_step_stats) when online
+  useEffect(() => {
+    if (!isHydrated || totalSteps === 0) return;
+    if (typeof navigator !== 'undefined' && !navigator.onLine) return;
+
+    const timer = setTimeout(async () => {
+      try {
+        const session = await ensurePlayerSession();
+        if (!session?.user?.id) return;
+        await (supabase as any).from('quest_step_stats').upsert(
+          {
+            user_id: session.user.id,
+            steps_by_phase: stepsByPhase,
+            distance_meters_by_phase: distanceMetersByPhase,
+            calories_by_phase: caloriesByPhase,
+            total_steps: totalSteps,
+            total_distance_meters: totalDistanceMeters,
+            total_calories: totalCalories,
+            bonus_xp: getStepBonusXp(claimed10kMilestones),
+            weight_kg: weightKg,
+            height_cm: heightCm,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'user_id' }
+        );
+      } catch {
+        // Offline or table not yet provisioned; local storage remains source of truth
+      }
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, [
+    isHydrated,
+    stepsByPhase,
+    distanceMetersByPhase,
+    caloriesByPhase,
+    totalSteps,
+    totalDistanceMeters,
+    totalCalories,
+    claimed10kMilestones,
+    weightKg,
+    heightCm,
+  ]);
 
   return {
     isEnabled,

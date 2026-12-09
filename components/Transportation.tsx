@@ -256,7 +256,8 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       startPoint: 'Siporeks (Zapad)',
       endPoint: 'Kružna linija',
       frequency: '~30 min (Radni dan & Subota) • 60 min (Nedjelja)',
-      operatingHours: '06:00 – 21:00',
+      operatingHours: 'Workdays 06:00–21:00 every 30 min • Weekends 07:00–20:00 every hour',
+
       priceNotice: '1.50 KM (BAM gotovina u busu)',
       description: {
         en: 'Tuzla core circular artery running clockwise. Connects western hotels, historical core, economy school, Pannonica park, and eastern shopping malls.',
@@ -300,7 +301,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       startPoint: 'Siporeks (Zapad)',
       endPoint: 'Kružna linija',
       frequency: '~30 min (Radni dan & Subota) • 60 min (Nedjelja)',
-      operatingHours: '06:00 – 21:00',
+      operatingHours: 'Workdays 06:00–21:00 every 30 min • Weekends 07:00–20:00 every hour',
       priceNotice: '1.50 KM (BAM gotovina u busu)',
       description: {
         en: 'Tuzla core circular artery running counter-clockwise. Provides fast direct transit from Mejdan arena, southern boulevard, and east commercial zone into downtown.',
@@ -344,7 +345,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
       startPoint: 'Solina (Sjever)',
       endPoint: 'Siporeks (Zapad)',
       frequency: '~20–30 min',
-      operatingHours: '05:30 – 22:30',
+      operatingHours: '05:30–22:30 every 30 min (last bus 22:15)',
       priceNotice: '1.50 KM (BAM gotovina u busu)',
       description: {
         en: 'High-frequency city mainline linking northern Solina residential valley directly through Skojevska to central schools and the western commercial zone.',
@@ -962,7 +963,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
         <button type="button"
           onClick={() => setActiveSection('bus')}
           className={`flex items-center justify-center gap-2 p-3 sm:p-4 rounded-2xl border-2 font-black text-xs sm:text-sm transition-all shadow-sm ${activeSection === 'bus'
-            ? 'bg-gradient-to-r from-sky-200 via-sky-400 to-blue-400 border-sky-400 text-white shadow-blue-500/35 shadow-md ring-2 ring-sky-300/60'
+            ? 'bg-gradient-to-r from-sky-400 via-sky-600 to-blue-400 border-sky-600 text-white shadow-blue-600/35 shadow-md ring-2 ring-sky-300/60'
             : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50'
             }`}
         >
@@ -1118,7 +1119,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                       <span className={`text-xl font-black ${isSelected ? 'text-blue-700' : 'text-slate-800'}`}>
                         {line.lineNumber}
                       </span>
-                      <span className="text-[10px] font-bold text-slate-500 mt-0.5 truncate max-w-full">
+                      <span className="text-[11px] font-bold text-slate-700 mt-0.5 truncate max-w-full">
                         {line.badge[lang] || line.badge.en}
                       </span>
                       {onPlanInItinerary && (
@@ -1159,10 +1160,10 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                   <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 text-xs font-black uppercase tracking-wider">
                     <span>{currentLine.badge[lang] || currentLine.badge.en}</span>
                   </div>
-                  <h3 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
-                    Linija {currentLine.lineNumber}: {currentLine.route}
+                  <h3 className="text-2xl sm:text-3xl font-black text-slate-950 tracking-tight">
+                    {lang === 'bs' ? 'Linija' : 'Line'} {currentLine.lineNumber}: {currentLine.route}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+                  <p className="text-sm sm:text-base font-semibold text-slate-800 max-w-3xl leading-relaxed">
                     {currentLine.description[lang] || currentLine.description.en}
                   </p>
                 </div>
@@ -1170,18 +1171,18 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                 {/* Badges */}
                 <div className="flex flex-wrap items-center gap-2">
                   <div className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-center">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
                       {lang === 'bs' ? 'Cijena' : 'Fare'}
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-emerald-700">
+                    <div className="text-xs sm:text-sm font-black text-emerald-800">
                       {currentLine.priceNotice.split('(')[0]}
                     </div>
                   </div>
-                  <div className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-center">
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                  <div className="px-3.5 py-2 rounded-2xl bg-slate-100 border border-slate-200 text-center max-w-xs">
+                    <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700">
                       {lang === 'bs' ? 'Radno vrijeme' : 'Hours'}
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-slate-800">
+                    <div className="text-xs sm:text-sm font-black text-slate-900">
                       {currentLine.operatingHours}
                     </div>
                   </div>
@@ -1209,7 +1210,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                           {stop.name}
                         </div>
                         {stop.description && (
-                          <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
+                          <p className="text-xs font-semibold text-slate-700 leading-tight mt-0.5">
                             {stop.description[lang] || stop.description.en}
                           </p>
                         )}
@@ -1219,72 +1220,9 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                 </div>
               </div>
 
-              {/* INTERACTIVE TIMETABLE GRID */}
-              <div className="pt-4 border-t border-slate-100 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="space-y-0.5">
-                    <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-blue-600" />
-                      <span>{currentT.timetableHeader}</span>
-                    </h4>
-                    <p className="text-xs text-slate-500">
-                      {activeDepartures.length} {currentT.departuresCount}
-                    </p>
-                  </div>
-
-                  {/* Day Switcher */}
-                  <div className="flex items-center gap-1.5 p-1 bg-slate-100 rounded-2xl w-fit">
-                    <button
-                      type="button"
-                      onClick={() => setScheduleType('workday')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all ${scheduleType === 'workday'
-                        ? 'bg-white text-blue-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                    >
-                      {currentT.workdays}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setScheduleType('weekend')}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all ${scheduleType === 'weekend'
-                        ? 'bg-white text-blue-900 shadow-sm'
-                        : 'text-slate-600 hover:text-slate-900'
-                        }`}
-                    >
-                      {currentT.sunday}
-                    </button>
-                  </div>
-                </div>
-
-                {/* Departure pills matrix */}
-                <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
-                  {activeDepartures.map((time, idx) => {
-                    const busKey = `${currentLine.lineNumber}_${scheduleType}_${time}`;
-                    const isSaved = savedBusTimes.includes(busKey);
-                    return (
-                      <button
-                        key={time + idx}
-                        type="button"
-                        onClick={async () => {
-                          const title = `Bus ${currentLine.lineNumber} (${time})`;
-                          await saveToItinerary(title, currentLine.route, time);
-                          setSavedBusTimes((prev) => (prev.includes(busKey) ? prev : [...prev, busKey]));
-                        }}
-                        title={lang === 'bs' ? 'Dodaj u planer (obavijest 5 min ranije)' : 'Add to itinerary (5 min early alert)'}
-                        className={`p-2.5 rounded-xl border text-center font-mono font-bold text-xs sm:text-sm transition-colors cursor-pointer ${isSaved
-                            ? 'bg-emerald-50 border-emerald-500 text-emerald-800 shadow-xs'
-                            : 'bg-slate-100/80 border-slate-200 text-slate-800 hover:bg-blue-50 hover:text-blue-700 hover:border-blue-300'
-                          }`}
-                      >
-                        {time}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Cash notice & Official Web link */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 text-xs">
+              {/* Cash notice & Official GIPS Web link */}
+              <div className="pt-4 border-t border-slate-100">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2 text-amber-800 bg-amber-50 border border-amber-200 px-3.5 py-2 rounded-xl">
                     <AlertCircle className="w-4 h-4 text-amber-600 shrink-0" />
                     <span>{currentT.cashNotice}</span>
@@ -1413,8 +1351,8 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                         }}
                         title={lang === 'bs' ? 'Dodaj u planer (obavijest 5 min ranije)' : 'Add to itinerary (5 min early alert)'}
                         className={`p-3 rounded-2xl border-2 text-center font-mono font-black text-xs sm:text-sm shadow-sm transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer ${isSaved
-                            ? 'bg-emerald-50 border-emerald-500 text-emerald-800 scale-[1.03]'
-                            : 'bg-white/90 border-amber-200 text-slate-900 hover:border-amber-400 hover:bg-amber-100/60 active:scale-95'
+                          ? 'bg-emerald-50 border-emerald-500 text-emerald-800 scale-[1.03]'
+                          : 'bg-white/90 border-amber-200 text-slate-900 hover:border-amber-400 hover:bg-amber-100/60 active:scale-95'
                           }`}
                       >
                         <span>{time}</span>
@@ -1573,7 +1511,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 font-bold hover:underline"
                 >
-                  <span>Rezervacija na Buskarta.ba</span>
+                  <span>{lang === 'bs' ? 'Rezervacija na Buskarta.ba' : lang === 'de' ? 'Buchen auf Buskarta.ba' : lang === 'tr' ? "Buskarta.ba'dan Rezervasyon" : 'Book on Buskarta.ba'}</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -1623,7 +1561,7 @@ export const Transportation: React.FC<TransportationProps> = ({ lang, onPlanInIt
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 text-xs font-black transition-all"
                       >
-                        <span>Rezerviši</span>
+                        <span>{lang === 'bs' ? 'Rezerviši' : lang === 'de' ? 'Reservieren' : lang === 'tr' ? 'Rezervasyon' : 'Reserve'}</span>
                         <ExternalLink className="w-3 h-3" />
                       </a>
                     </div>

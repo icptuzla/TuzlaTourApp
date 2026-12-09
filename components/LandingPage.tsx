@@ -452,7 +452,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
                 <button
                   type="button"
                   onClick={handleReplay}
-                  className="absolute bottom-4 right-4 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-950/80 hover:bg-slate-900 text-white backdrop-blur-md border border-white/20 shadow-xl active:scale-95 transition-all cursor-pointer"
+                  className="absolute bottom-20 sm:bottom-24 left-4 z-30 flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-950/80 hover:bg-slate-900 text-white backdrop-blur-md border border-white/20 shadow-xl active:scale-95 transition-all cursor-pointer"
                   title="Watch video again"
                   aria-label="Watch video again"
                 >
@@ -545,7 +545,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ lang, onNavigate, onVideoStar
             <button
               type="button"
               onClick={() => cardsSectionRef.current?.scrollIntoView({ behavior: 'smooth' })}
-              className="absolute bottom-5 left-4 z-30 md:hidden flex items-center gap-1.5 text-white pointer-events-auto bg-black/40 hover:bg-black/60 backdrop-blur-xs px-2.5 py-1.5 rounded-full border border-white/20 active:scale-95 transition-all drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] cursor-pointer"
+              className="absolute bottom-20 sm:bottom-24 right-4 z-30 md:hidden flex items-center gap-1.5 text-white pointer-events-auto bg-black/40 hover:bg-black/60 backdrop-blur-xs px-2.5 py-1.5 rounded-full border border-white/20 active:scale-95 transition-all drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)] cursor-pointer"
               title="Scroll to explore"
               aria-label="Scroll to explore"
             >

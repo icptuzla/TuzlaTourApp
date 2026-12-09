@@ -226,8 +226,18 @@
         "!",
         [
           "in",
-          ["get", "kind"],
-          ["literal", ["pedestrian", "service", "path"]]
+          [
+            "get",
+            "kind"
+          ],
+          [
+            "literal",
+            [
+              "pedestrian",
+              "service",
+              "path"
+            ]
+          ]
         ]
       ],
       "paint": {
@@ -282,46 +292,78 @@
         ],
         "line-width": [
           "interpolate",
-          ["linear"],
-          ["zoom"],
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
           3,
           [
             "match",
-            ["get", "kind"],
-            "pedestrian", 0.15,
-            "service", 0.15,
-            "path", 0.1,
+            [
+              "get",
+              "kind"
+            ],
+            "pedestrian",
+            0.15,
+            "service",
+            0.15,
+            "path",
+            0.1,
             0.5
           ],
           10,
           [
             "match",
-            ["get", "kind"],
-            "pedestrian", 0.35,
-            "service", 0.35,
-            "path", 0.25,
+            [
+              "get",
+              "kind"
+            ],
+            "pedestrian",
+            0.35,
+            "service",
+            0.35,
+            "path",
+            0.25,
             1.4
           ],
           14,
           [
             "match",
-            ["get", "kind"],
-            "highway", 4.5,
-            "major_road", 3.5,
-            "pedestrian", 0.8,
-            "service", 0.8,
-            "path", 0.6,
+            [
+              "get",
+              "kind"
+            ],
+            "highway",
+            4.5,
+            "major_road",
+            3.5,
+            "pedestrian",
+            0.8,
+            "service",
+            0.8,
+            "path",
+            0.6,
             2.5
           ],
           16,
           [
             "match",
-            ["get", "kind"],
-            "highway", 6.5,
-            "major_road", 5.0,
-            "pedestrian", 1.25,
-            "service", 1.25,
-            "path", 0.9,
+            [
+              "get",
+              "kind"
+            ],
+            "highway",
+            6.5,
+            "major_road",
+            5.0,
+            "pedestrian",
+            1.25,
+            "service",
+            1.25,
+            "path",
+            0.9,
             4.0
           ]
         ]
@@ -371,7 +413,7 @@
             "get",
             "height"
           ],
-          12
+          13
         ],
         "fill-extrusion-base": [
           "coalesce",
@@ -385,7 +427,7 @@
           ],
           0
         ],
-        "fill-extrusion-opacity": 0.8,
+        "fill-extrusion-opacity": 0.75,
         "fill-extrusion-vertical-gradient": true
       }
     },
@@ -398,29 +440,65 @@
       "maxzoom": 24,
       "filter": [
         "all",
-        ["has", "name"],
-        ["!=", ["get", "name"], ""]
+        [
+          "has",
+          "name"
+        ],
+        [
+          "!=",
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ]
       ],
       "layout": {
         "symbol-placement": "line",
-        "text-field": ["coalesce", ["get", "name:bs"], ["get", "name"], ""],
-        "text-font": ["Noto Sans Regular"],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:bs"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
         "text-size": [
           "interpolate",
-          ["linear"],
-          ["zoom"],
-          12, 10,
-          14, 11.5,
-          16, 13
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          12,
+          10,
+          14,
+          11.5,
+          16,
+          13
         ],
         "text-rotation-alignment": "map",
         "text-pitch-alignment": "viewport",
         "symbol-sort-key": [
           "match",
-          ["get", "kind"],
-          "highway", 1,
-          "major_road", 2,
-          "minor_road", 3,
+          [
+            "get",
+            "kind"
+          ],
+          "highway",
+          1,
+          "major_road",
+          2,
+          "minor_road",
+          3,
           4
         ]
       },
@@ -439,20 +517,49 @@
       "maxzoom": 16,
       "filter": [
         "in",
-        ["get", "kind"],
-        ["literal", ["city", "town"]]
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "city",
+            "town"
+          ]
+        ]
       ],
       "layout": {
         "symbol-placement": "point",
-        "text-field": ["coalesce", ["get", "name:bs"], ["get", "name"], ""],
-        "text-font": ["Noto Sans Medium"],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:bs"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Medium"
+        ],
         "text-size": [
           "interpolate",
-          ["linear"],
-          ["zoom"],
-          6, 11,
-          10, 14,
-          14, 17
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          11,
+          10,
+          14,
+          14,
+          17
         ],
         "text-optional": true
       },
@@ -471,20 +578,52 @@
       "maxzoom": 20,
       "filter": [
         "in",
-        ["get", "kind"],
-        ["literal", ["village", "suburb", "neighbourhood", "quarter", "hamlet"]]
+        [
+          "get",
+          "kind"
+        ],
+        [
+          "literal",
+          [
+            "village",
+            "suburb",
+            "neighbourhood",
+            "quarter",
+            "hamlet"
+          ]
+        ]
       ],
       "layout": {
         "symbol-placement": "point",
-        "text-field": ["coalesce", ["get", "name:bs"], ["get", "name"], ""],
-        "text-font": ["Noto Sans Regular"],
+        "text-field": [
+          "coalesce",
+          [
+            "get",
+            "name:bs"
+          ],
+          [
+            "get",
+            "name"
+          ],
+          ""
+        ],
+        "text-font": [
+          "Noto Sans Regular"
+        ],
         "text-size": [
           "interpolate",
-          ["linear"],
-          ["zoom"],
-          11, 10.5,
-          14, 12.5,
-          16, 14
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          11,
+          10.5,
+          14,
+          12.5,
+          16,
+          14
         ],
         "text-optional": true
       },

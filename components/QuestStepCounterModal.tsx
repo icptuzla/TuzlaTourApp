@@ -218,6 +218,16 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
 }) => {
   const [confirmingReset, setConfirmingReset] = useState(false);
   const [showBiometrics, setShowBiometrics] = useState(false);
+  const [weightDraft, setWeightDraft] = useState(String(weightKg));
+  const [heightDraft, setHeightDraft] = useState(heightCm !== null ? String(heightCm) : '');
+
+  useEffect(() => {
+    setWeightDraft(String(weightKg));
+  }, [weightKg]);
+
+  useEffect(() => {
+    setHeightDraft(heightCm !== null ? String(heightCm) : '');
+  }, [heightCm]);
 
   // Escape key dismissal
   useEffect(() => {
@@ -318,25 +328,60 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
                   <label className="block">
                     <span className="text-[10px] font-bold text-slate-400">{t.weightLabel}</span>
                     <input
-                      type="number"
-                      min={20}
-                      max={300}
-                      value={weightKg}
-                      onChange={(e) => onChangeWeightKg(Number(e.target.value))}
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
+                      value={weightDraft}
+                      onChange={(e) => {
+                        const raw = e.target.value.replace(/[^0-9]/g, '');
+                        setWeightDraft(raw);
+                        const num = Number(raw);
+                        if (raw && num >= 20 && num <= 300) {
+                          onChangeWeightKg(num);
+                        }
+                      }}
+                      onBlur={() => {
+                        const num = Number(weightDraft);
+                        if (num >= 20 && num <= 300) {
+                          onChangeWeightKg(num);
+                        } else {
+                          setWeightDraft(String(weightKg));
+                        }
+                      }}
                       className="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-white focus:border-amber-400 focus:outline-none"
                     />
                   </label>
                   <label className="block">
                     <span className="text-[10px] font-bold text-slate-400">{t.heightLabel}</span>
                     <input
-                      type="number"
-                      min={100}
-                      max={250}
+                      type="text"
+                      inputMode="numeric"
+                      pattern="[0-9]*"
                       placeholder={t.autoStride}
-                      value={heightCm ?? ''}
+                      value={heightDraft}
                       onChange={(e) => {
-                        const val = e.target.value.trim();
-                        onChangeHeightCm(val ? Number(val) : null);
+                        const raw = e.target.value.replace(/[^0-9]/g, '');
+                        setHeightDraft(raw);
+                        if (!raw) {
+                          onChangeHeightCm(null);
+                          return;
+                        }
+                        const num = Number(raw);
+                        if (num >= 100 && num <= 250) {
+                          onChangeHeightCm(num);
+                        }
+                      }}
+                      onBlur={() => {
+                        if (!heightDraft.trim()) {
+                          onChangeHeightCm(null);
+                          return;
+                        }
+                        const num = Number(heightDraft);
+                        if (num >= 100 && num <= 250) {
+                          onChangeHeightCm(num);
+                        } else {
+                          setHeightDraft(heightCm !== null ? String(heightCm) : '');
+                        }
                       }}
                       className="mt-1 w-full rounded-xl border border-white/15 bg-slate-900 px-2.5 py-1.5 text-xs font-bold text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
                     />

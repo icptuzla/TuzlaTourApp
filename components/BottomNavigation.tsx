@@ -121,27 +121,25 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                         <motion.button
                           key={subtab.path}
                           type="button"
-                          initial={{ opacity: 0, y: 14, scale: 0.72 }}
+                          initial={{ opacity: 0, y: 8 }}
                           animate={{
                             opacity: 1,
                             y: 0,
-                            scale: 1,
                             transition: {
-                              delay: index * 0.075,
-                              type: 'spring',
-                              stiffness: 520,
-                              damping: 23,
+                              delay: index * 0.03,
+                              duration: 0.16,
+                              ease: 'easeOut',
                             },
                           }}
-                          exit={{ opacity: 0, y: 8, scale: 0.82, transition: { duration: 0.12 } }}
+                          exit={{ opacity: 0, y: 6, transition: { duration: 0.1, ease: 'easeIn' } }}
                           onClick={() => handleSubtabClick(subtab.path)}
-                          className={`flex min-h-[50px] w-max max-w-[min(80vw,19rem)] items-center gap-2.5 rounded-full border-2 px-4 py-3 text-left text-xs font-extrabold backdrop-blur-md transition-all active:scale-95 ${
+                          className={`flex min-h-[50px] w-max max-w-[min(80vw,19rem)] items-center gap-2.5 rounded-full border-2 bg-white/70 px-4 py-3 text-left text-xs backdrop-blur-md transition-colors duration-150 shadow-[0_0_12px_rgba(56,189,248,0.5),0_4px_10px_rgba(15,23,42,0.12)] ${
                             isSubtabActive
-                              ? 'border-sky-300 bg-white/60 text-blue-950 shadow-[0_0_22px_rgba(56,189,248,0.9),0_6px_18px_rgba(14,116,144,0.25),inset_0_2px_8px_rgba(255,255,255,0.85),inset_0_-3px_8px_rgba(56,189,248,0.28)] ring-2 ring-amber-300/75'
-                              : 'border-sky-300/80 bg-white/45 text-blue-950 shadow-[0_0_16px_rgba(56,189,248,0.68),0_4px_14px_rgba(14,116,144,0.16),inset_0_2px_7px_rgba(255,255,255,0.75),inset_0_-3px_8px_rgba(56,189,248,0.2)] hover:bg-white/55 hover:shadow-[0_0_22px_rgba(56,189,248,0.85)]'
+                              ? 'border-amber-500 font-extrabold text-amber-700'
+                              : 'border-sky-400/80 font-bold text-blue-950'
                           }`}
                         >
-                          <SubIcon className={`h-4 w-4 shrink-0 ${isSubtabActive ? 'text-amber-500' : 'text-blue-900'}`} />
+                          <SubIcon className={`h-4 w-4 shrink-0 ${isSubtabActive ? 'text-amber-600' : 'text-blue-900'}`} />
                           <span className="whitespace-nowrap">{subtab.label[lang] || subtab.label.en}</span>
                         </motion.button>
                       );

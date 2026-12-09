@@ -81,7 +81,7 @@
             "get",
             "height"
           ],
-          15
+          14
         ],
         "fill-extrusion-base": [
           "coalesce",
@@ -91,7 +91,7 @@
           ],
           0
         ],
-        "fill-extrusion-opacity": 0.85,
+        "fill-extrusion-opacity": 0.80,
         "fill-extrusion-vertical-gradient": true
       }
     },
