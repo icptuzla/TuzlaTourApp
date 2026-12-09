@@ -8,8 +8,8 @@ import {
   computeSegmentCaloriesKcal,
   computeStrideMeters,
   evaluateGpsSegment,
+  getPhase10kMilestonesCount,
   getStepBonusXp,
-  getStepMilestoneCount,
   getWalkingMet,
   parsePhaseNumberMap,
 } from '../utils/stepCounterEngine.ts';
@@ -145,9 +145,8 @@ test('clamps corrupted storage hydration values and computes 10k-step XP milesto
   const parsed = parsePhaseNumberMap('{"1":-10,"2":123.7,"3":"oops","4":50}', true);
   assert.deepEqual(parsed, { 1: 0, 2: 123, 3: 0, 4: 50 });
 
-  assert.equal(getStepMilestoneCount(9999), 0);
-  assert.equal(getStepMilestoneCount(10000), 1);
-  assert.equal(getStepMilestoneCount(25400), 2);
-  assert.equal(getStepBonusXp(2), 20);
+  assert.equal(getPhase10kMilestonesCount({ 1: 9999, 2: 5000, 3: 0, 4: 0 }), 0);
+  assert.equal(getPhase10kMilestonesCount({ 1: 10000, 2: 12500, 3: 4000, 4: 0 }), 2);
+  assert.equal(getStepBonusXp(2), 200);
 });
 

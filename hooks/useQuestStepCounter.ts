@@ -13,8 +13,8 @@ import {
   clampNonNegative,
   createEmptyPhaseMap,
   evaluateGpsSegment,
+  getPhase10kMilestonesCount,
   getStepBonusXp,
-  getStepMilestoneCount,
   parsePhaseNumberMap,
 } from '../utils/stepCounterEngine.ts';
 
@@ -204,11 +204,11 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
     [heightCm, persistValue]
   );
 
-  // Sync 10,000-step XP milestones (+10 XP per 10,000 steps)
+  // Sync 10,000-step-per-phase XP milestones (+100 XP per phase reaching 10,000 steps)
   const totalSteps = stepsByPhase[1] + stepsByPhase[2] + stepsByPhase[3] + stepsByPhase[4];
   useEffect(() => {
     if (!isHydrated) return;
-    const earnedMilestones = getStepMilestoneCount(totalSteps);
+    const earnedMilestones = getPhase10kMilestonesCount(stepsByPhase);
     if (earnedMilestones > claimed10kMilestones) {
       setClaimed10kMilestones(earnedMilestones);
       const bonusXp = getStepBonusXp(earnedMilestones);
@@ -218,7 +218,7 @@ export function useQuestStepCounter({ currentPhase, geoPosition }: UseQuestStepC
         window.dispatchEvent(new Event('tuzla-step-xp-updated'));
       }
     }
-  }, [totalSteps, claimed10kMilestones, isHydrated, persistValue]);
+  }, [stepsByPhase, claimed10kMilestones, isHydrated, persistValue]);
 
   // Lightweight DeviceMotion cadence gate (strictly a confirmation gate; never increments alone)
   useEffect(() => {

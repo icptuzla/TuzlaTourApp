@@ -126,20 +126,20 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                             opacity: 1,
                             y: 0,
                             transition: {
-                              delay: index * 0.03,
-                              duration: 0.16,
+                              delay: index * 0.05,
+                              duration: 0.17,
                               ease: 'easeOut',
                             },
                           }}
                           exit={{ opacity: 0, y: 6, transition: { duration: 0.1, ease: 'easeIn' } }}
                           onClick={() => handleSubtabClick(subtab.path)}
-                          className={`flex min-h-[90px] w-max max-w-[min(90vw,28.5rem)] items-center gap-3.5 rounded-full border-2 bg-white/85 px-6 py-5 text-left text-sm backdrop-blur-md transition-colors duration-150 shadow-[inset_0_0_16px_rgba(37,99,235,0.2),0_6px_15px_rgba(15,23,42,0.14)] ${
+                          className={`flex min-h-[64px] w-max max-w-[min(80vw,22.8rem)] items-center gap-2.5 rounded-full border-2 bg-white/85 px-5 py-3.5 text-left text-xs backdrop-blur-md transition-colors duration-150 shadow-[inset_0_0_16px_rgba(37,99,235,0.2),0_6px_15px_rgba(15,23,42,0.14)] ${
                             isSubtabActive
                               ? 'border-amber-500 font-extrabold text-amber-700'
                               : 'border-sky-400/80 font-bold text-blue-950'
                           }`}
                         >
-                          <SubIcon className={`h-6 w-6 shrink-0 ${isSubtabActive ? 'text-amber-600' : 'text-blue-900'}`} />
+                          <SubIcon className={`h-5 w-5 shrink-0 ${isSubtabActive ? 'text-amber-600' : 'text-blue-900'}`} />
                           <span className="whitespace-nowrap">{subtab.label[lang] || subtab.label.en}</span>
                         </motion.button>
                       );

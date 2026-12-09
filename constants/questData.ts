@@ -292,7 +292,7 @@ export const PHASE_META = {
   1: { badge: { en: 'Old Town', bs: 'Čaršija', de: 'Altstadt', tr: 'Eski Şehir' }, color: '#94a3b8', colorClass: 'bg-slate-400' },
   2: { badge: { en: 'Bosnian Kingdom', bs: 'Bosansko kraljevstvo', de: 'Bosnisches Königreich', tr: 'Bosna Krallığı' }, color: '#16a34a', colorClass: 'bg-green-600' },
   3: { badge: { en: 'Pannonian Sailor', bs: 'Panonski mornar', de: 'Pannonischer Seemann', tr: 'Pannonian Denizci' }, color: '#38bdf8', colorClass: 'bg-sky-400' },
-  4: { badge: { en: 'Salt City Winner', bs: 'Pobjednik Slanog Grada', de: 'Salzstadt-Gewinner', tr: 'Tuz Şehri Kazananı' }, color: '#ef4444', colorClass: 'bg-red-500' },
+  4: { badge: { en: 'Winner of Salt City', bs: 'Pobjednik Slanog Grada', de: 'Gewinner der Salzstadt', tr: 'Tuz Şehri Kazananı' }, color: '#ef4444', colorClass: 'bg-red-500' },
 } as const;
 
 export function isPoiRewardUnlocked(poiId: string, unlockedRewards: string[]): boolean {

@@ -972,7 +972,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
 
             <div className="mt-2.5 flex items-center justify-between text-[10px] font-bold text-slate-500">
               <span>
-                {(stepStats.totalSteps % STEPS_PER_XP_MILESTONE).toLocaleString()} / {STEPS_PER_XP_MILESTONE.toLocaleString()} (+10 XP)
+                {STEPS_PER_XP_MILESTONE.toLocaleString()} / {lang === 'bs' ? 'faza' : 'phase'} (+100 XP)
               </span>
               <span className="text-amber-600 font-black">+{stepBonusXp} XP</span>
             </div>
@@ -1083,7 +1083,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
               {
                 id: 'grand_finale',
                 phaseNumber: null,
-                title: lang === 'bs' ? 'Pobjednik Slanog Grada' : 'Salt City Winner',
+                title: lang === 'bs' ? 'Pobjednik Slanog Grada' : 'Winner of Salt City',
                 desc: lang === 'bs' ? 'Bingo City Center finale' : 'Bingo City Center finale',
                 rewardHint: null,
                 icon: '🏆',

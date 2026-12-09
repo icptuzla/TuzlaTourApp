@@ -84,7 +84,7 @@ export const getCategoryFromPath = (pathname: string): MainCategory => {
   if (['/city-guide', '/accommodation', '/food', '/history'].includes(pathname)) {
     return 'city-guide';
   }
-  if (['/map', '/quest', '/qr-scan', '/dashboard', '/admin', '/ar'].includes(pathname)) {
+  if (['/map', '/quest', '/qr-scan', '/dashboard', ].includes(pathname)) {
     return 'tuzla-quest';
   }
   if (['/task-manager', '/transportation'].includes(pathname)) {

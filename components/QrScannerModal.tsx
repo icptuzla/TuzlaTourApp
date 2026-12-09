@@ -237,16 +237,29 @@ export const QrScannerModal: React.FC<QrScannerModalProps> = ({
         scanInProgressRef.current = true;
 
         const getGpsFix = async (): Promise<{ lat: number; lon: number } | null> => {
-          if (!navigator.geolocation) return null;
+          const cachedMapCoords = (window as any).currentUserLngLat;
+          const fallbackCached =
+            Array.isArray(cachedMapCoords) &&
+            cachedMapCoords.length === 2 &&
+            Number.isFinite(cachedMapCoords[0]) &&
+            Number.isFinite(cachedMapCoords[1])
+              ? { lat: cachedMapCoords[1], lon: cachedMapCoords[0] }
+              : null;
+
+          if (!navigator.geolocation) return fallbackCached;
 
           return new Promise((resolve) => {
             navigator.geolocation.getCurrentPosition(
               (position) => resolve({ lat: position.coords.latitude, lon: position.coords.longitude }),
               (err) => {
-                console.warn('[QR Scanner] GPS fix error:', err);
-                resolve(null);
+                console.warn('[QR Scanner] High-accuracy GPS fix failed, trying fallback:', err);
+                navigator.geolocation.getCurrentPosition(
+                  (pos) => resolve({ lat: pos.coords.latitude, lon: pos.coords.longitude }),
+                  () => resolve(fallbackCached),
+                  { enableHighAccuracy: false, maximumAge: 30000, timeout: 4000 }
+                );
               },
-              { enableHighAccuracy: true, maximumAge: 5000, timeout: 10000 }
+              { enableHighAccuracy: true, maximumAge: 15000, timeout: 6000 }
             );
           });
         };

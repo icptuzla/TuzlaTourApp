@@ -16,7 +16,7 @@ BEGIN
     UPDATE public.achievements SET title = 'Pannonian Sailor', name = 'Pannonian Sailor'
       WHERE key IN ('phase_3', 'pannonian_sailor') OR id::text IN ('phase_3', 'pannonian_sailor');
 
-    UPDATE public.achievements SET title = 'Salt City Winner', name = 'Salt City Winner'
+    UPDATE public.achievements SET title = 'Winner of Salt City', name = 'Winner of Salt City'
       WHERE key IN ('phase_4', 'grand_finale', 'bingo_final', 'salt_city_winner') OR id::text IN ('phase_4', 'grand_finale', 'bingo_final', 'salt_city_winner');
   END IF;
 END $$;

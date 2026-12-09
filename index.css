@@ -171,7 +171,7 @@ body {
 
 /* MapLibre GL Overrides */
 .maplibregl-marker {
-    z-index: 1 !important;
+    z-index: 7 !important;
 }
 
 .maplibregl-popup {
@@ -224,10 +224,6 @@ body {
         transform: scale(1);
         box-shadow: 0 0 0 0 rgba(139, 92, 246, 0);
     }
-}
-
-.quest-marker-pulse {
-    animation: marker-pulse 2s infinite;
 }
 
 @keyframes locked-marker-pulse {
@@ -424,7 +420,7 @@ body {
 .hotel-marker,
 .hotel-marker-container {
     z-index: 100 !important;
-    cursor: pointer;
+    cursor: dot;
     pointer-events: auto;
 }
 

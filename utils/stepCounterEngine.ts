@@ -16,7 +16,7 @@ export const CADENCE_MAX_INTERVAL_MS = 950; // 0.95 s
 export const CADENCE_MIN_CONSECUTIVE_STEPS = 4;
 
 export const STEPS_PER_XP_MILESTONE = 10_000;
-export const XP_PER_10K_MILESTONE = 10;
+export const XP_PER_10K_MILESTONE = 100;
 
 export interface StepCounterGeoPosition {
   lat: number;
@@ -340,6 +340,14 @@ export class CadenceGate {
 
 export function getStepMilestoneCount(totalSteps: number): number {
   return Math.floor(clampNonNegative(totalSteps) / STEPS_PER_XP_MILESTONE);
+}
+
+export function getPhase10kMilestonesCount(stepsByPhase: PhaseNumberMap): number {
+  const phases: QuestPhaseNumber[] = [1, 2, 3, 4];
+  return phases.reduce(
+    (count, phase) => count + (clampNonNegative(stepsByPhase[phase]) >= STEPS_PER_XP_MILESTONE ? 1 : 0),
+    0
+  );
 }
 
 export function getStepBonusXp(milestonesCount: number): number {

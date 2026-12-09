@@ -78,8 +78,8 @@ const COPY: Record<
     confirmReset: 'Potvrdi reset?',
     cancel: 'Otkaži',
     close: 'Zatvori',
-    xpMilestoneTitle: '10.000 koraka = +10 XP nagrada',
-    xpMilestoneDesc: 'Svakih 10.000 koraka dodaje +10 XP na vaš Player Dashboard.',
+    xpMilestoneTitle: '10.000 koraka po fazi = +100 XP',
+    xpMilestoneDesc: 'Svaka faza sa 10.000 koraka dodaje +100 XP na vaš Player Dashboard.',
     xpEarned: 'Osvojeno',
     biometrics: 'Biometrija (korak i MET)',
     weightLabel: 'Težina (kg)',
@@ -109,8 +109,8 @@ const COPY: Record<
     confirmReset: 'Confirm reset?',
     cancel: 'Cancel',
     close: 'Close',
-    xpMilestoneTitle: '10,000 Steps = +10 XP Reward',
-    xpMilestoneDesc: 'Every 10,000 steps awards +10 XP to your Player Dashboard.',
+    xpMilestoneTitle: '10,000 Steps / Phase = +100 XP',
+    xpMilestoneDesc: 'Each quest phase reaching 10,000 steps awards +100 XP to Player Dashboard.',
     xpEarned: 'Earned',
     biometrics: 'Biometrics (Stride & MET)',
     weightLabel: 'Weight (kg)',
@@ -140,8 +140,8 @@ const COPY: Record<
     confirmReset: 'Zurücksetzen bestätigen?',
     cancel: 'Abbrechen',
     close: 'Schließen',
-    xpMilestoneTitle: '10.000 Schritte = +10 XP Belohnung',
-    xpMilestoneDesc: 'Alle 10.000 Schritte erhältst du +10 XP im Player Dashboard.',
+    xpMilestoneTitle: '10.000 Schritte / Phase = +100 XP',
+    xpMilestoneDesc: 'Jede Quest-Phase mit 10.000 Schritten gibt +100 XP im Player Dashboard.',
     xpEarned: 'Verdient',
     biometrics: 'Biometrie (Schritt & MET)',
     weightLabel: 'Gewicht (kg)',
@@ -171,8 +171,8 @@ const COPY: Record<
     confirmReset: 'Sıfırlamayı onayla?',
     cancel: 'İptal',
     close: 'Kapat',
-    xpMilestoneTitle: '10.000 Adım = +10 XP Ödülü',
-    xpMilestoneDesc: 'Her 10.000 adımda Oyuncu Paneline +10 XP eklenir.',
+    xpMilestoneTitle: 'Aşama Başına 10.000 Adım = +100 XP',
+    xpMilestoneDesc: '10.000 adıma ulaşan her aşama Oyuncu Paneline +100 XP ekler.',
     xpEarned: 'Kazanılan',
     biometrics: 'Biyometri (Adım & MET)',
     weightLabel: 'Kilo (kg)',
@@ -251,7 +251,7 @@ export const QuestStepCounterModal: React.FC<QuestStepCounterModalProps> = ({
   const phaseCalories = Math.round(caloriesByPhase[currentPhase] || 0);
   const phaseNumbers: QuestPhaseNumber[] = [1, 2, 3, 4];
 
-  const stepsIntoCurrentMilestone = totalSteps % STEPS_PER_XP_MILESTONE;
+  const stepsIntoCurrentMilestone = Math.min(phaseSteps, STEPS_PER_XP_MILESTONE);
   const milestonePct = Math.min(100, Math.round((stepsIntoCurrentMilestone / STEPS_PER_XP_MILESTONE) * 100));
 
   return (
