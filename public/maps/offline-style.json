@@ -49,49 +49,36 @@
       "id": "app-buildings-3d",
       "type": "fill-extrusion",
       "source": "app-buildings",
-      "minzoom": 13,
+      "minzoom": 12,
+      "maxzoom": 24,
       "paint": {
         "fill-extrusion-color": [
           "interpolate",
-          [
-            "linear"
-          ],
+          ["linear"],
           [
             "coalesce",
-            [
-              "get",
-              "height"
-            ],
-            15
+            ["get", "render_height"],
+            ["get", "height"],
+            12
           ],
-          0,
-          "#f8fafc",
-          15,
-          "#e2e8f0",
-          30,
-          "#cbd5e1",
-          60,
-          "#7B85A2",
-          100,
-          "#626B7B"
+          0, "#e2e8f0",
+          15, "#cbd5e1",
+          30, "#7A8798",
+          60, "#617181"
         ],
         "fill-extrusion-height": [
           "coalesce",
-          [
-            "get",
-            "height"
-          ],
-          14
+          ["get", "render_height"],
+          ["get", "height"],
+          12
         ],
         "fill-extrusion-base": [
           "coalesce",
-          [
-            "get",
-            "min_height"
-          ],
+          ["get", "render_min_height"],
+          ["get", "min_height"],
           0
         ],
-        "fill-extrusion-opacity": 0.80,
+        "fill-extrusion-opacity": 0.8,
         "fill-extrusion-vertical-gradient": true
       }
     },

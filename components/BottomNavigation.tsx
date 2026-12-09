@@ -86,11 +86,11 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
     <nav
       ref={navRef}
       aria-label="Main navigation"
-      className="fixed bottom-0 left-0 right-0 z-[85] overflow-visible border-t border-sky-200/70 bg-gradient-to-r from-white/90 via-sky-50/88 to-blue-50/90 shadow-[0_-8px_28px_rgba(59,130,246,0.13)] backdrop-blur-2xl"
+      className="fixed bottom-0 left-0 right-0 z-[85] overflow-visible border-t border-sky-200/70 bg-gradient-to-r from-white/90 via-sky-50/88 to-blue-50/90 shadow-[0_-8px_28px_rgba(59,130,246,0.13),inset_0_2px_14px_rgba(56,189,248,0.35)] backdrop-blur-2xl"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/80 to-transparent" />
-      <div className="relative mx-auto flex h-[58px] max-w-md items-center justify-around px-3">
+      <div className="relative mx-auto flex h-[55px] max-w-md items-center justify-around px-3">
         {MAIN_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeCategory === tab.id;
@@ -133,7 +133,7 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                           }}
                           exit={{ opacity: 0, y: 6, transition: { duration: 0.1, ease: 'easeIn' } }}
                           onClick={() => handleSubtabClick(subtab.path)}
-                          className={`flex min-h-[50px] w-max max-w-[min(80vw,19rem)] items-center gap-2.5 rounded-full border-2 bg-white/70 px-4 py-3 text-left text-xs backdrop-blur-md transition-colors duration-150 shadow-[0_0_12px_rgba(56,189,248,0.5),0_4px_10px_rgba(15,23,42,0.12)] ${
+                          className={`flex min-h-[60px] w-max max-w-[min(80vw,19rem)] items-center gap-2.5 rounded-full border-2 bg-white/80 px-4 py-3.5 text-left text-xs backdrop-blur-md transition-colors duration-150 shadow-[0_0_12px_rgba(56,189,248,0.5),0_4px_10px_rgba(15,23,42,0.12)] ${
                             isSubtabActive
                               ? 'border-amber-500 font-extrabold text-amber-700'
                               : 'border-sky-400/80 font-bold text-blue-950'

@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, Check, Sparkles, Crown, Compass, Shield, ArrowRight } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { Language } from '../types';
+import { OnlineVideoPlayer } from './OnlineVideoPlayer';
 
 export interface PhaseCelebrationModalProps {
   phase: 1 | 2 | 3 | null;
@@ -92,34 +92,42 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
         } catch (_) {}
       }
 
-      // Phase-specific celebration confetti
-      try {
-        if (phase === 1) {
-          // Phase 1: Old Town heritage silver, gold & slate confetti
-          confetti({
-            particleCount: 85,
-            spread: 75,
-            origin: { y: 0.6 },
-            colors: ['#38bdf8', '#f59e0b', '#94a3b8', '#ffffff', '#cbd5e1'],
-          });
-        } else if (phase === 2) {
-          // Phase 2: Medieval Bosnian Kingdom royal emerald, gold & deep amber
-          confetti({
-            particleCount: 110,
-            spread: 85,
-            origin: { y: 0.55 },
-            colors: ['#16a34a', '#eab308', '#ca8a04', '#15803d', '#fef08a', '#78350f'],
-          });
-        } else if (phase === 3) {
-          // Phase 3: Pannonian Sailor azure ocean, cyan, gold & sapphire
-          confetti({
-            particleCount: 120,
-            spread: 90,
-            origin: { y: 0.55 },
-            colors: ['#0284c7', '#38bdf8', '#06b6d4', '#fbbf24', '#ffffff', '#0369a1'],
-          });
-        }
-      } catch (_) {}
+      // Phase-specific celebration confetti (dynamically imported for clean chunking)
+      let cancelled = false;
+      import('canvas-confetti')
+        .then(({ default: confetti }) => {
+          if (cancelled) return;
+          if (phase === 1) {
+            // Phase 1: Subtle winner confetti for Old Town completion
+            confetti({
+              particleCount: 55,
+              spread: 60,
+              origin: { y: 0.6 },
+              colors: ['#38bdf8', '#f59e0b', '#94a3b8', '#ffffff', '#cbd5e1'],
+            });
+          } else if (phase === 2) {
+            // Phase 2: Medieval Bosnian Kingdom royal emerald, gold & deep amber
+            confetti({
+              particleCount: 110,
+              spread: 85,
+              origin: { y: 0.55 },
+              colors: ['#16a34a', '#eab308', '#ca8a04', '#15803d', '#fef08a', '#78350f'],
+            });
+          } else if (phase === 3) {
+            // Phase 3: Pannonian Sailor azure ocean, cyan, gold & sapphire
+            confetti({
+              particleCount: 120,
+              spread: 90,
+              origin: { y: 0.55 },
+              colors: ['#0284c7', '#38bdf8', '#06b6d4', '#fbbf24', '#ffffff', '#0369a1'],
+            });
+          }
+        })
+        .catch(() => {});
+
+      return () => {
+        cancelled = true;
+      };
     }
   }, [isOpen, phase]);
 
@@ -128,8 +136,8 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
   // Asset configurations for each phase
   const config = {
     1: {
-      assetUrl: '/assets/stara_cesma_3d.html',
-      filename: 'Stara_Cesma_Tuzla_3D.html',
+      assetUrl: 'https://cki4usi56q35b3t6.public.blob.vercel-storage.com/MesaSelimovic.mp4',
+      filename: 'MesaSelimovic.mp4',
       badge: {
         bs: 'STARA ČARŠIJA · FAZA 1',
         en: 'OLD TOWN · PHASE 1',
@@ -143,16 +151,16 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
         tr: 'Tebrikler! "Eski Şehir" tamamlandı',
       },
       subtitle: {
-        bs: 'Otključali ste 3D model Stare česme! Sačuvajte ga na telefonu i ponovno oživite uspomene iz Tuzle bilo kada.',
-        en: 'You unlocked the 3D model of Stara Česma! Download it to your phone and revisit your time spent in Tuzla anytime.',
-        de: 'Sie haben das 3D-Modell von Stara Česma freigeschaltet! Laden Sie es auf Ihr Telefon herunter, um Ihre Zeit in Tuzla jederzeit wiederzuerleben.',
-        tr: 'Stara Česma\'nın 3D modelini açtınız! İstediğiniz zaman Tuzla\'daki anılarınızı tazelemek için telefonunuza indirin.',
+        bs: 'Otključali ste ekskluzivni video o Meši Selimoviću! Uživajte u priči o jednom od najvećih tuzlanskih pisaca.',
+        en: 'You unlocked the exclusive Meša Selimović video reward! Enjoy the story of one of Tuzla\'s greatest writers.',
+        de: 'Sie haben das exklusive Video über Meša Selimović freigeschaltet! Genießen Sie die Geschichte eines der größten Schriftsteller Tuzlas.',
+        tr: 'Özel Meša Selimović video ödülünü açtınız! Tuzla\'nın en büyük yazarlarından birinin hikayesinin keyfini çıkarın.',
       },
       downloadLabel: {
-        bs: 'Preuzmi 3D model na telefon',
-        en: 'Download 3D Model to Phone',
-        de: '3D-Modell herunterladen',
-        tr: '3D Modeli Telefona İndir',
+        bs: 'Preuzmi video na telefon',
+        en: 'Download Video to Phone',
+        de: 'Video herunterladen',
+        tr: 'Videoyu Telefona İndir',
       },
       continueLabel: {
         bs: 'Nastavi potragu',
@@ -357,18 +365,14 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
           {/* Interactive Content Area */}
           <div className="flex-1 relative bg-black overflow-hidden flex items-center justify-center">
             {phase === 1 && (
-              <div className="w-full h-full relative bg-[#9fc3d8]">
-                <iframe
+              <div className="w-full h-full flex items-center justify-center bg-black p-2 sm:p-4">
+                <OnlineVideoPlayer
                   src={config.assetUrl}
-                  title={config.title[lang] || config.title.en}
-                  className="w-full h-full border-0"
-                  style={{ minHeight: '360px' }}
-                  allow="accelerometer; autoplay; gyroscope"
-                  sandbox="allow-scripts allow-same-origin"
+                  lang={lang}
+                  autoPlay
+                  controls
+                  className="w-full h-full max-h-[56vh] rounded-xl overflow-hidden"
                 />
-                <div className="absolute bottom-2.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-950/70 backdrop-blur-md text-[11px] font-bold text-white pointer-events-none border border-white/20 shadow-md">
-                  {lang === 'bs' ? 'Dodirnite i rotirajte 3D fontanu' : 'Drag to rotate 3D fountain'}
-                </div>
               </div>
             )}
 

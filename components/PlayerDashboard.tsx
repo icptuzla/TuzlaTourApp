@@ -1052,7 +1052,7 @@ export const PlayerDashboard: React.FC<PlayerDashboardProps> = ({ lang, onNaviga
                 phaseNumber: 1 as const,
                 title: lang === 'bs' ? 'Čaršija' : 'Old Town',
                 desc: lang === 'bs' ? 'Kapija, Trg slobode, Česma, Meša' : 'Kapija, Freedom Sq, Fountain, Meša',
-                rewardHint: lang === 'bs' ? '🎁 3D Stara česma' : '🎁 3D Old Fountain',
+                rewardHint: lang === 'bs' ? '🎬 Video Meša Selimović' : '🎬 Meša Selimović Video',
                 icon: '🏛️',
                 accentColor: 'border-slate-300 bg-slate-100/70 hover:border-slate-400',
                 badgeBg: 'bg-slate-500 text-white',

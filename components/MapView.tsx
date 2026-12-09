@@ -708,7 +708,7 @@ const MapView: React.FC<MapViewProps> = ({ lang, features, unlockedRewards = [],
     userLocationRef.current = [lng, lat];
     if (!userMarker.current) {
       const el = document.createElement('div');
-      el.innerHTML = `<div style="background:#dc2626;width:24px;height:24px;border-radius:50%;border:3px solid #ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(220, 38, 38, 0.65);"><div style="width:8px;height:8px;background:#fff;border-radius:50%;" /></div>`;
+      el.innerHTML = `<div style="background:#dc2626;width:24px;height:24px;border-radius:50%;border:3px solid #ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 20px rgba(220, 38, 38, 0.65);"><div style="width:7px;height:7px;background:#000000;border-radius:50%;" /></div>`;
       userMarker.current = new maplibregl.Marker(el)
         .setLngLat([lng, lat])
         .addTo(map.current);

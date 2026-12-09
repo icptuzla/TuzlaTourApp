@@ -697,7 +697,7 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
         el.innerHTML = `<div class="relative flex h-9 w-9 items-center justify-center" aria-label="Your location">
         <div class="absolute h-9 w-9 rounded-full bg-red-500/25 animate-ping"></div>
       <div style="position:relative;width:20px;height:20px;border-radius:50%;background:#dc2626;border:3px solid #FFFFFF;box-shadow:0 0 0 3px rgba(220,38,38,0.28),0 0 16px rgba(220,38,38,0.85);display:flex;align-items:center;justify-content:center;">
-        <div style="width:5px;height:5px;background:#FFFFFF;border-radius:50%;"></div>  
+        <div style="width:6px;height:6px;background:#000000;border-radius:50%;"></div>  
         </div>
       </div>`;
         userMarkerRef.current = new maplibregl.Marker(el).setLngLat([longitude, latitude]).addTo(map.current);
