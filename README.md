@@ -41,7 +41,7 @@ Tuzla Quest vodi igrača kroz četiri faze i gradske lokacije. QR kodovi služe 
 - Animirani prozori za završetak faza.
 - Umjereni konfeti efekti putem `canvas-confetti`.
 - Interaktivna kartica za grebanje i otkrivanje nagrade.
-- 3D prikazi Stare česme i Povelje Kulina bana.
+- 3D prikazi Kamene Povelje Kulina bana.
 - Audio i video sadržaji vezani za pojedine lokacije.
 
 3D prikazi koriste WebGL/Three.js. Neki od njih učitavaju biblioteku Three.js sa vanjskog CDN-a, pa njihov rad nije zagarantovan bez prethodnog učitavanja i dostupne mrežne kopije.
@@ -54,6 +54,7 @@ Tuzla Quest vodi igrača kroz četiri faze i gradske lokacije. QR kodovi služe 
 - Prijevoz, autobuske informacije i praktični turistički savjeti.
 - Planer putovanja, bilješke i kalendar događaja.
 - Pregled sadržaja na četiri jezika.
+---Features --- Tuzla Quest - Igra potrage za skrivenim QR kodovima, na pravim lokacijama koristeci geofencing i potvrdu qr codom za otkljucavanje drugih lokacija i dobivanje nagrada. Podsticaj za setanjem i istrazivanjem Tuzle
 
 ---
 
@@ -190,18 +191,6 @@ npx cap open android
 ```
 
 Komanda `sync:android` prvo izvršava produkcijsku Vite izgradnju, a zatim sinhronizuje web resurse i Capacitor dodatke u Android projekat.
-
----
-
-## Poznata tehnička ograničenja i napomene
-
-- Offline dostupnost mape zavisi od toga da li je PMTiles arhiva ranije uspješno preuzeta i sačuvana na uređaju.
-- PWA unaprijed kešira odabrane historijske i bosanske/engleske POI audio sadržaje, bosanske City Guide stranice, historijske ilustracije, bosansku Pannonica ilustraciju i QuestMap3. Engleske City Guide slike, City Guide audio, njemačke POI naracije i galerije keširaju se nakon prvog korištenja.
-- Quest potvrda, Supabase profil i online rutiranje zahtijevaju internet.
-- Firebase Analytics, Firebase Cloud Messaging i Capacitor Push Notifications uklonjeni su iz Android konfiguracije i npm zavisnosti. Aplikacija zadržava samo lokalne obavijesti za blizinu lokacija, koje korisnik može samostalno uključiti; sistem udaljenih push obavijesti nije dio trenutne verzije.
-- PWA i Android verziju treba provjeravati na stvarnim mobilnim uređajima, posebno offline pokretanje, GPS, kameru, QR skeniranje, memoriju i ponašanje pri promjeni mreže.
-
-U repozitoriju trenutno nema konfigurisanog GitHub Actions workflowa za automatsku izgradnju i testiranje. Prije isporuke treba pokrenuti `npm run build` i obaviti ručno testiranje na Android uređaju.
 
 ---
 
