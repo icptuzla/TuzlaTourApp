@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Download, Check, Sparkles, Crown, Compass, Shield, ArrowRight } from 'lucide-react';
+import { X, Download, Check, Sparkles, Crown, Compass, Shield, ArrowRight, Share2 } from 'lucide-react';
 import { Language } from '../types';
 import { OnlineVideoPlayer } from './OnlineVideoPlayer';
+import { shareQuestNativeOrCopy } from '../utils/shareQuestResults';
 
 export interface PhaseCelebrationModalProps {
   phase: 1 | 2 | 3 | null;
@@ -452,6 +453,24 @@ export const PhaseCelebrationModal: React.FC<PhaseCelebrationModalProps> = ({
               </button>
 
               {/* Continue Playing Button */}
+              <button
+                type="button"
+                onClick={() => {
+                  void shareQuestNativeOrCopy({
+                    lang,
+                    xpTotal: phase * 100,
+                    level: phase + 1,
+                    questsCompleted: phase * 3,
+                    phaseTitle: config.badge[lang] || config.badge.en,
+                  });
+                }}
+                className="flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider bg-white/10 hover:bg-white/20 text-white border border-white/15 transition-all cursor-pointer"
+                title={lang === 'bs' ? 'Podijeli' : 'Share'}
+              >
+                <Share2 className="w-4 h-4" />
+                <span>{lang === 'bs' ? 'Podijeli' : lang === 'de' ? 'Teilen' : lang === 'tr' ? 'Paylaş' : 'Share'}</span>
+              </button>
+
               <button
                 onClick={handleContinue}
                 className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider transition-all active:scale-95 cursor-pointer ${config.theme.btnSecondary}`}

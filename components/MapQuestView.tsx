@@ -979,8 +979,8 @@ const MapQuestView: React.FC<MapQuestViewProps> = ({ lang, features, unlockedRew
             ? 'bg-emerald-600/90 border-emerald-400/60 text-white hover:bg-emerald-500'
             : 'bg-slate-900/90 border-amber-400/30 text-amber-300 hover:text-white'
             }`}
-          title={lang === 'bs' ? 'Brojač Koraka' : lang === 'de' ? 'Schrittzähler' : lang === 'tr' ? 'Adım Sayar' : 'Step Counter'}
-          aria-label="Open step counter"
+          title={lang === 'bs' ? 'Šetnjom do zdravlja' : lang === 'de' ? 'Zu Fuß zur Gesundheit' : lang === 'tr' ? 'Sağlık İçin Yürüyüş' : 'Walking to Health'}
+          aria-label="Open Walking to Health"
         >
           <Footprints size={16} />
           {isStepCounterEnabled && (

@@ -21,7 +21,7 @@ import { Language } from '../types';
 import { Preferences } from '@capacitor/preferences';
 import { EventCalendarView } from './EventCalendarView';
 import { MediaAudioGuideTab } from './MediaAudioGuideTab';
-import { ThreeDayPlanView } from './ThreeDayPlanView';
+import { WalkingToHealthView } from './WalkingToHealthView';
 import { StickyNotesBoard } from './StickyNotesBoard';
 
 type Mode = 'notebook' | 'calendar' | 'threeDayPlan' | 'media';
@@ -617,7 +617,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
                   : 'bg-white/10 text-white/90 backdrop-blur-md hover:bg-white/20'
               }`}
             >
-              {lang === 'bs' ? '3 Dnevni plan' : lang === 'de' ? '3-Tage-Plan' : lang === 'tr' ? '3 Günlük Plan' : '3 Day Plan'}
+              {lang === 'bs' ? 'Šetnjom do zdravlja' : lang === 'de' ? 'Zu Fuß zur Gesundheit' : lang === 'tr' ? 'Sağlık İçin Yürüyüş' : 'Walking to Health'}
             </button>
             <button
               onClick={() => setView('media')}
@@ -643,10 +643,7 @@ const TaskManager: React.FC<TaskManagerProps> = ({ lang, onOpenQuickTourInfo }) 
           </div>
         ) : view === 'threeDayPlan' ? (
           <div className="p-4 sm:p-8 w-full">
-            <ThreeDayPlanView
-              lang={lang}
-              onSwitchToPracticalInfo={onOpenQuickTourInfo}
-            />
+            <WalkingToHealthView lang={lang} />
           </div>
         ) : view === 'media' ? (
           <div className="p-4 sm:p-8 w-full">

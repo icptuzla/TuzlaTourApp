@@ -62,7 +62,7 @@ const COPY: Record<
   }
 > = {
   bs: {
-    title: 'Brojač Koraka',
+    title: 'Šetnjom do zdravlja',
     subtitle: 'Tuzla Quest praćenje aktivnosti',
     on: 'UKLJUČENO',
     off: 'ISKLJUČENO',
@@ -93,7 +93,7 @@ const COPY: Record<
     },
   },
   en: {
-    title: 'Step Counter',
+    title: 'Walking to Health',
     subtitle: 'Tuzla Quest activity tracker',
     on: 'ON',
     off: 'OFF',
@@ -124,7 +124,7 @@ const COPY: Record<
     },
   },
   de: {
-    title: 'Schrittzähler',
+    title: 'Zu Fuß zur Gesundheit',
     subtitle: 'Tuzla Quest Aktivitätstracker',
     on: 'EIN',
     off: 'AUS',
@@ -155,7 +155,7 @@ const COPY: Record<
     },
   },
   tr: {
-    title: 'Adım Sayar',
+    title: 'Sağlık İçin Yürüyüş',
     subtitle: 'Tuzla Quest aktivite takibi',
     on: 'AÇIK',
     off: 'KAPALI',

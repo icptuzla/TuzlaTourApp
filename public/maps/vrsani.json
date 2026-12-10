@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Šetnjom do zdravlja: Prinčeva džamija - Vršani",
+        "distance_km": 4.8,
+        "estimated_steps": 6500,
+        "elevation_gain_m": 185,
+        "difficulty": "Lagana do srednja"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [18.68535, 44.53482],
+          [18.68710, 44.53240],
+          [18.68945, 44.52890],
+          [18.69320, 44.52410],
+          [18.69850, 44.51980],
+          [18.70420, 44.51560],
+          [18.70980, 44.51210],
+          [18.71450, 44.50940]
+        ]
+      }
+    }
+  ]
+}
