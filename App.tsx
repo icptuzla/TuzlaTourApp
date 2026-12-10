@@ -161,9 +161,9 @@ const AppContent: React.FC = () => {
       const playerSession = await ensurePlayerSession(lang === 'bs' ? 'Gost istraživač' : 'Guest explorer');
       if (!playerSession.user) return { ok: false, code: 'auth_required' };
 
-      // The database quest key uses the legacy spelling "palancinkara";
+      // The database quest key uses the legacy spelling "palačinkara";
       // the app's public POI identifier remains "palacinkara".
-      const canonicalId = questId === 'palacinkara' ? 'palancinkara' : questId;
+      const canonicalId = questId === 'palacinkara' ? 'palačinkara' : questId;
 
       // The server validates that sha256(p_qr_payload) matches the quest's qr_code_id.
       // Send the canonical quest id so all matched QR variants (geo:, URLs, paths) succeed.

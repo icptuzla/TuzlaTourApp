@@ -17,7 +17,7 @@ const copy = {
 } as const;
 const coords:Record<string,{lat:number;lon:number}> = QUEST_TARGET_COORDS;
 const phases=[PHASE_1_POIS,PHASE_2_POIS,PHASE_3_POIS,GRAND_FINALE_POIS];
-const canonicalQuestId=(id:string)=>id==='palacinkara'?'palancinkara':id;
+const canonicalQuestId=(id:string)=>id==='palacinkara'?'palačinkara':id;
 const localized=(v:Record<string,string>|null|undefined,lang:Language,fallback:string)=>v?.[lang]||v?.en||v?.bs||fallback;
 const distance=(a:number,b:number,c:number,d:number)=>{const r=6371000,p=Math.PI/180,dl=(c-a)*p,dn=(d-b)*p;const x=Math.sin(dl/2)**2+Math.cos(a*p)*Math.cos(c*p)*Math.sin(dn/2)**2;return 2*r*Math.atan2(Math.sqrt(x),Math.sqrt(1-x));};
 
