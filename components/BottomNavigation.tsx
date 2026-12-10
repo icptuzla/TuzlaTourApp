@@ -90,7 +90,7 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/80 to-transparent" />
-      <div className="relative mx-auto flex h-[39px] max-w-md items-center justify-around px-3">
+      <div className="relative mx-auto flex h-[55px] max-w-md items-center justify-around px-1">
         {MAIN_TABS.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeCategory === tab.id;
@@ -133,7 +133,7 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                           }}
                           exit={{ opacity: 0, y: 6, transition: { duration: 0.1, ease: 'easeIn' } }}
                           onClick={() => handleSubtabClick(subtab.path)}
-                          className={`flex min-h-[64px] w-max max-w-[min(80vw,22.8rem)] items-center gap-2.5 rounded-full border-2 bg-white/85 px-5 py-3.5 text-left text-xs backdrop-blur-md transition-colors duration-150 shadow-[inset_0_0_16px_rgba(37,99,235,0.2),0_6px_15px_rgba(15,23,42,0.14)] ${
+                          className={`flex min-h-[48px] w-max max-w-[min(85vw,22.8rem)] items-center gap-2 rounded-full border-2 bg-white/85 px-3.5 py-1.5 text-left text-xs backdrop-blur-md transition-colors duration-150 shadow-[inset_0_0_16px_rgba(37,99,235,0.2),0_6px_15px_rgba(15,23,42,0.14)] ${
                             isSubtabActive
                               ? 'border-amber-500 font-extrabold text-amber-700'
                               : 'border-sky-400/80 font-bold text-blue-950'
@@ -155,16 +155,16 @@ const BottomNavigation: React.FC<BottomNavigationProps> = ({ lang, onOpenScanner
                 onClick={() => setOpenCategory((current) => current === tab.id ? null : tab.id)}
                 className="group flex h-full w-full select-none flex-col items-center justify-center gap-0.5 outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-500"
               >
-                <span className={`relative flex h-6 w-12 items-center justify-center rounded-full border transition-all duration-200 ${
+                <span className={`relative flex h-7 w-14 items-center justify-center rounded-full border transition-all duration-200 ${
                   isActive || isOpen
                     ? 'border-sky-200/70 bg-gradient-to-r from-blue-700 to-blue-800 shadow-md shadow-blue-900/20'
                     : 'border-transparent bg-white/35 group-hover:bg-white/75'
                 }`}>
-                  <Icon className={`relative z-10 h-4 w-4 transition-transform duration-200 group-hover:scale-105 ${
+                  <Icon className={`relative z-10 h-5 w-5 transition-transform duration-200 group-hover:scale-105 ${
                     isActive || isOpen ? 'text-amber-300' : 'text-slate-600'
                   }`} />
                 </span>
-                <span className={`text-[10px] tracking-tight ${
+                <span className={`text-[11px] leading-none tracking-tight ${
                   isActive || isOpen ? 'font-black text-blue-950' : 'font-bold text-slate-600'
                 }`}>
                   {tab.label[lang] || tab.label.en}

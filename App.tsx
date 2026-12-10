@@ -319,7 +319,7 @@ const AppContent: React.FC = () => {
             style={{
               WebkitOverflowScrolling: 'touch',
               touchAction: 'pan-y',
-              paddingBottom: 'calc(68px + env(safe-area-inset-bottom, 0px))',
+              paddingBottom: 'calc(55px + env(safe-area-inset-bottom, 0px))',
             }}
           >
             <ErrorBoundary>
