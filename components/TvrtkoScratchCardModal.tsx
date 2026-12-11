@@ -18,14 +18,20 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
   onNavigateToStone,
 }) => {
   const [isScratched, setIsScratched] = useState(false);
-  const [tapCount, setTapCount] = useState(0);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const isDrawingRef = useRef(false);
+  const lastPointRef = useRef<{ x: number; y: number } | null>(null);
+  const moveCountRef = useRef(0);
   const hasTriggeredConfettiRef = useRef(false);
 
   // Trigger grand celebration confetti when modal opens
   useEffect(() => {
     if (isOpen) {
       setIsScratched(false);
-      setTapCount(0);
+      isDrawingRef.current = false;
+      lastPointRef.current = null;
+      moveCountRef.current = 0;
       hasTriggeredConfettiRef.current = false;
 
       // Haptic feedback
@@ -34,16 +40,135 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
           navigator.vibrate([150, 60, 150]);
         } catch (_) {}
       }
-
     }
   }, [isOpen]);
 
-  // Lightweight three-tap reveal: no scratch canvas or pixel sampling.
-  const handleRevealTap = () => {
+  // Initialize gold foil scratch canvas
+  useEffect(() => {
+    if (!isOpen || isScratched) return;
+    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
+
+    const rect = container.getBoundingClientRect();
+    const width = Math.max(1, Math.floor(rect.width));
+    const height = Math.max(1, Math.floor(rect.height));
+    canvas.width = width;
+    canvas.height = height;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const gradient = ctx.createLinearGradient(0, 0, width, height);
+    gradient.addColorStop(0, '#d97706');
+    gradient.addColorStop(0.35, '#fde047');
+    gradient.addColorStop(0.65, '#f59e0b');
+    gradient.addColorStop(1, '#b45309');
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, width, height);
+
+    // Subtle diagonal foil sheen lines
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.16)';
+    ctx.lineWidth = 2;
+    for (let x = -height; x < width + height; x += 28) {
+      ctx.beginPath();
+      ctx.moveTo(x, 0);
+      ctx.lineTo(x + height * 0.6, height);
+      ctx.stroke();
+    }
+
+    // Center prompt text on foil
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = '900 18px system-ui, -apple-system, sans-serif';
+    ctx.fillText(
+      lang === 'bs' ? 'OGREBI ZA OTKRIĆE' : 'SCRATCH TO REVEAL',
+      width / 2,
+      height / 2
+    );
+  }, [isOpen, isScratched, lang]);
+
+  const getCanvasPoint = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return null;
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: ((e.clientX - rect.left) / rect.width) * canvas.width,
+      y: ((e.clientY - rect.top) / rect.height) * canvas.height,
+    };
+  };
+
+  const scratchAt = (from: { x: number; y: number } | null, to: { x: number; y: number }) => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 52;
+
+    ctx.beginPath();
+    if (from) {
+      ctx.moveTo(from.x, from.y);
+      ctx.lineTo(to.x, to.y);
+    } else {
+      ctx.arc(to.x, to.y, 26, 0, Math.PI * 2);
+      ctx.fill();
+      return;
+    }
+    ctx.stroke();
+  };
+
+  const checkScratchProgress = () => {
+    const canvas = canvasRef.current;
+    if (!canvas || isScratched) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    let cleared = 0;
+    let total = 0;
+    // Sample every 16th pixel for fast progress check
+    for (let i = 3; i < data.length; i += 64) {
+      total += 1;
+      if (data[i] < 128) cleared += 1;
+    }
+    if (total > 0 && cleared / total >= 0.45) {
+      handleFullReveal();
+    }
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (isScratched) return;
-    const nextTapCount = tapCount + 1;
-    setTapCount(nextTapCount);
-    if (nextTapCount >= 3) handleFullReveal();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    isDrawingRef.current = true;
+    const pt = getCanvasPoint(e);
+    if (!pt) return;
+    lastPointRef.current = pt;
+    scratchAt(null, pt);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (!isDrawingRef.current || isScratched) return;
+    const pt = getCanvasPoint(e);
+    if (!pt) return;
+    scratchAt(lastPointRef.current, pt);
+    lastPointRef.current = pt;
+    moveCountRef.current += 1;
+    if (moveCountRef.current % 10 === 0) {
+      checkScratchProgress();
+    }
+  };
+
+  const handlePointerUp = () => {
+    if (!isDrawingRef.current) return;
+    isDrawingRef.current = false;
+    lastPointRef.current = null;
+    checkScratchProgress();
   };
 
   const handleFullReveal = () => {
@@ -130,6 +255,7 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
             {/* Central Scratch Container */}
             <div className="relative flex-1 p-3.5 flex flex-col items-center justify-center overflow-hidden scratch-card-stage">
               <div
+                ref={containerRef}
                 className="relative w-full h-full rounded-2xl overflow-hidden border-2 border-amber-400/40 bg-slate-950 shadow-inner flex flex-col scratch-card-surface"
               >
                 {/* ── Beneath Canvas: Revealed Content ── */}
@@ -161,22 +287,15 @@ export const TvrtkoScratchCardModal: React.FC<TvrtkoScratchCardModalProps> = ({
                 </div>
 
                 {!isScratched && (
-                  <button
-                    type="button"
-                    onClick={handleRevealTap}
-                    className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-gradient-to-br from-amber-500/95 via-yellow-300/95 to-amber-700/95 text-slate-950"
-                    aria-label={lang === 'bs' ? 'Dodirnite tri puta za otkrivanje' : 'Tap three times to reveal'}
-                  >
-                    <span className="text-lg font-black uppercase tracking-widest">
-                      {lang === 'bs' ? 'Dodirnite za otkrivanje' : 'Tap to reveal'}
-                    </span>
-                    <span className="mt-3 text-sm font-bold">{tapCount}/3</span>
-                    <span className="mt-2 flex gap-2">
-                      {[0, 1, 2].map((index) => (
-                        <span key={index} className={`h-2.5 w-2.5 rounded-full ${index < tapCount ? 'bg-slate-950' : 'bg-white/80'}`} />
-                      ))}
-                    </span>
-                  </button>
+                  <canvas
+                    ref={canvasRef}
+                    onPointerDown={handlePointerDown}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    onPointerCancel={handlePointerUp}
+                    className="absolute inset-0 z-10 w-full h-full cursor-crosshair touch-none"
+                    aria-label={lang === 'bs' ? 'Ogrebite zlatnu foliju za otkrivanje' : 'Scratch the gold foil to reveal'}
+                  />
                 )}
 
               </div>
