@@ -574,16 +574,6 @@ export const PracticalTravelInfo: React.FC<PracticalTravelInfoProps> = ({
               {t.subtitle}
             </p>
           </div>
-
-          {onSwitchToItinerary && (
-            <button
-              onClick={onSwitchToItinerary}
-              className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-3 text-sm font-black text-blue-950 shadow-md transition-all hover:bg-blue-50 hover:scale-[1.02] active:scale-95"
-            >
-              <CalendarCheck className="h-4 w-4 text-blue-600" />
-              {t.openItineraryBtn}
-            </button>
-          )}
         </div>
 
         {/* Category Filters */}

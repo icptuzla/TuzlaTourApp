@@ -154,6 +154,7 @@ export enum AppTab {
   QR_SCAN = 'qr-scan',
   DASHBOARD = 'dashboard',
   TASK_MANAGER = 'taskManager',
+  TOUR_INFO = 'tourInfo',
   QUICK_TOUR_INFO = 'quickTourInfo',
   AR = 'ar',
   QR = 'qr',

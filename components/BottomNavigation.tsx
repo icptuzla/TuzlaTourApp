@@ -31,7 +31,7 @@ const MAIN_TABS: MainTabConfig[] = [
   },
   {
     id: 'tour-info',
-    defaultPath: '/transportation',
+    defaultPath: '/tour-info',
     label: { en: 'Tour Info', bs: 'Tour Info', de: 'Tour-Info', tr: 'Tur Bilgisi' },
     icon: Info,
   },

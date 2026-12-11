@@ -50,6 +50,7 @@ function getDistanceMeters(lat1: number, lon1: number, lat2: number, lon2: numbe
 import MapView from './components/MapView';
 import CityGuide from './components/CityGuide';
 import Transportation from './components/Transportation';
+import { PracticalTravelInfo } from './components/PracticalTravelInfo';
 import PlayerDashboard from './components/PlayerDashboard';
 import TaskManager from './components/TaskManager';
 
@@ -62,6 +63,7 @@ const getTabFromPath = (path: string): AppTab => {
     case '/city-guide': return AppTab.CITY_GUIDE;
     case '/history': return AppTab.HISTORY;
     case '/transportation': return AppTab.TRANSPORTATION;
+    case '/tour-info': return AppTab.TOUR_INFO;
     case '/map': return AppTab.MAP;
     case '/quest': return AppTab.QUEST;
     case '/qr-scan': return AppTab.QUEST;
@@ -81,6 +83,7 @@ const getPathFromTab = (tab: AppTab): string => {
     case AppTab.CITY_GUIDE: return '/city-guide';
     case AppTab.HISTORY: return '/history';
     case AppTab.TRANSPORTATION: return '/transportation';
+    case AppTab.TOUR_INFO: return '/tour-info';
     case AppTab.MAP: return '/map';
     case AppTab.QUEST: return '/quest';
     case AppTab.QR_SCAN: return '/quest';
@@ -336,6 +339,7 @@ const AppContent: React.FC = () => {
                   <Route path="/city-guide" element={<CityGuide lang={lang} />} />
                   <Route path="/history" element={<History lang={lang} />} />
                   <Route path="/transportation" element={<Transportation lang={lang} />} />
+                  <Route path="/tour-info" element={<PracticalTravelInfo lang={lang} onSwitchToItinerary={() => navigateToTab(AppTab.TASK_MANAGER)} />} />
                   <Route path="/map" element={
                     <MapView
                       lang={lang}

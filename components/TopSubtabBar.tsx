@@ -68,6 +68,11 @@ export const CATEGORY_SUBTABS: Record<Exclude<MainCategory, null>, SubTabItem[]>
   ],
   'tour-info': [
     {
+      path: '/tour-info',
+      label: { en: 'Overview', bs: 'Pregled', de: 'Übersicht', tr: 'Genel Bakış' },
+      icon: Compass,
+    },
+    {
       path: '/transportation',
       label: { en: 'Transportation', bs: 'Prevoz', de: 'Transport', tr: 'Ulaşım' },
       icon: Bus,
@@ -87,7 +92,7 @@ export const getCategoryFromPath = (pathname: string): MainCategory => {
   if (['/map', '/quest', '/qr-scan', '/dashboard', ].includes(pathname)) {
     return 'tuzla-quest';
   }
-  if (['/task-manager', '/transportation'].includes(pathname)) {
+  if (['/tour-info', '/task-manager', '/transportation'].includes(pathname)) {
     return 'tour-info';
   }
   return null;
